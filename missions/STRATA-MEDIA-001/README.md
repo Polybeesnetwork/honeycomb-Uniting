@@ -43,3 +43,6 @@ tools/      setup_env.sh, build_audio.py, render_video.py, make_thumbnail.py, qa
 | 0:30.7–0:35.7 | 4 Hope | hillside profile, faint smile (drift, golden motes) |
 | 0:35.7–0:43.3 | 4 | wide back view toward horizon (pull-back) |
 | 0:43.3–0:53.9 | End card | support message, verbatim (8.9 s at full opacity) |
+
+## Delivery copies (Google Drive, private, owner-only)
+Folder: https://drive.google.com/drive/folders/1FW3_YXy_JfioOhy0UW9g3Gsyc7SaOiyd containing `final.mp4` (63,440,430 bytes, same as the repo), `captions.srt` and `thumbnail.png`. Nothing was made public.
