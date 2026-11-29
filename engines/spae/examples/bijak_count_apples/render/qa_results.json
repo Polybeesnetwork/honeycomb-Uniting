@@ -1,0 +1,150 @@
+{
+ "file": "engines/spae/examples/bijak_count_apples/out/bijak_count_apples.mp4",
+ "checks": [
+  {
+   "check": "Container MP4 / H.264",
+   "result": "PASS",
+   "measured": "h264 High",
+   "target": "mp4 / h264",
+   "note": ""
+  },
+  {
+   "check": "Resolution",
+   "result": "PASS",
+   "measured": "1920x1080",
+   "target": "1920x1080",
+   "note": ""
+  },
+  {
+   "check": "Frame rate",
+   "result": "PASS",
+   "measured": "30/1",
+   "target": "30/1",
+   "note": ""
+  },
+  {
+   "check": "Pixel format / colour",
+   "result": "PASS",
+   "measured": "yuv420p bt709/bt709/bt709",
+   "target": "yuv420p bt709",
+   "note": ""
+  },
+  {
+   "check": "Runtime",
+   "result": "PASS",
+   "measured": "11.00 s",
+   "target": "11.0 s",
+   "note": ""
+  },
+  {
+   "check": "Full decode",
+   "result": "PASS",
+   "measured": "clean",
+   "target": "no errors",
+   "note": ""
+  },
+  {
+   "check": "Frame count",
+   "result": "PASS",
+   "measured": 330,
+   "target": 330,
+   "note": ""
+  },
+  {
+   "check": "Audio codec",
+   "result": "PASS",
+   "measured": "aac 48000 2ch",
+   "target": "aac 48k stereo",
+   "note": ""
+  },
+  {
+   "check": "Integrated loudness",
+   "result": "PASS",
+   "measured": "-14.0 LUFS",
+   "target": "-14.0 \u00b11.0",
+   "note": ""
+  },
+  {
+   "check": "True peak",
+   "result": "PASS",
+   "measured": "-3.3 dBTP",
+   "target": "< -1.0 dBTP",
+   "note": ""
+  },
+  {
+   "check": "No clipped samples",
+   "result": "PASS",
+   "measured": 0,
+   "target": 0,
+   "note": ""
+  },
+  {
+   "check": "Narration placement (x-corr in decoded audio)",
+   "result": "PASS",
+   "measured": "{'n1': 3.0, 'n2': 3.0} ms",
+   "target": "\u2264 20 ms",
+   "note": ""
+  },
+  {
+   "check": "SRT valid / monotonic",
+   "result": "PASS",
+   "measured": "3 cues",
+   "target": "valid",
+   "note": ""
+  },
+  {
+   "check": "SRT line length",
+   "result": "PASS",
+   "measured": "max 32",
+   "target": "\u2264 42",
+   "note": ""
+  },
+  {
+   "check": "Caption sync vs energy onsets",
+   "result": "PASS",
+   "measured": "3/3 measurable, max |\u0394| 20 ms",
+   "target": "\u2264 100 ms",
+   "note": "cue starts only; word times inside cues not independently verified"
+  },
+  {
+   "check": "Watermark spec",
+   "result": "PASS",
+   "measured": "'BIJAK \u00b7 SPAE demo' 58%, 2.1% H, box (1624, 1024, 1864, 1048)",
+   "target": "opacity [0.55, 0.6], size [1.8, 2.4] % H",
+   "note": ""
+  },
+  {
+   "check": "Captions clear of watermark",
+   "result": "PASS",
+   "measured": "no overlap",
+   "target": "no overlap",
+   "note": ""
+  },
+  {
+   "check": "Watermark on every sampled frame",
+   "result": "PASS",
+   "measured": "50 frames, min contrast 100.5",
+   "target": "> 6 levels",
+   "note": ""
+  },
+  {
+   "check": "Continuous animation",
+   "result": "PASS",
+   "measured": "min 1 s \u0394 2.78",
+   "target": "> 0.3",
+   "note": ""
+  },
+  {
+   "check": "No frozen segments \u2265 2 s (before end card)",
+   "result": "PASS",
+   "measured": "none",
+   "target": "none",
+   "note": ""
+  }
+ ],
+ "gl_mode": "stub",
+ "summary": {
+  "pass": 20,
+  "fail": 0
+ }
+}

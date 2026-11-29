@@ -197,9 +197,27 @@ def srt_wrap(text, maxc=42):
     return "\n".join(lines + [cur])
 
 
+def srt_wrap_clauses(text, maxc=64):
+    """Break at clause punctuation (, . ; : ! ?) where possible, packing clauses up to maxc chars per line."""
+    clauses, cur = [], []
+    for tok in text.split():
+        cur.append(tok)
+        if re.search(r"[,.;:!?]$", tok):
+            clauses.append(" ".join(cur)); cur = []
+    if cur:
+        clauses.append(" ".join(cur))
+    lines = []
+    for cl in clauses:
+        if lines and len(lines[-1]) + 1 + len(cl) <= maxc:
+            lines[-1] += " " + cl
+        else:
+            lines += srt_wrap(cl, maxc).split("\n") if len(cl) > maxc else [cl]
+    return "\n".join(lines)
+
+
 def write_srt(path, cues, end_card=None, duration=None, maxc=42):
     with open(path, "w") as f:
         for i, c in enumerate(cues, 1):
             f.write(f"{i}\n{srt_time(c['start'])} --> {srt_time(c['end'])}\n{srt_wrap(c['text'], maxc)}\n\n")
         if end_card:
-            f.write(f"{len(cues) + 1}\n{srt_time(end_card['start'] + 0.6)} --> {srt_time(duration - 0.5)}\n{srt_wrap(end_card['text'], 64)}\n\n")
+            f.write(f"{len(cues) + 1}\n{srt_time(end_card['start'] + 0.6)} --> {srt_time(duration - 0.5)}\n{srt_wrap_clauses(end_card['text'], 64)}\n\n")

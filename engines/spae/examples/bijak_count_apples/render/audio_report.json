@@ -1,0 +1,18 @@
+{
+ "master": {
+  "limiter_ceiling_db": -3.0,
+  "pre_gain_db": 4.74,
+  "makeup_gain_db": -0.3,
+  "output": {
+   "I": -14.0,
+   "LRA": 4.5,
+   "TP": -3.2
+  },
+  "mode": "linear make-up after limiter"
+ },
+ "vo_lufs_in_speech": -16.73,
+ "bed_lufs_in_speech": -29.01,
+ "voice_over_bed_db": 12.28,
+ "duck_depth_db": 10.0,
+ "limiter_max_gain_reduction_db": 3.86
+}

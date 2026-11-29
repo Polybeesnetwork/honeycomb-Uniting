@@ -5,8 +5,8 @@ Rig: root (hip/feet anchor) -> shoulders (breathing + slump) -> neck -> head piv
      -> 2-bone IK arms (near arm in front of the body, far arm behind) with optional held props
      -> legs (optional; hidden when the character stands behind a counter).
 Face: eye (blink, gaze, eye-smile), brow, mouth (smile/frown, open), blush, ear, nose.
-Drawing code is a faithful port of STRATA-MEDIA-002 cartoon.py (pixel parity verified by tests/test_parity.py
-for the baseline character spec); generalised with palettes, proportions, hair styles, outfits, facing, scale.
+Drawing code is a faithful port of STRATA-MEDIA-002 cartoon.py (bit-identical pixels asserted by tests/test_parity.py:
+36 face/pose/time cases with the baseline spec); generalised with palettes, proportions, hair styles, outfits, facing, scale.
 """
 import math
 from ..gfx.backend import skia

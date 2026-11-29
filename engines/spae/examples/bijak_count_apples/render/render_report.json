@@ -1,0 +1,17 @@
+{
+ "frames": 330,
+ "seconds": 61.9,
+ "rc": 0,
+ "out": "engines/spae/examples/bijak_count_apples/out/bijak_count_apples.mp4",
+ "gl_mode": "stub",
+ "stub_calls_per_worker_sample": [
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0
+ ]
+}
