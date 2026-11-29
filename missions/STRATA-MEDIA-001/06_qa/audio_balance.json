@@ -1,0 +1,7 @@
+{
+ "voice_LUFS_active": -15.76,
+ "bed_LUFS_under_voice": -35.69,
+ "bed_LUFS_in_gaps": -24.77,
+ "voice_to_bed_dB": 19.93,
+ "duck_depth_dB": 10.92
+}

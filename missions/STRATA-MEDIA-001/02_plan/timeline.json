@@ -1,0 +1,973 @@
+{
+ "fps": 30,
+ "width": 1920,
+ "height": 1080,
+ "duration": 53.9,
+ "endcard_start": 43.284,
+ "endcard": {
+  "duration": 10.6,
+  "text_fade_in": 0.8,
+  "fade_out": 0.9,
+  "text": "If you feel hopeless or think about harming yourself, please reach out to a trusted person or a local crisis helpline. You deserve support."
+ },
+ "crossfade": 0.6,
+ "lines": [
+  {
+   "id": "vo01",
+   "scene": 1,
+   "start": 1.0,
+   "end": 6.283,
+   "dur": 5.283,
+   "text": "If you're watching this late at night because your heart feels broken, I want you to know something."
+  },
+  {
+   "id": "vo02",
+   "scene": 1,
+   "start": 6.983,
+   "end": 10.222,
+   "dur": 3.239,
+   "text": "You're not weak. And you're not alone."
+  },
+  {
+   "id": "vo03",
+   "scene": 2,
+   "start": 11.522,
+   "end": 14.157,
+   "dur": 2.635,
+   "text": "Heartbreak is a form of grief."
+  },
+  {
+   "id": "vo04",
+   "scene": 2,
+   "start": 14.757,
+   "end": 20.806,
+   "dur": 6.049,
+   "text": "Sometimes, we are not only grieving a person, but also the future we imagined with them."
+  },
+  {
+   "id": "vo05",
+   "scene": 3,
+   "start": 22.006,
+   "end": 24.224,
+   "dur": 2.218,
+   "text": "Healing doesn't mean forgetting."
+  },
+  {
+   "id": "vo06",
+   "scene": 3,
+   "start": 24.824,
+   "end": 30.107,
+   "dur": 5.283,
+   "text": "It means learning to carry your memories without allowing the pain to define your future."
+  },
+  {
+   "id": "vo07",
+   "scene": 4,
+   "start": 31.307,
+   "end": 35.394,
+   "dur": 4.087,
+   "text": "Take one small step today. Be patient with yourself."
+  },
+  {
+   "id": "vo08",
+   "scene": 4,
+   "start": 35.994,
+   "end": 40.684,
+   "dur": 4.69,
+   "text": "Healing takes time, and you deserve support along the way."
+  }
+ ],
+ "shots": [
+  {
+   "id": "s1a",
+   "scene": 1,
+   "still": "s1a_rain_window.png",
+   "until_line_end": null,
+   "cut_after": "vo01",
+   "camera": {
+    "zoom": [
+     1.0,
+     1.07
+    ],
+    "pan": [
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.015,
+      -0.01
+     ]
+    ]
+   },
+   "fx": [
+    "rain"
+   ],
+   "grade": "night",
+   "start": 0.0,
+   "end": 6.633
+  },
+  {
+   "id": "s1b",
+   "scene": 1,
+   "still": "s1b_phone_bed.png",
+   "cut_after": "vo02",
+   "camera": {
+    "zoom": [
+     1.06,
+     1.02
+    ],
+    "pan": [
+     [
+      -0.02,
+      0.0
+     ],
+     [
+      0.02,
+      0.0
+     ]
+    ]
+   },
+   "fx": [
+    "rain_shadow",
+    "phone_glow"
+   ],
+   "grade": "night",
+   "start": 6.633,
+   "end": 10.872
+  },
+  {
+   "id": "s2a",
+   "scene": 2,
+   "still": "s2a_window_tea.png",
+   "cut_after": "vo04",
+   "camera": {
+    "zoom": [
+     1.02,
+     1.08
+    ],
+    "pan": [
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.01,
+      -0.005
+     ]
+    ]
+   },
+   "fx": [
+    "rain_light"
+   ],
+   "grade": "dusk",
+   "cut_at_cue": "but also the future we imagined with them.",
+   "start": 10.872,
+   "end": 17.802
+  },
+  {
+   "id": "s2b",
+   "scene": 2,
+   "still": "s2b_tea_hands.png",
+   "cut_after": "vo04",
+   "camera": {
+    "zoom": [
+     1.08,
+     1.03
+    ],
+    "pan": [
+     [
+      0.01,
+      0.0
+     ],
+     [
+      -0.01,
+      0.0
+     ]
+    ]
+   },
+   "fx": [
+    "steam"
+   ],
+   "grade": "dusk",
+   "start": 17.802,
+   "end": 21.406
+  },
+  {
+   "id": "s3a",
+   "scene": 3,
+   "still": "s3a_open_window.png",
+   "cut_after": "vo06",
+   "camera": {
+    "zoom": [
+     1.03,
+     1.09
+    ],
+    "pan": [
+     [
+      0.0,
+      0.0
+     ],
+     [
+      -0.012,
+      -0.006
+     ]
+    ]
+   },
+   "fx": [
+    "dust",
+    "sun_bloom"
+   ],
+   "grade": "morning",
+   "transition_in": "light",
+   "cut_at_cue": "without allowing the pain to define your future.",
+   "start": 21.406,
+   "end": 27.139
+  },
+  {
+   "id": "s3b",
+   "scene": 3,
+   "still": "s3b_plant_crack.png",
+   "cut_after": "vo06",
+   "camera": {
+    "zoom": [
+     1.02,
+     1.1
+    ],
+    "pan": [
+     [
+      0.0,
+      0.01
+     ],
+     [
+      0.0,
+      -0.005
+     ]
+    ]
+   },
+   "fx": [
+    "dust"
+   ],
+   "grade": "morning",
+   "start": 27.139,
+   "end": 30.707
+  },
+  {
+   "id": "s4a",
+   "scene": 4,
+   "still": "s4a_hillside_profile.png",
+   "cut_after": "vo07",
+   "camera": {
+    "zoom": [
+     1.04,
+     1.09
+    ],
+    "pan": [
+     [
+      0.015,
+      0.0
+     ],
+     [
+      -0.01,
+      0.0
+     ]
+    ]
+   },
+   "fx": [
+    "motes"
+   ],
+   "grade": "golden",
+   "start": 30.707,
+   "end": 35.694
+  },
+  {
+   "id": "s4b",
+   "scene": 4,
+   "still": "s4b_hillside_wide.png",
+   "cut_after": "vo08",
+   "camera": {
+    "zoom": [
+     1.1,
+     1.02
+    ],
+    "pan": [
+     [
+      0.0,
+      0.01
+     ],
+     [
+      0.0,
+      -0.01
+     ]
+    ]
+   },
+   "fx": [
+    "motes"
+   ],
+   "grade": "golden",
+   "start": 35.694,
+   "end": 43.284
+  }
+ ],
+ "cues": [
+  {
+   "text": "If you're watching this late at night",
+   "start": 1.11,
+   "last_word_end": 2.87,
+   "words": [
+    {
+     "text": "If",
+     "start": 1.11,
+     "end": 1.27,
+     "conf": 0.986
+    },
+    {
+     "text": "you're",
+     "start": 1.27,
+     "end": 1.43,
+     "conf": 0.962
+    },
+    {
+     "text": "watching",
+     "start": 1.43,
+     "end": 1.96,
+     "conf": 0.929
+    },
+    {
+     "text": "this",
+     "start": 1.96,
+     "end": 2.18,
+     "conf": 0.978
+    },
+    {
+     "text": "late",
+     "start": 2.18,
+     "end": 2.5,
+     "conf": 0.954
+    },
+    {
+     "text": "at",
+     "start": 2.5,
+     "end": 2.6,
+     "conf": 0.976
+    },
+    {
+     "text": "night",
+     "start": 2.6,
+     "end": 2.87,
+     "conf": 0.974
+    }
+   ],
+   "line": "vo01",
+   "end": 2.83
+  },
+  {
+   "text": "because your heart feels broken,",
+   "start": 2.87,
+   "last_word_end": 4.4,
+   "words": [
+    {
+     "text": "because",
+     "start": 2.87,
+     "end": 3.14,
+     "conf": 0.976
+    },
+    {
+     "text": "your",
+     "start": 3.14,
+     "end": 3.28,
+     "conf": 0.95
+    },
+    {
+     "text": "heart",
+     "start": 3.28,
+     "end": 3.64,
+     "conf": 0.97
+    },
+    {
+     "text": "feels",
+     "start": 3.64,
+     "end": 3.93,
+     "conf": 0.971
+    },
+    {
+     "text": "broken,",
+     "start": 3.93,
+     "end": 4.4,
+     "conf": 0.956
+    }
+   ],
+   "line": "vo01",
+   "end": 4.82
+  },
+  {
+   "text": "I want you to know something.",
+   "start": 4.86,
+   "last_word_end": 6.16,
+   "words": [
+    {
+     "text": "I",
+     "start": 4.86,
+     "end": 4.96,
+     "conf": 0.973
+    },
+    {
+     "text": "want",
+     "start": 4.96,
+     "end": 5.31,
+     "conf": 0.967
+    },
+    {
+     "text": "you",
+     "start": 5.31,
+     "end": 5.38,
+     "conf": 0.98
+    },
+    {
+     "text": "to",
+     "start": 5.38,
+     "end": 5.48,
+     "conf": 0.978
+    },
+    {
+     "text": "know",
+     "start": 5.48,
+     "end": 5.68,
+     "conf": 0.982
+    },
+    {
+     "text": "something.",
+     "start": 5.68,
+     "end": 6.16,
+     "conf": 0.959
+    }
+   ],
+   "line": "vo01",
+   "end": 6.61
+  },
+  {
+   "text": "You're not weak.",
+   "start": 7.073,
+   "last_word_end": 8.113,
+   "words": [
+    {
+     "text": "You're",
+     "start": 7.073,
+     "end": 7.333,
+     "conf": 0.967
+    },
+    {
+     "text": "not",
+     "start": 7.333,
+     "end": 7.703,
+     "conf": 0.941
+    },
+    {
+     "text": "weak.",
+     "start": 7.703,
+     "end": 8.113,
+     "conf": 0.95
+    }
+   ],
+   "line": "vo02",
+   "end": 8.553
+  },
+  {
+   "text": "And you're not alone.",
+   "start": 8.593,
+   "last_word_end": 9.983,
+   "words": [
+    {
+     "text": "And",
+     "start": 8.593,
+     "end": 8.773,
+     "conf": 0.982
+    },
+    {
+     "text": "you're",
+     "start": 8.773,
+     "end": 8.943,
+     "conf": 0.984
+    },
+    {
+     "text": "not",
+     "start": 8.943,
+     "end": 9.413,
+     "conf": 0.926
+    },
+    {
+     "text": "alone.",
+     "start": 9.413,
+     "end": 9.983,
+     "conf": 0.933
+    }
+   ],
+   "line": "vo02",
+   "end": 10.433
+  },
+  {
+   "text": "Heartbreak is a form of grief.",
+   "start": 11.642,
+   "last_word_end": 14.002,
+   "words": [
+    {
+     "text": "Heartbreak",
+     "start": 11.642,
+     "end": 12.492,
+     "conf": 0.897
+    },
+    {
+     "text": "is",
+     "start": 12.652,
+     "end": 12.802,
+     "conf": 0.983
+    },
+    {
+     "text": "a",
+     "start": 12.802,
+     "end": 12.842,
+     "conf": 0.995
+    },
+    {
+     "text": "form",
+     "start": 12.842,
+     "end": 13.322,
+     "conf": 0.963
+    },
+    {
+     "text": "of",
+     "start": 13.322,
+     "end": 13.432,
+     "conf": 0.989
+    },
+    {
+     "text": "grief.",
+     "start": 13.432,
+     "end": 14.002,
+     "conf": 0.95
+    }
+   ],
+   "line": "vo03",
+   "end": 14.452
+  },
+  {
+   "text": "Sometimes, we are not only grieving a person,",
+   "start": 14.857,
+   "last_word_end": 17.607,
+   "words": [
+    {
+     "text": "Sometimes,",
+     "start": 14.857,
+     "end": 15.697,
+     "conf": 0.95
+    },
+    {
+     "text": "we",
+     "start": 15.827,
+     "end": 15.987,
+     "conf": 0.985
+    },
+    {
+     "text": "are",
+     "start": 15.987,
+     "end": 16.017,
+     "conf": 0.976
+    },
+    {
+     "text": "not",
+     "start": 16.017,
+     "end": 16.237,
+     "conf": 0.957
+    },
+    {
+     "text": "only",
+     "start": 16.237,
+     "end": 16.507,
+     "conf": 0.921
+    },
+    {
+     "text": "grieving",
+     "start": 16.507,
+     "end": 17.037,
+     "conf": 0.935
+    },
+    {
+     "text": "a",
+     "start": 17.037,
+     "end": 17.117,
+     "conf": 0.989
+    },
+    {
+     "text": "person,",
+     "start": 17.117,
+     "end": 17.607,
+     "conf": 0.87
+    }
+   ],
+   "line": "vo04",
+   "end": 17.957
+  },
+  {
+   "text": "but also the future we imagined with them.",
+   "start": 17.997,
+   "last_word_end": 20.607,
+   "words": [
+    {
+     "text": "but",
+     "start": 17.997,
+     "end": 18.177,
+     "conf": 0.974
+    },
+    {
+     "text": "also",
+     "start": 18.177,
+     "end": 18.567,
+     "conf": 0.951
+    },
+    {
+     "text": "the",
+     "start": 18.567,
+     "end": 18.677,
+     "conf": 0.989
+    },
+    {
+     "text": "future",
+     "start": 18.677,
+     "end": 19.257,
+     "conf": 0.929
+    },
+    {
+     "text": "we",
+     "start": 19.257,
+     "end": 19.477,
+     "conf": 0.966
+    },
+    {
+     "text": "imagined",
+     "start": 19.477,
+     "end": 20.117,
+     "conf": 0.947
+    },
+    {
+     "text": "with",
+     "start": 20.117,
+     "end": 20.337,
+     "conf": 0.978
+    },
+    {
+     "text": "them.",
+     "start": 20.337,
+     "end": 20.607,
+     "conf": 0.966
+    }
+   ],
+   "line": "vo04",
+   "end": 21.057
+  },
+  {
+   "text": "Healing doesn't mean forgetting.",
+   "start": 22.156,
+   "last_word_end": 23.976,
+   "words": [
+    {
+     "text": "Healing",
+     "start": 22.156,
+     "end": 22.646,
+     "conf": 0.926
+    },
+    {
+     "text": "doesn't",
+     "start": 22.646,
+     "end": 23.056,
+     "conf": 0.955
+    },
+    {
+     "text": "mean",
+     "start": 23.056,
+     "end": 23.296,
+     "conf": 0.98
+    },
+    {
+     "text": "forgetting.",
+     "start": 23.296,
+     "end": 23.976,
+     "conf": 0.935
+    }
+   ],
+   "line": "vo05",
+   "end": 24.426
+  },
+  {
+   "text": "It means learning to carry your memories",
+   "start": 24.934,
+   "last_word_end": 26.994,
+   "words": [
+    {
+     "text": "It",
+     "start": 24.934,
+     "end": 25.074,
+     "conf": 0.979
+    },
+    {
+     "text": "means",
+     "start": 25.074,
+     "end": 25.334,
+     "conf": 0.98
+    },
+    {
+     "text": "learning",
+     "start": 25.334,
+     "end": 25.834,
+     "conf": 0.931
+    },
+    {
+     "text": "to",
+     "start": 25.834,
+     "end": 25.954,
+     "conf": 0.988
+    },
+    {
+     "text": "carry",
+     "start": 25.954,
+     "end": 26.324,
+     "conf": 0.973
+    },
+    {
+     "text": "your",
+     "start": 26.324,
+     "end": 26.494,
+     "conf": 0.939
+    },
+    {
+     "text": "memories",
+     "start": 26.494,
+     "end": 26.994,
+     "conf": 0.96
+    }
+   ],
+   "line": "vo06",
+   "end": 27.244
+  },
+  {
+   "text": "without allowing the pain to define your future.",
+   "start": 27.284,
+   "last_word_end": 29.874,
+   "words": [
+    {
+     "text": "without",
+     "start": 27.284,
+     "end": 27.704,
+     "conf": 0.939
+    },
+    {
+     "text": "allowing",
+     "start": 27.704,
+     "end": 28.074,
+     "conf": 0.972
+    },
+    {
+     "text": "the",
+     "start": 28.074,
+     "end": 28.154,
+     "conf": 0.99
+    },
+    {
+     "text": "pain",
+     "start": 28.154,
+     "end": 28.604,
+     "conf": 0.969
+    },
+    {
+     "text": "to",
+     "start": 28.604,
+     "end": 28.714,
+     "conf": 0.983
+    },
+    {
+     "text": "define",
+     "start": 28.714,
+     "end": 29.224,
+     "conf": 0.968
+    },
+    {
+     "text": "your",
+     "start": 29.224,
+     "end": 29.374,
+     "conf": 0.958
+    },
+    {
+     "text": "future.",
+     "start": 29.374,
+     "end": 29.874,
+     "conf": 0.96
+    }
+   ],
+   "line": "vo06",
+   "end": 30.324
+  },
+  {
+   "text": "Take one small step today.",
+   "start": 31.417,
+   "last_word_end": 33.257,
+   "words": [
+    {
+     "text": "Take",
+     "start": 31.417,
+     "end": 31.697,
+     "conf": 0.976
+    },
+    {
+     "text": "one",
+     "start": 31.697,
+     "end": 32.047,
+     "conf": 0.956
+    },
+    {
+     "text": "small",
+     "start": 32.047,
+     "end": 32.407,
+     "conf": 0.978
+    },
+    {
+     "text": "step",
+     "start": 32.407,
+     "end": 32.787,
+     "conf": 0.967
+    },
+    {
+     "text": "today.",
+     "start": 32.787,
+     "end": 33.257,
+     "conf": 0.959
+    }
+   ],
+   "line": "vo07",
+   "end": 33.707
+  },
+  {
+   "text": "Be patient with yourself.",
+   "start": 33.747,
+   "last_word_end": 35.187,
+   "words": [
+    {
+     "text": "Be",
+     "start": 33.747,
+     "end": 33.937,
+     "conf": 0.982
+    },
+    {
+     "text": "patient",
+     "start": 33.937,
+     "end": 34.497,
+     "conf": 0.954
+    },
+    {
+     "text": "with",
+     "start": 34.497,
+     "end": 34.617,
+     "conf": 0.987
+    },
+    {
+     "text": "yourself.",
+     "start": 34.617,
+     "end": 35.187,
+     "conf": 0.953
+    }
+   ],
+   "line": "vo07",
+   "end": 35.637
+  },
+  {
+   "text": "Healing takes time,",
+   "start": 36.084,
+   "last_word_end": 37.594,
+   "words": [
+    {
+     "text": "Healing",
+     "start": 36.084,
+     "end": 36.684,
+     "conf": 0.913
+    },
+    {
+     "text": "takes",
+     "start": 36.684,
+     "end": 37.074,
+     "conf": 0.969
+    },
+    {
+     "text": "time,",
+     "start": 37.074,
+     "end": 37.594,
+     "conf": 0.951
+    }
+   ],
+   "line": "vo08",
+   "end": 38.044
+  },
+  {
+   "text": "and you deserve support along the way.",
+   "start": 38.144,
+   "last_word_end": 40.524,
+   "words": [
+    {
+     "text": "and",
+     "start": 38.144,
+     "end": 38.344,
+     "conf": 0.981
+    },
+    {
+     "text": "you",
+     "start": 38.344,
+     "end": 38.484,
+     "conf": 0.988
+    },
+    {
+     "text": "deserve",
+     "start": 38.484,
+     "end": 39.084,
+     "conf": 0.937
+    },
+    {
+     "text": "support",
+     "start": 39.084,
+     "end": 39.734,
+     "conf": 0.933
+    },
+    {
+     "text": "along",
+     "start": 39.734,
+     "end": 40.034,
+     "conf": 0.952
+    },
+    {
+     "text": "the",
+     "start": 40.034,
+     "end": 40.094,
+     "conf": 0.991
+    },
+    {
+     "text": "way.",
+     "start": 40.094,
+     "end": 40.524,
+     "conf": 0.978
+    }
+   ],
+   "line": "vo08",
+   "end": 40.974
+  }
+ ],
+ "key_words": [
+  "alone",
+  "broken",
+  "forgetting",
+  "future",
+  "grief",
+  "healing",
+  "memories",
+  "patient",
+  "step",
+  "support",
+  "time",
+  "weak"
+ ]
+}

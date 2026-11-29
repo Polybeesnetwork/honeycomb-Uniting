@@ -1,0 +1,326 @@
+{
+ "fps": 30,
+ "width": 1920,
+ "height": 1080,
+ "sample_rate": 48000,
+ "vo_start": 1.0,
+ "comment": "Audio-first timeline. Each VO line is placed after the previous one ends plus 'pause_after' of the previous line. Shots are cut at pause midpoints (computed in build_audio.py from real VO durations). Optional 'cut_at_cue': cut inside the line, in the word gap just before that caption cue starts.",
+ "lines": [
+  {
+   "id": "vo01",
+   "scene": 1,
+   "pause_after": 0.7,
+   "text": "If you're watching this late at night because your heart feels broken, I want you to know something.",
+   "cues": [
+    "If you're watching this late at night",
+    "because your heart feels broken,",
+    "I want you to know something."
+   ]
+  },
+  {
+   "id": "vo02",
+   "scene": 1,
+   "pause_after": 1.3,
+   "text": "You're not weak. And you're not alone.",
+   "cues": [
+    "You're not weak.",
+    "And you're not alone."
+   ]
+  },
+  {
+   "id": "vo03",
+   "scene": 2,
+   "pause_after": 0.6,
+   "text": "Heartbreak is a form of grief.",
+   "cues": [
+    "Heartbreak is a form of grief."
+   ]
+  },
+  {
+   "id": "vo04",
+   "scene": 2,
+   "pause_after": 1.2,
+   "text": "Sometimes, we are not only grieving a person, but also the future we imagined with them.",
+   "cues": [
+    "Sometimes, we are not only grieving a person,",
+    "but also the future we imagined with them."
+   ]
+  },
+  {
+   "id": "vo05",
+   "scene": 3,
+   "pause_after": 0.6,
+   "text": "Healing doesn't mean forgetting.",
+   "cues": [
+    "Healing doesn't mean forgetting."
+   ]
+  },
+  {
+   "id": "vo06",
+   "scene": 3,
+   "pause_after": 1.2,
+   "text": "It means learning to carry your memories without allowing the pain to define your future.",
+   "cues": [
+    "It means learning to carry your memories",
+    "without allowing the pain to define your future."
+   ]
+  },
+  {
+   "id": "vo07",
+   "scene": 4,
+   "pause_after": 0.6,
+   "text": "Take one small step today. Be patient with yourself.",
+   "cues": [
+    "Take one small step today.",
+    "Be patient with yourself."
+   ]
+  },
+  {
+   "id": "vo08",
+   "scene": 4,
+   "pause_after": 2.6,
+   "text": "Healing takes time, and you deserve support along the way.",
+   "cues": [
+    "Healing takes time,",
+    "and you deserve support along the way."
+   ]
+  }
+ ],
+ "key_words": [
+  "broken",
+  "weak",
+  "alone",
+  "grief",
+  "future",
+  "healing",
+  "forgetting",
+  "memories",
+  "step",
+  "patient",
+  "time",
+  "support"
+ ],
+ "end_card": {
+  "duration": 10.6,
+  "text_fade_in": 0.8,
+  "fade_out": 0.9,
+  "text": "If you feel hopeless or think about harming yourself, please reach out to a trusted person or a local crisis helpline. You deserve support."
+ },
+ "shots": [
+  {
+   "id": "s1a",
+   "scene": 1,
+   "still": "s1a_rain_window.png",
+   "until_line_end": null,
+   "cut_after": "vo01",
+   "camera": {
+    "zoom": [
+     1.0,
+     1.07
+    ],
+    "pan": [
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.015,
+      -0.01
+     ]
+    ]
+   },
+   "fx": [
+    "rain"
+   ],
+   "grade": "night"
+  },
+  {
+   "id": "s1b",
+   "scene": 1,
+   "still": "s1b_phone_bed.png",
+   "cut_after": "vo02",
+   "camera": {
+    "zoom": [
+     1.06,
+     1.02
+    ],
+    "pan": [
+     [
+      -0.02,
+      0.0
+     ],
+     [
+      0.02,
+      0.0
+     ]
+    ]
+   },
+   "fx": [
+    "rain_shadow",
+    "phone_glow"
+   ],
+   "grade": "night"
+  },
+  {
+   "id": "s2a",
+   "scene": 2,
+   "still": "s2a_window_tea.png",
+   "cut_after": "vo04",
+   "camera": {
+    "zoom": [
+     1.02,
+     1.08
+    ],
+    "pan": [
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.01,
+      -0.005
+     ]
+    ]
+   },
+   "fx": [
+    "rain_light"
+   ],
+   "grade": "dusk",
+   "cut_at_cue": "but also the future we imagined with them."
+  },
+  {
+   "id": "s2b",
+   "scene": 2,
+   "still": "s2b_tea_hands.png",
+   "cut_after": "vo04",
+   "camera": {
+    "zoom": [
+     1.08,
+     1.03
+    ],
+    "pan": [
+     [
+      0.01,
+      0.0
+     ],
+     [
+      -0.01,
+      0.0
+     ]
+    ]
+   },
+   "fx": [
+    "steam"
+   ],
+   "grade": "dusk"
+  },
+  {
+   "id": "s3a",
+   "scene": 3,
+   "still": "s3a_open_window.png",
+   "cut_after": "vo06",
+   "camera": {
+    "zoom": [
+     1.03,
+     1.09
+    ],
+    "pan": [
+     [
+      0.0,
+      0.0
+     ],
+     [
+      -0.012,
+      -0.006
+     ]
+    ]
+   },
+   "fx": [
+    "dust",
+    "sun_bloom"
+   ],
+   "grade": "morning",
+   "transition_in": "light",
+   "cut_at_cue": "without allowing the pain to define your future."
+  },
+  {
+   "id": "s3b",
+   "scene": 3,
+   "still": "s3b_plant_crack.png",
+   "cut_after": "vo06",
+   "camera": {
+    "zoom": [
+     1.02,
+     1.1
+    ],
+    "pan": [
+     [
+      0.0,
+      0.01
+     ],
+     [
+      0.0,
+      -0.005
+     ]
+    ]
+   },
+   "fx": [
+    "dust"
+   ],
+   "grade": "morning"
+  },
+  {
+   "id": "s4a",
+   "scene": 4,
+   "still": "s4a_hillside_profile.png",
+   "cut_after": "vo07",
+   "camera": {
+    "zoom": [
+     1.04,
+     1.09
+    ],
+    "pan": [
+     [
+      0.015,
+      0.0
+     ],
+     [
+      -0.01,
+      0.0
+     ]
+    ]
+   },
+   "fx": [
+    "motes"
+   ],
+   "grade": "golden"
+  },
+  {
+   "id": "s4b",
+   "scene": 4,
+   "still": "s4b_hillside_wide.png",
+   "cut_after": "vo08",
+   "camera": {
+    "zoom": [
+     1.1,
+     1.02
+    ],
+    "pan": [
+     [
+      0.0,
+      0.01
+     ],
+     [
+      0.0,
+      -0.01
+     ]
+    ]
+   },
+   "fx": [
+    "motes"
+   ],
+   "grade": "golden"
+  }
+ ],
+ "crossfade": 0.6
+}

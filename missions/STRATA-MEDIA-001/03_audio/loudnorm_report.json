@@ -1,0 +1,28 @@
+{
+ "pass1_measured": {
+  "input_i": "-14.27",
+  "input_tp": "-2.63",
+  "input_lra": "8.50",
+  "input_thresh": "-25.29",
+  "output_i": "-14.80",
+  "output_tp": "-1.50",
+  "output_lra": "6.30",
+  "output_thresh": "-25.75",
+  "normalization_type": "dynamic",
+  "target_offset": "0.80"
+ },
+ "pass2_result": {
+  "input_i": "-14.12",
+  "input_tp": "-2.70",
+  "input_lra": "8.40",
+  "input_thresh": "-25.06",
+  "output_i": "-13.85",
+  "output_tp": "-2.43",
+  "output_lra": "8.40",
+  "output_thresh": "-24.79",
+  "normalization_type": "linear",
+  "target_offset": "-0.15"
+ },
+ "duration": 53.9,
+ "endcard_start": 43.284
+}

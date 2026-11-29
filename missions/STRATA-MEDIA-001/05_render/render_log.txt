@@ -1,0 +1,13 @@
+frame 0/1617  4s
+frame 144/1617  38s
+frame 288/1617  78s
+frame 432/1617  117s
+frame 576/1617  157s
+frame 720/1617  199s
+frame 864/1617  240s
+frame 1008/1617  279s
+frame 1152/1617  319s
+frame 1296/1617  360s
+frame 1440/1617  398s
+frame 1584/1617  436s
+done rc=0 frames=1617 elapsed=443s -> /home/user/honeycomb-Uniting/missions/STRATA-MEDIA-001/07_final/final.mp4

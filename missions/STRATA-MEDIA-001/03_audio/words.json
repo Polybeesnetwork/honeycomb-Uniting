@@ -1,0 +1,600 @@
+{
+ "engine": "pocketsphinx 5.1.1 forced alignment (en-us acoustic model, 10 ms frames)",
+ "words": [
+  {
+   "text": "If",
+   "start": 1.11,
+   "end": 1.27,
+   "conf": 0.986,
+   "line": "vo01"
+  },
+  {
+   "text": "you're",
+   "start": 1.27,
+   "end": 1.43,
+   "conf": 0.962,
+   "line": "vo01"
+  },
+  {
+   "text": "watching",
+   "start": 1.43,
+   "end": 1.96,
+   "conf": 0.929,
+   "line": "vo01"
+  },
+  {
+   "text": "this",
+   "start": 1.96,
+   "end": 2.18,
+   "conf": 0.978,
+   "line": "vo01"
+  },
+  {
+   "text": "late",
+   "start": 2.18,
+   "end": 2.5,
+   "conf": 0.954,
+   "line": "vo01"
+  },
+  {
+   "text": "at",
+   "start": 2.5,
+   "end": 2.6,
+   "conf": 0.976,
+   "line": "vo01"
+  },
+  {
+   "text": "night",
+   "start": 2.6,
+   "end": 2.87,
+   "conf": 0.974,
+   "line": "vo01"
+  },
+  {
+   "text": "because",
+   "start": 2.87,
+   "end": 3.14,
+   "conf": 0.976,
+   "line": "vo01"
+  },
+  {
+   "text": "your",
+   "start": 3.14,
+   "end": 3.28,
+   "conf": 0.95,
+   "line": "vo01"
+  },
+  {
+   "text": "heart",
+   "start": 3.28,
+   "end": 3.64,
+   "conf": 0.97,
+   "line": "vo01"
+  },
+  {
+   "text": "feels",
+   "start": 3.64,
+   "end": 3.93,
+   "conf": 0.971,
+   "line": "vo01"
+  },
+  {
+   "text": "broken,",
+   "start": 3.93,
+   "end": 4.4,
+   "conf": 0.956,
+   "line": "vo01"
+  },
+  {
+   "text": "I",
+   "start": 4.86,
+   "end": 4.96,
+   "conf": 0.973,
+   "line": "vo01"
+  },
+  {
+   "text": "want",
+   "start": 4.96,
+   "end": 5.31,
+   "conf": 0.967,
+   "line": "vo01"
+  },
+  {
+   "text": "you",
+   "start": 5.31,
+   "end": 5.38,
+   "conf": 0.98,
+   "line": "vo01"
+  },
+  {
+   "text": "to",
+   "start": 5.38,
+   "end": 5.48,
+   "conf": 0.978,
+   "line": "vo01"
+  },
+  {
+   "text": "know",
+   "start": 5.48,
+   "end": 5.68,
+   "conf": 0.982,
+   "line": "vo01"
+  },
+  {
+   "text": "something.",
+   "start": 5.68,
+   "end": 6.16,
+   "conf": 0.959,
+   "line": "vo01"
+  },
+  {
+   "text": "You're",
+   "start": 7.073,
+   "end": 7.333,
+   "conf": 0.967,
+   "line": "vo02"
+  },
+  {
+   "text": "not",
+   "start": 7.333,
+   "end": 7.703,
+   "conf": 0.941,
+   "line": "vo02"
+  },
+  {
+   "text": "weak.",
+   "start": 7.703,
+   "end": 8.113,
+   "conf": 0.95,
+   "line": "vo02"
+  },
+  {
+   "text": "And",
+   "start": 8.593,
+   "end": 8.773,
+   "conf": 0.982,
+   "line": "vo02"
+  },
+  {
+   "text": "you're",
+   "start": 8.773,
+   "end": 8.943,
+   "conf": 0.984,
+   "line": "vo02"
+  },
+  {
+   "text": "not",
+   "start": 8.943,
+   "end": 9.413,
+   "conf": 0.926,
+   "line": "vo02"
+  },
+  {
+   "text": "alone.",
+   "start": 9.413,
+   "end": 9.983,
+   "conf": 0.933,
+   "line": "vo02"
+  },
+  {
+   "text": "Heartbreak",
+   "start": 11.642,
+   "end": 12.492,
+   "conf": 0.897,
+   "line": "vo03"
+  },
+  {
+   "text": "is",
+   "start": 12.652,
+   "end": 12.802,
+   "conf": 0.983,
+   "line": "vo03"
+  },
+  {
+   "text": "a",
+   "start": 12.802,
+   "end": 12.842,
+   "conf": 0.995,
+   "line": "vo03"
+  },
+  {
+   "text": "form",
+   "start": 12.842,
+   "end": 13.322,
+   "conf": 0.963,
+   "line": "vo03"
+  },
+  {
+   "text": "of",
+   "start": 13.322,
+   "end": 13.432,
+   "conf": 0.989,
+   "line": "vo03"
+  },
+  {
+   "text": "grief.",
+   "start": 13.432,
+   "end": 14.002,
+   "conf": 0.95,
+   "line": "vo03"
+  },
+  {
+   "text": "Sometimes,",
+   "start": 14.857,
+   "end": 15.697,
+   "conf": 0.95,
+   "line": "vo04"
+  },
+  {
+   "text": "we",
+   "start": 15.827,
+   "end": 15.987,
+   "conf": 0.985,
+   "line": "vo04"
+  },
+  {
+   "text": "are",
+   "start": 15.987,
+   "end": 16.017,
+   "conf": 0.976,
+   "line": "vo04"
+  },
+  {
+   "text": "not",
+   "start": 16.017,
+   "end": 16.237,
+   "conf": 0.957,
+   "line": "vo04"
+  },
+  {
+   "text": "only",
+   "start": 16.237,
+   "end": 16.507,
+   "conf": 0.921,
+   "line": "vo04"
+  },
+  {
+   "text": "grieving",
+   "start": 16.507,
+   "end": 17.037,
+   "conf": 0.935,
+   "line": "vo04"
+  },
+  {
+   "text": "a",
+   "start": 17.037,
+   "end": 17.117,
+   "conf": 0.989,
+   "line": "vo04"
+  },
+  {
+   "text": "person,",
+   "start": 17.117,
+   "end": 17.607,
+   "conf": 0.87,
+   "line": "vo04"
+  },
+  {
+   "text": "but",
+   "start": 17.997,
+   "end": 18.177,
+   "conf": 0.974,
+   "line": "vo04"
+  },
+  {
+   "text": "also",
+   "start": 18.177,
+   "end": 18.567,
+   "conf": 0.951,
+   "line": "vo04"
+  },
+  {
+   "text": "the",
+   "start": 18.567,
+   "end": 18.677,
+   "conf": 0.989,
+   "line": "vo04"
+  },
+  {
+   "text": "future",
+   "start": 18.677,
+   "end": 19.257,
+   "conf": 0.929,
+   "line": "vo04"
+  },
+  {
+   "text": "we",
+   "start": 19.257,
+   "end": 19.477,
+   "conf": 0.966,
+   "line": "vo04"
+  },
+  {
+   "text": "imagined",
+   "start": 19.477,
+   "end": 20.117,
+   "conf": 0.947,
+   "line": "vo04"
+  },
+  {
+   "text": "with",
+   "start": 20.117,
+   "end": 20.337,
+   "conf": 0.978,
+   "line": "vo04"
+  },
+  {
+   "text": "them.",
+   "start": 20.337,
+   "end": 20.607,
+   "conf": 0.966,
+   "line": "vo04"
+  },
+  {
+   "text": "Healing",
+   "start": 22.156,
+   "end": 22.646,
+   "conf": 0.926,
+   "line": "vo05"
+  },
+  {
+   "text": "doesn't",
+   "start": 22.646,
+   "end": 23.056,
+   "conf": 0.955,
+   "line": "vo05"
+  },
+  {
+   "text": "mean",
+   "start": 23.056,
+   "end": 23.296,
+   "conf": 0.98,
+   "line": "vo05"
+  },
+  {
+   "text": "forgetting.",
+   "start": 23.296,
+   "end": 23.976,
+   "conf": 0.935,
+   "line": "vo05"
+  },
+  {
+   "text": "It",
+   "start": 24.934,
+   "end": 25.074,
+   "conf": 0.979,
+   "line": "vo06"
+  },
+  {
+   "text": "means",
+   "start": 25.074,
+   "end": 25.334,
+   "conf": 0.98,
+   "line": "vo06"
+  },
+  {
+   "text": "learning",
+   "start": 25.334,
+   "end": 25.834,
+   "conf": 0.931,
+   "line": "vo06"
+  },
+  {
+   "text": "to",
+   "start": 25.834,
+   "end": 25.954,
+   "conf": 0.988,
+   "line": "vo06"
+  },
+  {
+   "text": "carry",
+   "start": 25.954,
+   "end": 26.324,
+   "conf": 0.973,
+   "line": "vo06"
+  },
+  {
+   "text": "your",
+   "start": 26.324,
+   "end": 26.494,
+   "conf": 0.939,
+   "line": "vo06"
+  },
+  {
+   "text": "memories",
+   "start": 26.494,
+   "end": 26.994,
+   "conf": 0.96,
+   "line": "vo06"
+  },
+  {
+   "text": "without",
+   "start": 27.284,
+   "end": 27.704,
+   "conf": 0.939,
+   "line": "vo06"
+  },
+  {
+   "text": "allowing",
+   "start": 27.704,
+   "end": 28.074,
+   "conf": 0.972,
+   "line": "vo06"
+  },
+  {
+   "text": "the",
+   "start": 28.074,
+   "end": 28.154,
+   "conf": 0.99,
+   "line": "vo06"
+  },
+  {
+   "text": "pain",
+   "start": 28.154,
+   "end": 28.604,
+   "conf": 0.969,
+   "line": "vo06"
+  },
+  {
+   "text": "to",
+   "start": 28.604,
+   "end": 28.714,
+   "conf": 0.983,
+   "line": "vo06"
+  },
+  {
+   "text": "define",
+   "start": 28.714,
+   "end": 29.224,
+   "conf": 0.968,
+   "line": "vo06"
+  },
+  {
+   "text": "your",
+   "start": 29.224,
+   "end": 29.374,
+   "conf": 0.958,
+   "line": "vo06"
+  },
+  {
+   "text": "future.",
+   "start": 29.374,
+   "end": 29.874,
+   "conf": 0.96,
+   "line": "vo06"
+  },
+  {
+   "text": "Take",
+   "start": 31.417,
+   "end": 31.697,
+   "conf": 0.976,
+   "line": "vo07"
+  },
+  {
+   "text": "one",
+   "start": 31.697,
+   "end": 32.047,
+   "conf": 0.956,
+   "line": "vo07"
+  },
+  {
+   "text": "small",
+   "start": 32.047,
+   "end": 32.407,
+   "conf": 0.978,
+   "line": "vo07"
+  },
+  {
+   "text": "step",
+   "start": 32.407,
+   "end": 32.787,
+   "conf": 0.967,
+   "line": "vo07"
+  },
+  {
+   "text": "today.",
+   "start": 32.787,
+   "end": 33.257,
+   "conf": 0.959,
+   "line": "vo07"
+  },
+  {
+   "text": "Be",
+   "start": 33.747,
+   "end": 33.937,
+   "conf": 0.982,
+   "line": "vo07"
+  },
+  {
+   "text": "patient",
+   "start": 33.937,
+   "end": 34.497,
+   "conf": 0.954,
+   "line": "vo07"
+  },
+  {
+   "text": "with",
+   "start": 34.497,
+   "end": 34.617,
+   "conf": 0.987,
+   "line": "vo07"
+  },
+  {
+   "text": "yourself.",
+   "start": 34.617,
+   "end": 35.187,
+   "conf": 0.953,
+   "line": "vo07"
+  },
+  {
+   "text": "Healing",
+   "start": 36.084,
+   "end": 36.684,
+   "conf": 0.913,
+   "line": "vo08"
+  },
+  {
+   "text": "takes",
+   "start": 36.684,
+   "end": 37.074,
+   "conf": 0.969,
+   "line": "vo08"
+  },
+  {
+   "text": "time,",
+   "start": 37.074,
+   "end": 37.594,
+   "conf": 0.951,
+   "line": "vo08"
+  },
+  {
+   "text": "and",
+   "start": 38.144,
+   "end": 38.344,
+   "conf": 0.981,
+   "line": "vo08"
+  },
+  {
+   "text": "you",
+   "start": 38.344,
+   "end": 38.484,
+   "conf": 0.988,
+   "line": "vo08"
+  },
+  {
+   "text": "deserve",
+   "start": 38.484,
+   "end": 39.084,
+   "conf": 0.937,
+   "line": "vo08"
+  },
+  {
+   "text": "support",
+   "start": 39.084,
+   "end": 39.734,
+   "conf": 0.933,
+   "line": "vo08"
+  },
+  {
+   "text": "along",
+   "start": 39.734,
+   "end": 40.034,
+   "conf": 0.952,
+   "line": "vo08"
+  },
+  {
+   "text": "the",
+   "start": 40.034,
+   "end": 40.094,
+   "conf": 0.991,
+   "line": "vo08"
+  },
+  {
+   "text": "way.",
+   "start": 40.094,
+   "end": 40.524,
+   "conf": 0.978,
+   "line": "vo08"
+  }
+ ]
+}

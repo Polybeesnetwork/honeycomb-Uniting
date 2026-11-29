@@ -1,0 +1,175 @@
+[
+ {
+  "scene": 1,
+  "shot": 1,
+  "id": "s1a",
+  "start": "00:00.0",
+  "end": "00:06.6",
+  "duration_s": 6.63,
+  "vo_line": "If you're watching this late at night because your heart feels broken, I want you to know something.",
+  "type": "insert",
+  "has_character": false,
+  "still": "assets/stills/s1a_rain_window.png",
+  "mode": "text-to-image still -> animated",
+  "camera": "zoom 1.0->1.07, pan [0.0, 0.0]->[0.015, -0.01]",
+  "fx": [
+   "rain"
+  ],
+  "grade": "night",
+  "reason": "establishes late-night loneliness; rain = heaviness"
+ },
+ {
+  "scene": 1,
+  "shot": 2,
+  "id": "s1b",
+  "start": "00:06.6",
+  "end": "00:10.9",
+  "duration_s": 4.24,
+  "vo_line": "You're not weak. And you're not alone.",
+  "type": "close",
+  "has_character": false,
+  "still": "assets/stills/s1b_phone_bed.png",
+  "mode": "text-to-image still -> animated",
+  "camera": "zoom 1.06->1.02, pan [-0.02, 0.0]->[0.02, 0.0]",
+  "fx": [
+   "rain_shadow",
+   "phone_glow"
+  ],
+  "grade": "night",
+  "reason": "the glowing phone = waiting / scrolling at night; \"you're not alone\""
+ },
+ {
+  "scene": 2,
+  "shot": 3,
+  "id": "s2a",
+  "start": "00:10.9",
+  "end": "00:17.8",
+  "duration_s": 6.93,
+  "vo_line": "Heartbreak is a form of grief. Sometimes, we are not only grieving a person,",
+  "type": "wide",
+  "has_character": true,
+  "still": "assets/stills/s2a_window_tea.png",
+  "mode": "reference-image still -> animated (virtual camera + procedural FX)",
+  "camera": "zoom 1.02->1.08, pan [0.0, 0.0]->[0.01, -0.005]",
+  "fx": [
+   "rain_light"
+  ],
+  "grade": "dusk",
+  "reason": "character quietly reflecting = understanding grief"
+ },
+ {
+  "scene": 2,
+  "shot": 4,
+  "id": "s2b",
+  "start": "00:17.8",
+  "end": "00:21.4",
+  "duration_s": 3.6,
+  "vo_line": "Sometimes, we are not only grieving a person, but also the future we imagined with them.",
+  "type": "close",
+  "has_character": true,
+  "still": "assets/stills/s2b_tea_hands.png",
+  "mode": "reference-image still -> animated (virtual camera + procedural FX)",
+  "camera": "zoom 1.08->1.03, pan [0.01, 0.0]->[-0.01, 0.0]",
+  "fx": [
+   "steam"
+  ],
+  "grade": "dusk",
+  "reason": "warm tea in hands = small comfort while grieving an imagined future"
+ },
+ {
+  "scene": 3,
+  "shot": 5,
+  "id": "s3a",
+  "start": "00:21.4",
+  "end": "00:27.1",
+  "duration_s": 5.73,
+  "vo_line": "Healing doesn't mean forgetting. It means learning to carry your memories",
+  "type": "OTS",
+  "has_character": true,
+  "still": "assets/stills/s3a_open_window.png",
+  "mode": "reference-image still -> animated (virtual camera + procedural FX)",
+  "camera": "zoom 1.03->1.09, pan [0.0, 0.0]->[-0.012, -0.006]",
+  "fx": [
+   "dust",
+   "sun_bloom"
+  ],
+  "grade": "morning",
+  "reason": "opening the window = choosing to let light in (transformation)"
+ },
+ {
+  "scene": 3,
+  "shot": 6,
+  "id": "s3b",
+  "start": "00:27.1",
+  "end": "00:30.7",
+  "duration_s": 3.57,
+  "vo_line": "It means learning to carry your memories without allowing the pain to define your future.",
+  "type": "insert",
+  "has_character": false,
+  "still": "assets/stills/s3b_plant_crack.png",
+  "mode": "text-to-image still -> animated",
+  "camera": "zoom 1.02->1.1, pan [0.0, 0.01]->[0.0, -0.005]",
+  "fx": [
+   "dust"
+  ],
+  "grade": "morning",
+  "reason": "seedling through concrete = pain no longer defines the future"
+ },
+ {
+  "scene": 4,
+  "shot": 7,
+  "id": "s4a",
+  "start": "00:30.7",
+  "end": "00:35.7",
+  "duration_s": 4.99,
+  "vo_line": "Take one small step today. Be patient with yourself.",
+  "type": "close",
+  "has_character": true,
+  "still": "assets/stills/s4a_hillside_profile.png",
+  "mode": "reference-image still -> animated (virtual camera + procedural FX)",
+  "camera": "zoom 1.04->1.09, pan [0.015, 0.0]->[-0.01, 0.0]",
+  "fx": [
+   "motes"
+  ],
+  "grade": "golden",
+  "reason": "faint smile toward horizon = hope, \"one small step\""
+ },
+ {
+  "scene": 4,
+  "shot": 8,
+  "id": "s4b",
+  "start": "00:35.7",
+  "end": "00:43.3",
+  "duration_s": 7.59,
+  "vo_line": "Healing takes time, and you deserve support along the way.",
+  "type": "wide",
+  "has_character": true,
+  "still": "assets/stills/s4b_hillside_wide.png",
+  "mode": "reference-image still -> animated (virtual camera + procedural FX)",
+  "camera": "zoom 1.1->1.02, pan [0.0, 0.01]->[0.0, -0.01]",
+  "fx": [
+   "motes"
+  ],
+  "grade": "golden",
+  "reason": "open horizon = inner peace, support along the way"
+ },
+ {
+  "scene": "end",
+  "shot": 9,
+  "id": "endcard",
+  "start": "00:43.3",
+  "end": "00:53.9",
+  "duration_s": 10.62,
+  "vo_line": "(music only)",
+  "type": "motion_graphic",
+  "has_character": false,
+  "still": "assets/stills/s4b_hillside_wide.png (blurred 22px, 42% exposure)",
+  "mode": "motion graphic",
+  "camera": "zoom 1.00->1.04",
+  "fx": [
+   "motes"
+  ],
+  "grade": "golden",
+  "reason": "safety/support message, verbatim, >= 8 s readable"
+ }
+]
