@@ -55,8 +55,9 @@ Listed honestly so that nobody builds on assumptions this harvest did not verify
 ## Pipeline
 18. CPU only: about 0.19–0.22 s per 1080p frame on 2 vCPU. A 5-minute lesson would take about 30 min to render.
 19. No resumable rendering. A crashed render restarts from frame 0.
-20. Deterministic for a fixed toolchain. MP4 bytes can change with a different ffmpeg or x264 build. PNG frames and
-    audio reports should not.
+20. Rendered frames, words, SRT and audio are deterministic (verified by a rebuild). **MP4 bytes are not**: a
+    same-machine rebuild gave a different sha256 because of x264 threading. Both encodes have equal PSNR against the
+    source. Archive the delivered MP4 and its hash; do not expect a rebuild to reproduce it byte for byte.
 
 ## Carried over from STRATA-MEDIA-001 (still open, not fixed in this harvest)
 21. The STRATA-001 thumbnail documentation describes a "user A/B choice" in wording that overstates what happened.

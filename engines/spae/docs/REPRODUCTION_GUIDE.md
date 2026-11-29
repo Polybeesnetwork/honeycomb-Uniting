@@ -32,8 +32,14 @@ python3 -m spae build examples/bijak_count_apples/timeline.json
 #          mix_final.wav, audio_report.json, render_report.json, qa_results.json, contact_sheet.jpg}
 ```
 A committed copy of the delivered render is in `examples/bijak_count_apples/render/` (sha256 `283069d3…a0b2`).
-Rebuilding should give identical words, cues, SRT and audio report numbers. The MP4 bytes may differ if the x264 or
-ffmpeg build differs.
+**Measured rebuild (2026-11-29, same toolchain):**
+- `words.json`, `captions.srt` and `audio_report.json` were **identical**; the decoded audio stream md5 was
+  identical; QA was 20/20 again.
+- Rendered RGB frames are deterministic: the same sha256 across separate processes.
+- The **MP4 bytes differed** (sha256 `e57fbf9d…` vs `283069d3…`). Decoded frames 0–104 were identical. From frame
+  105, the two encodes differ slightly; both are equally close to the source frames (PSNR 40.09/40.09, 37.87/37.87,
+  37.43/37.44 dB at frames 100/150/240). This is x264 multithreaded encoding non-determinism, not a content change.
+- Compare renders by decoded-frame PSNR against `spae stills`, not by MP4 hash.
 
 ## 5. Re-derive the Second Cup spec from the baseline (no film render)
 ```bash
