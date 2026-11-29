@@ -24,7 +24,7 @@ for lib in EGL GL; do
   src="$TOOLCACHE/stubsrc/$lib.c"
   nm -D --undefined-only "$SO" | awk '{print $NF}' | sed 's/@.*//' | grep -E "$pat" | sort -u \
     | awk '{print "long " $1 "(void){return 0;}"}' > "$src"
-  gcc -shared -fPIC -o "$out" "$src"
+  gcc -shared -fPIC -Wl,-soname,"lib$lib.so.1" -o "$out" "$src"   # SONAME lets a ctypes preload satisfy skia
   echo "stub -> $out ($(wc -l < "$src") symbols)"
 done
 echo "export PATH=$TOOLCACHE/bin:\$PATH STRATA_LIB=$TOOLCACHE/lib"
