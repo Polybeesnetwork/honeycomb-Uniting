@@ -1,0 +1,14 @@
+{
+  "id": "cikgu",
+  "name": "Cikgu Aina (BIJAK presenter, demo design)",
+  "notes": "Original demo character in the BIJAK palette (emerald blazer, navy hijab). Not an official BIJAK mascot.",
+  "hair": {"style": "hijab"},
+  "outfit": {"top": "blazer", "pocket": false},
+  "palette": {"skin": "#E9B994", "skin_shadow": "#D69F7A", "hair": "#17324B", "hair_highlight": "#2B4C6B",
+              "top": "#087D63", "top_shadow": "#066A54", "top_dark": "#055443", "inner": "#F7F3EA",
+              "bottom": "#17324B", "shoes": "#2A2A2A", "brow": "#2A211C"},
+  "proportions": {"scale": 1.0},
+  "motion": {"blink_period": 3.6, "blink_phase": 0.4},
+  "facing": "right",
+  "expressions": {"delighted": {"preset": "joyful", "smile": 1.0}}
+}

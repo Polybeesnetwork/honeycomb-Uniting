@@ -1,0 +1,6 @@
+bijak n1  word-start error (fallback - pocketsphinx) ms: [5, -24, -32, 51, -4]
+bijak n2  word-start error (fallback - pocketsphinx) ms: [0, 30, 80, 95, 134]
+002 n1    word-start error (fallback - pocketsphinx) ms: [10, -74, -277, -344, -204, -188, -12, -26]
+002 n2    word-start error (fallback - pocketsphinx) ms: [20, -93, 0, 82, -35, -28, 30, 119, 83, 224, 142, 206]
+002 n3    word-start error (fallback - pocketsphinx) ms: [-5, 78, -58, 89, -30, -34, -91, -71, 31, 130]
+non-first words: n=35 median |err| 78 ms, p90 205 ms, max 344 ms; first words [5, 0, 10, 20, -5]

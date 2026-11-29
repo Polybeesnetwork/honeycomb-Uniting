@@ -80,7 +80,7 @@ def test_props_parity(t):
 # The second_cup example (generated from story.py by examples/second_cup/port_from_baseline.py) rendered through the
 # full SPAE stack (timeline -> scene -> rig -> props -> env -> lighting -> crossfade) vs baseline cartoon.scene_rgb().
 # Exact for every frame without the neighbour; the neighbour and end-card are documented re-expressions (measured, not asserted).
-EXACT_TIMES = [0.5, 3.0, 4.5, 8.0, 12.0, 14.0, 17.0, 20.0, 23.37, 25.0, 27.9, 31.0, 34.5, 38.5, 41.0, 45.0, 48.0, 50.0, 51.8, 52.2, 53.0, 54.0]
+EXACT_FRAMES = [15, 90, 135, 240, 360, 420, 510, 600, 701, 750, 837, 930, 1035, 1155, 1230, 1350, 1440, 1500, 1554, 1566, 1590, 1620]   # frame indices @30 fps
 _R = {}
 
 
@@ -91,8 +91,9 @@ def renderer():
     return _R["r"]
 
 
-@pytest.mark.parametrize("t", EXACT_TIMES)
-def test_scene_parity_exact(t):
+@pytest.mark.parametrize("fi", EXACT_FRAMES)
+def test_scene_parity_exact(fi):
+    t = fi / 30
     d = np.abs(B.scene_rgb(t) - renderer().picture(t)).max()
     assert d == 0, f"t={t}: max pixel diff {d}"
 

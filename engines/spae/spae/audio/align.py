@@ -4,8 +4,8 @@ Narration integration + caption synchronisation.
 align(): PocketSphinx forced alignment (offline, bundled en-US acoustic model) -> per-word start/end.
          The FIRST word onset is refined with a leading-silence detector (the aligner sometimes pins it to 0.00 s;
          lesson learned in STRATA-MEDIA-002). Original aligner value kept as `start_aligner`.
-         language != "en" or aligner failure -> `proportional` fallback: words spread over the detected speech
-         span in proportion to their letter count. Flagged method="proportional" (APPROXIMATE; QA warns).
+         language != "en" or aligner failure -> pause-aware `proportional` fallback (phrases -> speech islands by
+         dynamic programming, then letter-count spreading). Flagged method="proportional" (APPROXIMATE; QA warns).
 cues() / write_srt(): caption cues from timeline captions.cues ([clip, text] in narration order).
 """
 import re
@@ -39,12 +39,93 @@ def _pocketsphinx(x16, text):
     return out
 
 
+def speech_islands(x16, thr_db=35, min_gap=0.12):
+    """Voiced regions separated by >= min_gap s of silence: [(start, end), ...] in seconds."""
+    e = 20 * np.log10(np.sqrt(np.convolve(x16 ** 2, np.ones(160) / 160, "same")[::80]) + 1e-9)
+    act = e > e.max() - thr_db
+    g = int(min_gap / 0.005)
+    segs, i, n = [], 0, len(act)
+    while i < n:
+        if act[i]:
+            j = i
+            while j < n and (act[j] or act[j:j + g].any()):
+                j += 1
+            segs.append((i * 0.005, j * 0.005)); i = j
+        else:
+            i += 1
+    return segs
+
+
+def _weight(tok):
+    return max(1, len(norm_token(tok))) + 1.5          # letters + inter-word allowance
+
+
+def _group(units, islands):
+    """DP: split consecutive `islands` into len(units) non-empty groups whose duration shares best match the
+    units' letter shares. Returns list of (start, end, [islands]) or None if fewer islands than units."""
+    P, I = len(units), len(islands)
+    if I < P:
+        return None
+    wsh = np.array(units, float) / sum(units)
+    dur = np.array([b - a for a, b in islands]); tot = dur.sum()
+    cs = np.concatenate([[0], np.cumsum(dur)])
+    INF = 1e18
+    D = np.full((P + 1, I + 1), INF); D[0, 0] = 0; back = {}
+    for p in range(1, P + 1):
+        for i in range(p, I - (P - p) + 1):
+            for j in range(p - 1, i):
+                c = D[p - 1, j] + ((cs[i] - cs[j]) / tot - wsh[p - 1]) ** 2
+                if c < D[p, i]:
+                    D[p, i] = c; back[(p, i)] = j
+    out, i = [], I
+    for p in range(P, 0, -1):
+        j = back[(p, i)]; out.append(islands[j:i]); i = j
+    return out[::-1]
+
+
+def _spread(toks, a, b):
+    lens = np.array([_weight(t) for t in toks], float)
+    edges = a + np.concatenate([[0], np.cumsum(lens)]) / lens.sum() * (b - a)
+    return [(float(edges[i]), float(edges[i + 1]) - 0.04) for i in range(len(toks))]
+
+
 def _proportional(x16, text):
-    s0, s1 = speech_span(x16)
+    """Pause-aware approximate alignment (no acoustic model needed, any language):
+    1) split text into phrases at . , ! ? ; :  2) map phrases -> speech islands (DP on duration shares)
+    3) inside a phrase spanning several islands, map words -> islands the same way  4) spread by letter count."""
     toks = text.split()
-    lens = np.array([max(1, len(norm_token(t))) + 1.5 for t in toks], float)   # +1.5 ~ inter-word gap weight
-    edges = s0 + np.concatenate([[0], np.cumsum(lens)]) / lens.sum() * (s1 - s0)
-    return [{"w": norm_token(t), "start": round(float(edges[i]), 3), "end": round(float(edges[i + 1]) - 0.04, 3), "conf": None} for i, t in enumerate(toks)]
+    phrases, cur = [], []
+    for t in toks:
+        cur.append(t)
+        if re.search(r"[.,!?;:]$", t):
+            phrases.append(cur); cur = []
+    if cur:
+        phrases.append(cur)
+    isl = speech_islands(x16)
+    if not isl:
+        isl = [speech_span(x16)]
+    groups = _group([sum(_weight(t) for t in ph) for ph in phrases], isl)
+    if groups is None:                                 # fewer pauses than phrases: one span for everything
+        groups, phrases = [isl], [toks]
+    times = []
+    for ph, g in zip(phrases, groups):
+        wg = _group([_weight(t) for t in ph], g) if len(g) >= len(ph) else None
+        if wg is not None:
+            for t, gg in zip(ph, wg):
+                times += _spread([t], gg[0][0], gg[-1][1])
+        elif len(g) > 1:                               # k islands, more words: bucket words by cumulative letter share
+            # distribute words over islands proportionally to island duration
+            durs = np.array([b - a for a, b in g]); share = np.cumsum(durs) / durs.sum()
+            wcum = np.cumsum([_weight(t) for t in ph]) / sum(_weight(t) for t in ph)
+            buckets = [[] for _ in g]
+            for t, wc in zip(ph, wcum):
+                buckets[min(int(np.searchsorted(share, wc - 1e-9)), len(g) - 1)].append(t)
+            for bk, (a, b) in zip(buckets, g):
+                if bk:
+                    times += _spread(bk, a, b)
+        else:
+            times += _spread(ph, g[0][0], g[-1][1])
+    return [{"w": norm_token(t), "start": round(a, 3), "end": round(b, 3), "conf": None} for t, (a, b) in zip(toks, times)]
 
 
 def align(path, text, language="en"):

@@ -1,0 +1,65 @@
+{
+  "id": "BIJAK-SPAE-DEMO-001",
+  "title": "Let's Count the Apples (SPAE smoke test)",
+  "spae_version": "0.1",
+  "notes": "Proof-of-format for BIJAK: all motion is anchored to narration WORDS (@n2:one ...), so re-voicing re-times the animation automatically.",
+  "output": {"width": 1920, "height": 1080, "fps": 30, "duration": 11.0, "dir": "out", "file": "bijak_count_apples.mp4"},
+  "narration": [
+    {"id": "n1", "file": "vo/n1.wav", "at": 0.8, "text": "Let's count the apples together.", "speaker": "cikgu", "language": "en"},
+    {"id": "n2", "file": "vo/n2.wav", "at": 3.6, "text": "One. Two. Three. Three apples!", "speaker": "cikgu", "language": "en"}
+  ],
+  "characters": {"cikgu": "characters/cikgu.json"},
+  "scenes": [{"id": "classroom", "spec": "scenes/classroom.json", "start": 0, "end": 11.0}],
+  "tracks": [
+    {"target": "cikgu.face", "keys": [[0, "encouraging"], ["@n2:one-0.2", "explaining"], ["@n2:three#2", "delighted"], ["@n2.end+1.2", "proud"]]},
+    {"target": "prop.apple1.pop", "keys": [["@n2:one-0.05", 0], ["@n2:one+0.35", 1]], "ease": "linear"},
+    {"target": "prop.apple2.pop", "keys": [["@n2:two-0.05", 0], ["@n2:two+0.35", 1]], "ease": "linear"},
+    {"target": "prop.apple3.pop", "keys": [["@n2:three-0.05", 0], ["@n2:three+0.35", 1]], "ease": "linear"},
+    {"target": "prop.star.pop", "keys": [["@n2:apples-0.05", 0], ["@n2:apples+0.4", 1]], "ease": "linear"},
+    {"target": "prop.star.scale", "keys": [[0, 1.0], ["@n2:apples+0.4", 1.0], [11.0, 1.15]]},
+    {"target": "camera.classroom.zoom", "keys": [[0, 1.0], [11.0, 1.05]], "ease": "inout_sine"},
+    {"target": "camera.classroom.x", "keys": [[0, 960], [11.0, 1010]]}
+  ],
+  "gestures": [
+    {"actor": "cikgu", "hand": "near", "type": "wave", "start": 0.9, "end": 2.6, "blend": 0.35},
+    {"actor": "cikgu", "hand": "near", "type": "point", "start": "@n2:one-0.25", "end": "@n2:one+0.45", "blend": 0.25, "params": {"at": [1300, 690]}},
+    {"actor": "cikgu", "hand": "near", "type": "point", "start": "@n2:two-0.25", "end": "@n2:two+0.45", "blend": 0.25, "params": {"at": [1500, 690]}},
+    {"actor": "cikgu", "hand": "near", "type": "point", "start": "@n2:three-0.25", "end": "@n2:three+0.45", "blend": 0.25, "params": {"at": [1700, 690]}},
+    {"actor": "cikgu", "hand": "near", "type": "present", "start": "@n2:three#2-0.1", "end": 10.6, "blend": 0.35},
+    {"actor": "cikgu", "hand": "far", "type": "count_beat", "start": "@n2:one-0.3", "end": "@n2:three+0.6", "blend": 0.3,
+     "params": {"at": [990, 680], "beats": ["@n2:one", "@n2:two", "@n2:three"]}}
+  ],
+  "captions": {"cues": [["n1", "Let's count the apples together."], ["n2", "One. Two. Three."], ["n2", "Three apples!"]],
+               "key_words": ["one", "two", "three", "apples"]},
+  "overlays": {
+    "captions": {"font": "Andika-Bold", "size": 52, "accent": "#F2C94C"},
+    "watermark": {"text": "BIJAK · SPAE demo", "opacity": 0.58, "size": 23},
+    "title": {"text": "Let's Count!", "start": 0.3, "end": 3.3, "at": [190, 290], "font": "Andika-Bold", "size": 96, "color": "#FFFFFF",
+              "subtitle": "BIJAK Maths · Ages 4-6", "subtitle_font": "Andika-Regular", "subtitle_size": 44},
+    "labels": [
+      {"text": "1", "at": [250, 420], "start": "@n2:one", "font": "Andika-Bold", "size": 170, "color": "#F2C94C", "shadow": false},
+      {"text": "2", "at": [470, 420], "start": "@n2:two", "font": "Andika-Bold", "size": 170, "color": "#F2C94C", "shadow": false},
+      {"text": "3", "at": [690, 420], "start": "@n2:three", "font": "Andika-Bold", "size": 170, "color": "#F2C94C", "shadow": false},
+      {"text": "3 apples", "at": [470, 520], "start": "@n2:apples", "font": "Andika-Bold", "size": 72, "color": "#FFFFFF", "shadow": false},
+      {"text": "1", "at": [1300, 600], "start": "@n2:one", "end": "@n2:one+1.2", "size": 64, "color": "#17324B"},
+      {"text": "2", "at": [1500, 600], "start": "@n2:two", "end": "@n2:two+1.2", "size": 64, "color": "#17324B"},
+      {"text": "3", "at": [1700, 600], "start": "@n2:three", "end": "@n2:three+1.2", "size": 64, "color": "#17324B"}
+    ]
+  },
+  "post": {"grain": 2.0, "vignette": 0.12, "fade_in": 0.5, "fade_out": 0.6},
+  "audio": {
+    "music": {"seed": 21, "progression": [[0, "C", 1.0, 0.38], [2.8, "F", 1.0, 0.38], [5.6, "G", 1.5, 0.4], [8.0, "C", 1.0, 0.42, {"octave_doubling": true}]],
+              "accents": [["@n2:apples", "E5", 0.5]]},
+    "foley": [
+      {"type": "pop", "t": "@n2:one", "gain": 0.5, "pan": -0.1},
+      {"type": "pop", "t": "@n2:two", "gain": 0.5, "pan": 0.1, "f0": 600},
+      {"type": "pop", "t": "@n2:three", "gain": 0.5, "pan": 0.3, "f0": 690},
+      {"type": "ding", "t": "@n2:apples", "gain": 0.35, "pan": 0.1},
+      {"type": "sparkle", "t": "@n2.end+0.2", "gain": 0.15, "pan": 0.2}
+    ],
+    "levels": {"voice": 0.95, "music": 0.4, "foley": 0.4},
+    "duck_db": 10,
+    "master": {"lufs": -14.0, "tp_max": -1.5}
+  },
+  "qa": {"lufs": -14.0, "tp_max": -1.0, "caption_sync_ms": 100}
+}

@@ -64,7 +64,7 @@ def run_qa(timeline_path, video=None, log=print):
             cw = _pcm(P.p(n["file"]), 16000)
             t0 = float(n["at"]); a0 = max(0, int((t0 - 1.0) * 16000)); a1 = int((t0 + 1.0) * 16000) + len(cw)
             cc = signal.fftconvolve(mono16[a0:a1], cw[::-1], mode="valid")
-            offs[nid] = round(((np.argmax(cc) + a0) / 16000 - t0) * 1000, 1)
+            offs[nid] = round(float(((np.argmax(cc) + a0) / 16000 - t0) * 1000), 1)
         if offs:
             check("Narration placement (x-corr in decoded audio)", max(abs(o) for o in offs.values()) <= 20, f"{offs} ms", "≤ 20 ms")
     # captions

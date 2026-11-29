@@ -37,8 +37,8 @@ def keys(lst, ease=None):
     return out
 
 
-def r(v, n=6):
-    return round(v, n) if isinstance(v, float) else v
+def r(v, n=None):
+    return v   # full precision: baked keys must reproduce frame values exactly
 
 
 CT, POT_X = S.CT, S.POT_X

@@ -165,8 +165,8 @@ class Character:
         elif self.hair == "hijab":
             hj = skia.Path(); hj.moveTo(60, -60)
             hj.cubicTo(30, -118, -110, -110, -100, 10)
-            hj.cubicTo(-96, 80, -60, 120, 10, 128)
-            hj.quadTo(70, 126, 96, 96); hj.quadTo(76, 70, 70, 40); hj.close()
+            hj.cubicTo(-96, 80, -60, 120, 0, 124)
+            hj.quadTo(40, 126, 60, 100); hj.quadTo(24, 84, 10, 40); hj.close()      # wraps under the chin
             c.drawPath(hj, paint(P["hair"]))
         oval(c, 6, 4, 66, 72, paint(P["skin"]))
         c.drawCircle(36, 42, 30, paint(P["skin"]))

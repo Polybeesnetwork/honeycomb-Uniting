@@ -1,0 +1,20 @@
+{
+  "id": "classroom",
+  "notes": "Kindergarten maths corner: chalkboard, table with apples, BIJAK palette.",
+  "elements": [
+    {"type": "wall", "colors": ["#F6EBD6", "#EBDCC0"]},
+    {"type": "board", "rect": [110, 130, 830, 560], "kind": "green", "frame": "#D97119"},
+    {"type": "floor", "y": 960, "color": "#C9A47A"},
+    {"type": "table", "x0": 1140, "x1": 1860, "y": 760, "color": "#F2C94C"}
+  ],
+  "actors": [{"character": "cikgu", "root": [930, 905], "legs": true, "face": "encouraging"}],
+  "props": [
+    {"id": "apple1", "type": "apple", "pos": [1300, 760], "params": {"scale": 1.25, "pop": 0}},
+    {"id": "apple2", "type": "apple", "pos": [1500, 760], "params": {"scale": 1.25, "pop": 0}},
+    {"id": "apple3", "type": "apple", "pos": [1700, 760], "params": {"scale": 1.25, "pop": 0}},
+    {"id": "star", "type": "star", "pos": [1500, 520], "params": {"scale": 1.0, "pop": 0}}
+  ],
+  "channels": {"tod": 0.8, "lamp": 0.0},
+  "camera": {"zoom": 1.0, "center": [960, 540]},
+  "lighting": {"tod": 0.8, "night_strength": 0.0, "dust": false}
+}
