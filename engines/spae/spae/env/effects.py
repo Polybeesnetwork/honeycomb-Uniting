@@ -50,7 +50,7 @@ def sky(c, rect, t, tod, rain, seed=5, skyline=True, sun_x=None):
     c.drawRect(R(WX0, WY0, WX1, WY1), paint("#000000", shader=lin((0, WY0), (0, WY1), top, bot)))
     night = clamp(1 - tod * 2.2)
     if tod > 0.3:
-        sx = sun_x if sun_x is not None else WX0 + 0.667 * (WX1 - WX0)
+        sx = sun_x if sun_x is not None else WX0 + (WX1 - WX0) * 2 / 3
         sy = WY1 - 50 - 330 * clamp((tod - 0.3) / 0.7)
         c.drawCircle(sx, sy, 46, paint("#FFF1C9", 0.9 * (1 - rain)))
         c.drawCircle(sx, sy, 140, paint("#FFE2A0", 0.35 * (1 - rain), blur=50))

@@ -1,0 +1,122 @@
+{
+ "id": "kitchen",
+ "notes": "Port of cartoon.py kitchen_room()/sky()/glass().",
+ "elements": [
+  {
+   "type": "wall",
+   "colors": [
+    "#EFE0C9",
+    "#E3CFB3"
+   ]
+  },
+  {
+   "type": "window",
+   "id": "win",
+   "rect": [
+    1000,
+    170,
+    1720,
+    690
+   ],
+   "transom_y": 420,
+   "seed": 5,
+   "curtain": {
+    "color": "#D6B38D"
+   }
+  },
+  {
+   "type": "shelf",
+   "x": 110,
+   "y": 330,
+   "w": 360,
+   "face_down_frame": true
+  },
+  {
+   "type": "lamp",
+   "x": 700,
+   "drop": 150
+  },
+  {
+   "type": "counter",
+   "y": 715,
+   "x0": 380
+  },
+  {
+   "type": "counter_front",
+   "y": 715,
+   "x0": 380,
+   "top": "#B88A62"
+  }
+ ],
+ "actors": [
+  {
+   "character": "protagonist",
+   "root": [
+    760,
+    860
+   ],
+   "legs": false,
+   "clip": {
+    "below_y": 733
+   }
+  }
+ ],
+ "props": [
+  {
+   "id": "teapot",
+   "type": "teapot",
+   "pos": [
+    860,
+    673
+   ]
+  },
+  {
+   "id": "mug1",
+   "type": "mug",
+   "pos": [
+    1023,
+    685
+   ],
+   "params": {
+    "color": "#C9775B"
+   }
+  },
+  {
+   "id": "mug2",
+   "type": "mug",
+   "pos": [
+    1113,
+    685
+   ],
+   "params": {
+    "color": "#7C9DB8"
+   }
+  },
+  {
+   "id": "plant",
+   "type": "plant",
+   "pos": [
+    1420,
+    715
+   ]
+  }
+ ],
+ "channels": {
+  "tod": 0.0,
+  "rain": 1.0,
+  "lamp": 1.0,
+  "screen_dim": 0.0
+ },
+ "camera": {
+  "zoom": 1.0,
+  "center": [
+   960,
+   540
+  ]
+ },
+ "lighting": {
+  "night_tint": "#16203F",
+  "night_strength": 0.5,
+  "dust": true
+ }
+}

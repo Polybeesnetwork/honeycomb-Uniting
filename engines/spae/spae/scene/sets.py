@@ -109,7 +109,7 @@ def counter(c, el, ch, t, scene=None):
 def counter_front(c, el, ch, t, scene=None):
     x0, y = el.get("x0", 380), el["y"]
     c.drawRect(R(x0, y, BIG_R, y + 18), paint(el.get("top", "#B88A62")))
-    c.drawRect(R(x0, y, BIG_R, y + 4), paint(mix(el.get("top", "#B88A62"), "#FFFFFF", 0.25)))
+    c.drawRect(R(x0, y, BIG_R, y + 4), paint(el.get("highlight", "#D3A97F")))
 
 
 @element("hallway")
@@ -117,12 +117,12 @@ def hallway(c, el, ch, t, scene=None):
     wy, fy = el.get("wainscot_y", 640), el.get("floor_y", 960)
     c.drawRect(R(BIG_L, BIG_T, BIG_R, wy), paint("#000000", shader=lin((0, 0), (0, wy), *el.get("wall", ["#EBD3B0", "#E2C69E"]))))
     c.drawRect(R(BIG_L, wy, BIG_R, fy), paint(el.get("wainscot", "#C49B74")))
-    c.drawRect(R(BIG_L, wy - 10, BIG_R, wy + 6), paint(mix(el.get("wainscot", "#C49B74"), "#000000", 0.14)))
+    c.drawRect(R(BIG_L, wy - 10, BIG_R, wy + 6), paint(el.get("rail", "#A8805C")))
     for k in range(-3, 13):
-        c.drawRect(R(40 + k * 180, wy + 40, 190 + k * 180, fy - 40), paint(mix(el.get("wainscot", "#C49B74"), "#000000", 0.08), stroke=4, cap=False))
+        c.drawRect(R(40 + k * 180, wy + 40, 190 + k * 180, fy - 40), paint(el.get("panel", "#B48C66"), stroke=4, cap=False))
     c.drawRect(R(BIG_L, fy, BIG_R, BIG_B), paint(el.get("floor", "#8E6B4E")))
     for k in range(-6, 14):
-        c.drawLine(960 + k * 150, fy, 960 + k * 260, 1080, paint(mix(el.get("floor", "#8E6B4E"), "#000000", 0.12), stroke=3))
+        c.drawLine(960 + k * 150, fy, 960 + k * 260, 1080, paint(el.get("floor_line", "#7C5C42"), stroke=3))
 
 
 @element("picture")
@@ -148,7 +148,7 @@ def door(c, el, ch, t, scene=None):
     c.drawCircle(DX0 + 150, DY0 + 300, 260, paint("#FFF4D8", 0.6 * op, blur=60))
     pw = (DX1 - DX0) * (1 - 0.82 * op)
     skew = 30 * op
-    pcol = mix(el.get("color", "#6F8C75"), "#000000", 0.18 * op)
+    pcol = mix(el.get("color", "#6F8C75"), el.get("open_color", "#5A735F"), op)
     c.drawPath(path((DX1 - pw, DY0 + skew), (DX1, DY0), (DX1, DY1), (DX1 - pw, DY1 - skew)), paint(pcol))
     if pw > 60:
         c.drawPath(path((DX1 - pw + 30, DY0 + skew + 40), (DX1 - 30, DY0 + 40), (DX1 - 30, DY0 + 320), (DX1 - pw + 30, DY0 + 320 + skew * 0.2)),

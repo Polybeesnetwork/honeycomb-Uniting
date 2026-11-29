@@ -58,8 +58,9 @@ class Character:
             f["blink"] = blink_track(t, period=self.motion["blink_period"], extra=blink_extra, phase=self.motion["blink_phase"])
         return f
 
-    def draw(self, c, root, f, t, near, far, legs=False, warm_side=0.0, facing=None, draw_prop=None):
-        """near/far: dict(target=(x,y), prop=None|(type, params), angle=deg). Targets in world coords."""
+    def draw(self, c, root, f, t, near, far, legs=False, warm_side=0.0, facing=None, draw_prop=None, only=None):
+        """near/far: dict(target=(x,y), prop=None|(type, params), angle=deg). Targets in world coords.
+        only="near_arm" draws just the near arm (used to let an arm reach outside an actor's clip region)."""
         facing = facing or self.facing
         s = self.prop["scale"]
         self._xf = (root, s, facing)
@@ -73,7 +74,7 @@ class Character:
             c.translate(root[0], root[1]); c.scale(s, s); c.translate(-root[0], -root[1])
             near = dict(near, target=self._unscale(near["target"], root, s))
             far = dict(far, target=self._unscale(far["target"], root, s))
-        sc = self._draw_body(c, root, f, t, near, far, legs, warm_side, draw_prop)
+        sc = self._draw_body(c, root, f, t, near, far, legs, warm_side, draw_prop, only)
         c.restore()
         return sc
 
@@ -104,13 +105,16 @@ class Character:
         c.drawCircle(hx + ux * 8 - uy * 8, hy + uy * 8 + ux * 8, 7, paint(skin))
         return hx, hy
 
-    def _draw_body(self, c, root, f, t, near, far, legs, warm_side, draw_prop):
+    def _draw_body(self, c, root, f, t, near, far, legs, warm_side, draw_prop, only=None):
         P, M = self.pal, self.motion
         rx, ry = root
         sl = f["slump"]
         br = 1 + M["breath_amp"] * math.sin(2 * math.pi * t / M["breath_period"])
         sh = self.prop["shoulder_height"]
         sc = (rx + 8 + 14 * sl, ry - sh * br + 12 * sl)
+        if only == "near_arm":
+            self._arm(c, sc[0] + 4, sc[1] + 18, near["target"][0], near["target"][1], True, near.get("prop"), near.get("angle", 0), t, draw_prop)
+            return sc
         if legs:
             L = self.prop["leg_length"]
             for dx, col in ((-18, mix(P["bottom"], "#000000", 0.15)), (22, P["bottom"])):

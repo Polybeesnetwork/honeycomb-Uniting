@@ -9,6 +9,7 @@ Draw order (per frame, inside the camera transform):
   3. post-room light: lamp glow, dust motes
   4. world-space labels (numbers/words that live in the scene and zoom with the camera)
 """
+import math
 from ..gfx.backend import skia
 from ..gfx.paint import paint, R
 from ..props import library as props
@@ -91,6 +92,9 @@ class Scene:
             self.chars[aid].draw(c, a["root"], a["face"], t, a["near"], a["far"], legs=acfg.get("legs", False),
                                  warm_side=a.get("warm", 0.0), facing=a.get("facing"), draw_prop=draw_held)
             c.restore()
+            if "near_arm" in (acfg.get("clip") or {}).get("unclipped", []):
+                self.chars[aid].draw(c, a["root"], a["face"], t, a["near"], a["far"], legs=acfg.get("legs", False),
+                                     facing=a.get("facing"), draw_prop=draw_held, only="near_arm")
         for s in state.get("streams", []):
             ch_ = self.chars[s["actor"]]
             hand = ch_.last_hand.get(s["hand"])
@@ -101,6 +105,10 @@ class Scene:
             anchor = props.ANCHORS[self.prop_cfg[pid]["type"]][s["anchor"]]
             r_ = rot(anchor, ang)
             props.stream(c, (hand[0] + r_[0], hand[1] + r_[1]), tuple(s["to"]), t, s.get("color", "#A86A33"), width=s.get("width", 7))
+            if s.get("droplets"):                  # sparkling droplets where the stream lands (baseline plant pour)
+                for k in range(4):
+                    ph = (t * 2 + k / 4) % 1
+                    c.drawCircle(s["to"][0] - 16 + 14 * k, s["to"][1] - 4 - 18 * math.sin(math.pi * ph), 3, paint("#E8F4FF", 0.6 * (1 - ph)))
         for e in front:
             sets.ELEMENTS[e["type"]](c, e, ch, t, scene=self.spec)
         self._draw_resting_props(c, t, state, "front")
@@ -116,3 +124,5 @@ class Scene:
         if self.label_drawer:
             self.label_drawer(c, t, self.id)
         c.restore()
+        if ch.get("screen_dim", 0.0) > 0:          # screen-space dim (e.g. time-lapse flicker)
+            c.drawRect(R(0, 0, W, H), paint("#000000", ch["screen_dim"]))

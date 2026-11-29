@@ -71,7 +71,8 @@ def K(t, keys, fn=ease):
 class Track:
     """A keyframed channel. keys: [[t, value] or [t, value, ease_name_for_segment_ending_here], ...]."""
 
-    def __init__(self, keys, ease_name="inout_sine", resolve=None):
+    def __init__(self, keys, ease_name="inout_sine", resolve=None, add=()):
+        self.add = [dict(m, start=resolve(m["start"]) if resolve else m["start"], end=resolve(m["end"]) if resolve else m["end"]) for m in add]
         self.keys = []
         for k in keys:
             t = resolve(k[0]) if resolve else k[0]
@@ -83,6 +84,20 @@ class Track:
         return tuple(v) if isinstance(v, list) else v
 
     def __call__(self, t):
+        v = self._eval(t)
+        for m in self.add:                     # additive procedural modifiers
+            if m["type"] == "walk_bob":
+                d = walk_bob(t, m["start"], m["end"], m.get("step", 0.375), m.get("amp", 7.0))
+            elif m["type"] == "wobble":
+                d = m.get("amp", 1.0) * math.sin(2 * math.pi * m.get("freq", 1.0) * t) if m["start"] <= t < m["end"] else 0.0
+            else:
+                raise KeyError(f"unknown track modifier {m['type']}")
+            if d:
+                i = m.get("index")
+                v = tuple(x + d if j == i else x for j, x in enumerate(v)) if i is not None else v + d
+        return v
+
+    def _eval(self, t):
         ks = self.keys
         if t <= ks[0][0]:
             return ks[0][1]

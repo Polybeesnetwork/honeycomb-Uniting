@@ -25,7 +25,8 @@ def prop(name, **anchors):
 def draw(c, ptype, x, y, ang, t, **params):
     if ptype not in REGISTRY:
         raise KeyError(f"unknown prop type '{ptype}' (have: {sorted(REGISTRY)})")
-    REGISTRY[ptype](c, x, y, ang, t, **params)
+    ts = params.pop("time_scale", 1.0)          # e.g. slower sway for a background prop
+    REGISTRY[ptype](c, x, y, ang, t * ts, **params)
 
 
 # ----------------------------------------------------------------------------- effects used by props
@@ -101,7 +102,7 @@ def plant(c, x, y, ang, t, growth=0.45, droop=0.0, bloom=0.0, pot="#C7724F", lea
             lx = (1 - u) ** 2 * bx + 2 * (1 - u) * u * cx1 + u * u * ex
             ly = (1 - u) ** 2 * by + 2 * (1 - u) * u * cy1 + u * u * ey
             side = 1 if (j + i) % 2 == 0 else -1
-            la = math.degrees(a) + side * (55 + 50 * d) + (40 * d if side < 0 else 0)
+            la = math.degrees(a) + side * (55 + 50 * droop_i) + (40 * droop_i if side < 0 else 0)   # per-stem droop (baseline)
             sz = (24 + 10 * gg) * (0.8 if j == 2 else 1.0)
             c.save(); c.translate(lx, ly); c.rotate(la)
             lp = skia.Path(); lp.moveTo(0, 0); lp.quadTo(sz * 0.55, -sz * 0.55, 0, -sz * 1.6); lp.quadTo(-sz * 0.55, -sz * 0.55, 0, 0)

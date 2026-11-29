@@ -1,0 +1,13 @@
+{
+  "id": "protagonist",
+  "name": "The woman (STRATA-MEDIA-002 protagonist)",
+  "notes": "Exactly reproduces the baseline cartoon.py character (verified by tests/test_parity.py).",
+  "hair": {"style": "bob"},
+  "outfit": {"top": "cardigan", "pocket": true},
+  "palette": {"skin": "#F2C7A5", "skin_shadow": "#E0AE8C", "hair": "#2A2220", "hair_highlight": "#433533",
+              "top": "#D9C29E", "top_shadow": "#BFA580", "top_dark": "#A88E6B", "inner": "#F4ECDF",
+              "bottom": "#5C6E8E", "shoes": "#3A3230"},
+  "proportions": {"scale": 1.0, "upper_arm": 148, "forearm": 142, "shoulder_height": 300, "leg_length": 185},
+  "motion": {"breath_period": 4.2, "breath_amp": 0.010, "hair_sway": 3.0, "blink_period": 3.9},
+  "facing": "right"
+}

@@ -7,9 +7,11 @@ Time values anywhere in a timeline may be:
   "@n2:three"          start of the first word "three" in narration clip n2   (needs alignment -> words.json)
   "@n2:three#2"        second occurrence;  "@n2:three:end" end of the word;  "@n2.start" / "@n2.end" clip bounds
   "@n2:three+0.15"     any of the above plus/minus an offset in seconds
-Track targets:  <actor>.root | <actor>.face | <actor>.near | <actor>.far | <actor>.near.prop | <actor>.near.angle |
+Track targets:  <actor>.root | <actor>.face | <actor>.face.<param> | <actor>.near | <actor>.far | <actor>.near.prop | <actor>.near.angle |
                 <actor>.visible | <actor>.facing | <actor>.warm | prop.<id>.pos | prop.<id>.angle | prop.<id>.visible |
-                prop.<id>.<param> | scene.<scene>.<channel> | camera.<scene>
+                prop.<id>.<param> | scene.<scene>.<channel> | camera.<scene> | camera.<scene>.zoom|x|y
+Track options: "ease" (default inout_sine; per-key override as 3rd element), "add": additive modifiers
+                [{"type": "walk_bob"|"wobble", "start", "end", "index"?: vector component, ...}]
 """
 import json, math, os, re
 import numpy as np
@@ -109,21 +111,25 @@ class Production:
     def _build_tracks(self):
         self.tracks = {}
         for tr in self.tl.get("tracks", []):
-            tgt = tr["target"]
+            tgt = tr["target"] + (f"@{tr['scene']}" if tr.get("scene") else "")
             if tgt in self.tracks:
                 raise ValueError(f"duplicate track target {tgt}")
             keys = tr["keys"]
-            if tgt.endswith(".face"):
+            if tr["target"].endswith(".face"):
                 expr = self.char_specs.get(tgt.split(".")[0], {}).get("expressions", {})
                 keys = [[k[0], resolve_face(expr.get(k[1], k[1]) if isinstance(k[1], str) else k[1])] + list(k[2:]) for k in keys]
-            self.tracks[tgt] = Track(keys, tr.get("ease", "inout_sine"), resolve=self.time)
+            self.tracks[tgt] = Track(keys, tr.get("ease", "inout_sine"), resolve=self.time, add=tr.get("add", ()))
         self.gestures = [dict(g, start=self.time(g["start"]), end=self.time(g["end"]), params=self._res(g.get("params", {})))
                          for g in self.tl.get("gestures", [])]
         self.streams = [dict(s, start=self.time(s["start"]), end=self.time(s["end"])) for s in self.tl.get("streams", [])]
         self.slow_blinks = {a: [(self.time(b[0]), b[1]) for b in v] for a, v in self.tl.get("slow_blinks", {}).items()}
 
+    _scope = None
+
     def tv(self, target, t, default=None):
-        tr = self.tracks.get(target)
+        """Track value; a scene-scoped track (`"scene": id` in the spec) wins while that scene is evaluated."""
+        tr = self.tracks.get(f"{target}@{self._scope}") if self._scope else None
+        tr = tr or self.tracks.get(target)
         return tr(t) if tr else default
 
     # ------------------------------------------------------------------ talking (narration -> mouth)
@@ -155,6 +161,10 @@ class Production:
         root = tuple(self.tv(f"{aid}.root", t, tuple(acfg.get("root", (900, 860)))))
         face_v = self.tv(f"{aid}.face", t, acfg.get("face", "neutral"))
         f = ch.face(face_v, t, blink_extra=self.slow_blinks.get(aid, ()))
+        for k in list(f):                      # per-component face tracks override the preset/blend value
+            v = self.tv(f"{aid}.face.{k}", t)
+            if v is not None:
+                f[k] = v
         f["mouth_open"] = max(f.get("mouth_open", 0.0), self.mouth(aid, t))
         hands = {}
         for hand in ("near", "far"):
@@ -172,11 +182,13 @@ class Production:
     def state(self, t, scene):
         spec = scene["spec"]
         sid = scene["id"]
+        self._scope = sid
         channels = dict(spec.get("channels", {}))
-        for k in list(channels) + [tg.split(".", 2)[2] for tg in self.tracks if tg.startswith(f"scene.{sid}.")]:
+        for k in list(channels) + [tg.split(".", 2)[2].split("@")[0] for tg in self.tracks if tg.startswith(f"scene.{sid}.")]:
             channels[k] = self.tv(f"scene.{sid}.{k}", t, channels.get(k))
         cam = spec.get("camera", {})
         camera = tuple(self.tv(f"camera.{sid}", t, (cam.get("zoom", 1.0), *cam.get("center", [960, 540]))))
+        camera = tuple(self.tv(f"camera.{sid}.{k}", t, camera[i]) for i, k in enumerate(("zoom", "x", "y")))
         actors = {a["character"]: self.actor_state(a["character"], t, scene) for a in spec.get("actors", [])}
         held = {}
         for aid, a in actors.items():
@@ -187,9 +199,10 @@ class Production:
         for p in spec.get("props", []):
             pid = p["id"]
             params = {}
-            for tg, tr in self.tracks.items():
-                if tg.startswith(f"prop.{pid}.") and tg.split(".", 2)[2] not in ("pos", "angle", "visible"):
-                    params[tg.split(".", 2)[2]] = tr(t)
+            for tg in self.tracks:
+                name = tg.split("@")[0]
+                if name.startswith(f"prop.{pid}.") and name.split(".", 2)[2] not in ("pos", "angle", "visible"):
+                    params[name.split(".", 2)[2]] = self.tv(name, t)
             props[pid] = dict(pos=tuple(self.tv(f"prop.{pid}.pos", t, tuple(p.get("pos", (0, 0))))), angle=self.tv(f"prop.{pid}.angle", t, 0.0),
                               visible=self.tv(f"prop.{pid}.visible", t, p.get("visible", True)), params=params, held_by=held.get(pid))
         streams = [s for s in self.streams if s["start"] <= t <= s["end"] and s.get("scene", sid) == sid]

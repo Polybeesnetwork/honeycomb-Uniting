@@ -1,0 +1,34 @@
+{
+ "id": "neighbour",
+ "name": "The older neighbour",
+ "notes": "Re-expression of the baseline's bespoke half-figure as a rigged character (grey bun, mustard cardigan).",
+ "hair": {
+  "style": "bun"
+ },
+ "outfit": {
+  "top": "cardigan",
+  "pocket": false
+ },
+ "palette": {
+  "skin": "#E2B48F",
+  "skin_shadow": "#D9A985",
+  "hair": "#BDB7B0",
+  "hair_highlight": "#D3CEC8",
+  "top": "#C9A04A",
+  "top_shadow": "#B08A3C",
+  "top_dark": "#8F6F2E",
+  "inner": "#F1E6D2",
+  "bottom": "#6B5A4A",
+  "shoes": "#4A3C33",
+  "brow": "#8A817A"
+ },
+ "proportions": {
+  "scale": 0.95
+ },
+ "motion": {
+  "blink_period": 4.4,
+  "blink_phase": 1.3,
+  "breath_period": 4.8
+ },
+ "facing": "left"
+}

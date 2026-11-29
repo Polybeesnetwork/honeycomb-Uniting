@@ -1,0 +1,117 @@
+{
+ "id": "hallway",
+ "notes": "Port of cartoon.py draw_hallway(); neighbour re-expressed as a rigged character.",
+ "elements": [
+  {
+   "type": "hallway"
+  },
+  {
+   "type": "sconce",
+   "x": 580,
+   "y": 320
+  },
+  {
+   "type": "picture",
+   "rect": [
+    170,
+    250,
+    400,
+    420
+   ]
+  },
+  {
+   "type": "door",
+   "id": "door",
+   "rect": [
+    1250,
+    250,
+    1545,
+    960
+   ],
+   "open": {
+    "channel": "door"
+   }
+  }
+ ],
+ "actors": [
+  {
+   "character": "neighbour",
+   "root": [
+    1372,
+    790
+   ],
+   "legs": true,
+   "facing": "left",
+   "clip": {
+    "element": "door",
+    "unclipped": [
+     "near_arm"
+    ]
+   }
+  },
+  {
+   "character": "protagonist",
+   "root": [
+    900,
+    760
+   ],
+   "legs": true
+  }
+ ],
+ "props": [
+  {
+   "id": "h_plant",
+   "type": "plant",
+   "pos": [
+    1680,
+    960
+   ],
+   "params": {
+    "growth": 0.75,
+    "droop": 0.0,
+    "bloom": 1.0,
+    "time_scale": 0.6
+   }
+  },
+  {
+   "id": "h_mug1",
+   "type": "mug",
+   "pos": [
+    0,
+    0
+   ],
+   "params": {
+    "color": "#C9775B",
+    "steam_amount": 1.0
+   }
+  },
+  {
+   "id": "h_mug2",
+   "type": "mug",
+   "pos": [
+    0,
+    0
+   ],
+   "params": {
+    "color": "#7C9DB8",
+    "steam_amount": 1.0
+   }
+  }
+ ],
+ "channels": {
+  "door": 0.0,
+  "lamp": 0.0,
+  "tod": 0.0
+ },
+ "camera": {
+  "zoom": 1.0,
+  "center": [
+   1080,
+   520
+  ]
+ },
+ "lighting": {
+  "night_strength": 0.0,
+  "dust": false
+ }
+}

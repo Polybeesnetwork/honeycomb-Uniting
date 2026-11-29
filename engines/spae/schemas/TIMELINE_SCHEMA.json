@@ -1,0 +1,1108 @@
+{
+ "$schema": "http://json-schema.org/draft-07/schema#",
+ "$id": "https://strata/spae/TIMELINE_SCHEMA.json",
+ "title": "SPAE timeline v0.1",
+ "description": "A complete production: output format, narration, characters, scenes, keyframe tracks, gestures, pour streams, captions, overlays, audio, QA targets.",
+ "type": "object",
+ "required": [
+  "id",
+  "output",
+  "scenes"
+ ],
+ "additionalProperties": false,
+ "definitions": {
+  "time": {
+   "description": "Seconds, or a narration anchor '@clip:word[#n][:end][+/-off]' / '@clip.start|end'",
+   "oneOf": [
+    {
+     "type": "number",
+     "minimum": 0
+    },
+    {
+     "type": "string",
+     "pattern": "^@[A-Za-z0-9_]+((\\.(start|end))|(:[A-Za-z0-9'\\-]+(#\\d+)?(:(start|end))?))?([+-]\\d+(\\.\\d+)?)?$"
+    }
+   ]
+  }
+ },
+ "properties": {
+  "id": {
+   "type": "string",
+   "description": "Mission/production ID (see docs/MISSION_ID_REGISTRY.md)"
+  },
+  "title": {
+   "type": "string"
+  },
+  "spae_version": {
+   "type": "string"
+  },
+  "notes": {
+   "type": "string"
+  },
+  "output": {
+   "type": "object",
+   "required": [
+    "duration"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "width": {
+     "type": "integer",
+     "minimum": 16
+    },
+    "height": {
+     "type": "integer",
+     "minimum": 16
+    },
+    "fps": {
+     "type": "integer",
+     "minimum": 1,
+     "maximum": 120
+    },
+    "duration": {
+     "type": "number",
+     "exclusiveMinimum": 0
+    },
+    "dir": {
+     "type": "string"
+    },
+    "file": {
+     "type": "string",
+     "pattern": "\\.mp4$"
+    }
+   }
+  },
+  "metadata": {
+   "type": "object",
+   "properties": {
+    "title": {
+     "type": "string"
+    },
+    "comment": {
+     "type": "string"
+    }
+   }
+  },
+  "narration": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "id",
+     "file",
+     "at",
+     "text"
+    ],
+    "additionalProperties": false,
+    "properties": {
+     "id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_]+$"
+     },
+     "file": {
+      "type": "string"
+     },
+     "at": {
+      "type": "number",
+      "minimum": 0
+     },
+     "text": {
+      "type": "string",
+      "minLength": 1
+     },
+     "speaker": {
+      "type": "string",
+      "description": "character id whose mouth follows this clip"
+     },
+     "language": {
+      "type": "string",
+      "description": "BCP-47; non-English uses proportional (approximate) caption timing"
+     },
+     "gain": {
+      "type": "number",
+      "minimum": 0
+     }
+    }
+   }
+  },
+  "characters": {
+   "type": "object",
+   "additionalProperties": {
+    "oneOf": [
+     {
+      "type": "string"
+     },
+     {
+      "type": "object"
+     }
+    ]
+   }
+  },
+  "scenes": {
+   "type": "array",
+   "minItems": 1,
+   "items": {
+    "type": "object",
+    "required": [
+     "id",
+     "start",
+     "end"
+    ],
+    "additionalProperties": false,
+    "properties": {
+     "id": {
+      "type": "string"
+     },
+     "type": {
+      "enum": [
+       "set",
+       "end_card"
+      ]
+     },
+     "spec": {
+      "oneOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "object"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "start": {
+      "description": "Seconds, or a narration anchor '@clip:word[#n][:end][+/-off]' / '@clip.start|end'",
+      "oneOf": [
+       {
+        "type": "number",
+        "minimum": 0
+       },
+       {
+        "type": "string",
+        "pattern": "^@[A-Za-z0-9_]+((\\.(start|end))|(:[A-Za-z0-9'\\-]+(#\\d+)?(:(start|end))?))?([+-]\\d+(\\.\\d+)?)?$"
+       }
+      ]
+     },
+     "end": {
+      "description": "Seconds, or a narration anchor '@clip:word[#n][:end][+/-off]' / '@clip.start|end'",
+      "oneOf": [
+       {
+        "type": "number",
+        "minimum": 0
+       },
+       {
+        "type": "string",
+        "pattern": "^@[A-Za-z0-9_]+((\\.(start|end))|(:[A-Za-z0-9'\\-]+(#\\d+)?(:(start|end))?))?([+-]\\d+(\\.\\d+)?)?$"
+       }
+      ]
+     }
+    }
+   }
+  },
+  "tracks": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "target",
+     "keys"
+    ],
+    "additionalProperties": false,
+    "properties": {
+     "target": {
+      "type": "string",
+      "pattern": "^([A-Za-z0-9_]+\\.(root|face|near|far|visible|facing|warm)(\\.(prop|angle|tilt|look|brow|smile|slump|happy|mouth_open|blink))?|prop\\.[A-Za-z0-9_]+\\.[A-Za-z0-9_]+|scene\\.[A-Za-z0-9_]+\\.[A-Za-z0-9_]+|camera\\.[A-Za-z0-9_]+(\\.(zoom|x|y))?)$"
+     },
+     "keys": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+       "type": "array",
+       "minItems": 2,
+       "maxItems": 3,
+       "items": [
+        {
+         "description": "Seconds, or a narration anchor '@clip:word[#n][:end][+/-off]' / '@clip.start|end'",
+         "oneOf": [
+          {
+           "type": "number",
+           "minimum": 0
+          },
+          {
+           "type": "string",
+           "pattern": "^@[A-Za-z0-9_]+((\\.(start|end))|(:[A-Za-z0-9'\\-]+(#\\d+)?(:(start|end))?))?([+-]\\d+(\\.\\d+)?)?$"
+          }
+         ]
+        },
+        {},
+        {
+         "enum": [
+          "linear",
+          "inout_sine",
+          "in_quad",
+          "out_quad",
+          "inout_cubic",
+          "out_back",
+          "out_bounce",
+          "step"
+         ]
+        }
+       ]
+      }
+     },
+     "ease": {
+      "enum": [
+       "linear",
+       "inout_sine",
+       "in_quad",
+       "out_quad",
+       "inout_cubic",
+       "out_back",
+       "out_bounce",
+       "step"
+      ]
+     },
+     "scene": {
+      "type": "string"
+     },
+     "note": {
+      "type": "string"
+     },
+     "add": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "required": [
+        "type",
+        "start",
+        "end"
+       ],
+       "properties": {
+        "type": {
+         "enum": [
+          "walk_bob",
+          "wobble"
+         ]
+        },
+        "start": {
+         "description": "Seconds, or a narration anchor '@clip:word[#n][:end][+/-off]' / '@clip.start|end'",
+         "oneOf": [
+          {
+           "type": "number",
+           "minimum": 0
+          },
+          {
+           "type": "string",
+           "pattern": "^@[A-Za-z0-9_]+((\\.(start|end))|(:[A-Za-z0-9'\\-]+(#\\d+)?(:(start|end))?))?([+-]\\d+(\\.\\d+)?)?$"
+          }
+         ]
+        },
+        "end": {
+         "description": "Seconds, or a narration anchor '@clip:word[#n][:end][+/-off]' / '@clip.start|end'",
+         "oneOf": [
+          {
+           "type": "number",
+           "minimum": 0
+          },
+          {
+           "type": "string",
+           "pattern": "^@[A-Za-z0-9_]+((\\.(start|end))|(:[A-Za-z0-9'\\-]+(#\\d+)?(:(start|end))?))?([+-]\\d+(\\.\\d+)?)?$"
+          }
+         ]
+        },
+        "index": {
+         "type": "integer",
+         "minimum": 0
+        },
+        "step": {
+         "type": "number"
+        },
+        "amp": {
+         "type": "number"
+        },
+        "freq": {
+         "type": "number"
+        }
+       },
+       "additionalProperties": false
+      }
+     }
+    }
+   }
+  },
+  "gestures": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "actor",
+     "type",
+     "start",
+     "end"
+    ],
+    "additionalProperties": false,
+    "properties": {
+     "actor": {
+      "type": "string"
+     },
+     "hand": {
+      "enum": [
+       "near",
+       "far"
+      ]
+     },
+     "type": {
+      "enum": [
+       "rest",
+       "point",
+       "wave",
+       "present",
+       "raise_hand",
+       "count_beat",
+       "hold"
+      ]
+     },
+     "start": {
+      "description": "Seconds, or a narration anchor '@clip:word[#n][:end][+/-off]' / '@clip.start|end'",
+      "oneOf": [
+       {
+        "type": "number",
+        "minimum": 0
+       },
+       {
+        "type": "string",
+        "pattern": "^@[A-Za-z0-9_]+((\\.(start|end))|(:[A-Za-z0-9'\\-]+(#\\d+)?(:(start|end))?))?([+-]\\d+(\\.\\d+)?)?$"
+       }
+      ]
+     },
+     "end": {
+      "description": "Seconds, or a narration anchor '@clip:word[#n][:end][+/-off]' / '@clip.start|end'",
+      "oneOf": [
+       {
+        "type": "number",
+        "minimum": 0
+       },
+       {
+        "type": "string",
+        "pattern": "^@[A-Za-z0-9_]+((\\.(start|end))|(:[A-Za-z0-9'\\-]+(#\\d+)?(:(start|end))?))?([+-]\\d+(\\.\\d+)?)?$"
+       }
+      ]
+     },
+     "blend": {
+      "type": "number",
+      "minimum": 0
+     },
+     "params": {
+      "type": "object"
+     }
+    }
+   }
+  },
+  "streams": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "actor",
+     "hand",
+     "anchor",
+     "to",
+     "start",
+     "end"
+    ],
+    "additionalProperties": false,
+    "properties": {
+     "actor": {
+      "type": "string"
+     },
+     "hand": {
+      "enum": [
+       "near",
+       "far"
+      ]
+     },
+     "anchor": {
+      "type": "string"
+     },
+     "to": {
+      "type": "array",
+      "items": {
+       "type": "number"
+      },
+      "minItems": 2,
+      "maxItems": 2
+     },
+     "start": {
+      "description": "Seconds, or a narration anchor '@clip:word[#n][:end][+/-off]' / '@clip.start|end'",
+      "oneOf": [
+       {
+        "type": "number",
+        "minimum": 0
+       },
+       {
+        "type": "string",
+        "pattern": "^@[A-Za-z0-9_]+((\\.(start|end))|(:[A-Za-z0-9'\\-]+(#\\d+)?(:(start|end))?))?([+-]\\d+(\\.\\d+)?)?$"
+       }
+      ]
+     },
+     "end": {
+      "description": "Seconds, or a narration anchor '@clip:word[#n][:end][+/-off]' / '@clip.start|end'",
+      "oneOf": [
+       {
+        "type": "number",
+        "minimum": 0
+       },
+       {
+        "type": "string",
+        "pattern": "^@[A-Za-z0-9_]+((\\.(start|end))|(:[A-Za-z0-9'\\-]+(#\\d+)?(:(start|end))?))?([+-]\\d+(\\.\\d+)?)?$"
+       }
+      ]
+     },
+     "color": {
+      "type": "string",
+      "pattern": "^#[0-9A-Fa-f]{6}$"
+     },
+     "width": {
+      "type": "number"
+     },
+     "min_angle": {
+      "type": "number"
+     },
+     "scene": {
+      "type": "string"
+     },
+     "droplets": {
+      "type": "boolean"
+     }
+    }
+   }
+  },
+  "slow_blinks": {
+   "type": "object",
+   "additionalProperties": {
+    "type": "array",
+    "items": {
+     "type": "array",
+     "items": [
+      {
+       "description": "Seconds, or a narration anchor '@clip:word[#n][:end][+/-off]' / '@clip.start|end'",
+       "oneOf": [
+        {
+         "type": "number",
+         "minimum": 0
+        },
+        {
+         "type": "string",
+         "pattern": "^@[A-Za-z0-9_]+((\\.(start|end))|(:[A-Za-z0-9'\\-]+(#\\d+)?(:(start|end))?))?([+-]\\d+(\\.\\d+)?)?$"
+        }
+       ]
+      },
+      {
+       "type": "number"
+      }
+     ],
+     "minItems": 2,
+     "maxItems": 2
+    }
+   }
+  },
+  "captions": {
+   "type": "object",
+   "additionalProperties": false,
+   "properties": {
+    "cues": {
+     "type": "array",
+     "items": {
+      "type": "array",
+      "items": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "string"
+       }
+      ],
+      "minItems": 2,
+      "maxItems": 2
+     },
+     "description": "[narration_id, exact text]; cues of one clip must cover its words in order"
+    },
+    "key_words": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    }
+   }
+  },
+  "overlays": {
+   "type": "object",
+   "additionalProperties": false,
+   "properties": {
+    "captions": {
+     "type": "object",
+     "properties": {
+      "font": {
+       "type": "string"
+      },
+      "size": {
+       "type": "number"
+      },
+      "accent": {
+       "type": "string",
+       "pattern": "^#[0-9A-Fa-f]{6}$"
+      },
+      "bottom_margin": {
+       "type": "number"
+      }
+     },
+     "additionalProperties": false
+    },
+    "watermark": {
+     "type": "object",
+     "required": [
+      "text"
+     ],
+     "additionalProperties": false,
+     "properties": {
+      "text": {
+       "type": "string"
+      },
+      "opacity": {
+       "type": "number",
+       "minimum": 0,
+       "maximum": 1
+      },
+      "size": {
+       "type": "number"
+      },
+      "font": {
+       "type": "string"
+      },
+      "tracking": {
+       "type": "number"
+      },
+      "margin": {
+       "type": "number"
+      }
+     }
+    },
+    "title": {
+     "type": "object",
+     "required": [
+      "text",
+      "start",
+      "end"
+     ],
+     "additionalProperties": false,
+     "properties": {
+      "text": {
+       "type": "string"
+      },
+      "start": {
+       "description": "Seconds, or a narration anchor '@clip:word[#n][:end][+/-off]' / '@clip.start|end'",
+       "oneOf": [
+        {
+         "type": "number",
+         "minimum": 0
+        },
+        {
+         "type": "string",
+         "pattern": "^@[A-Za-z0-9_]+((\\.(start|end))|(:[A-Za-z0-9'\\-]+(#\\d+)?(:(start|end))?))?([+-]\\d+(\\.\\d+)?)?$"
+        }
+       ]
+      },
+      "end": {
+       "description": "Seconds, or a narration anchor '@clip:word[#n][:end][+/-off]' / '@clip.start|end'",
+       "oneOf": [
+        {
+         "type": "number",
+         "minimum": 0
+        },
+        {
+         "type": "string",
+         "pattern": "^@[A-Za-z0-9_]+((\\.(start|end))|(:[A-Za-z0-9'\\-]+(#\\d+)?(:(start|end))?))?([+-]\\d+(\\.\\d+)?)?$"
+        }
+       ]
+      },
+      "at": {
+       "type": "array",
+       "items": {
+        "type": "number"
+       },
+       "minItems": 2,
+       "maxItems": 2
+      },
+      "color": {
+       "type": "string",
+       "pattern": "^#[0-9A-Fa-f]{6}$"
+      },
+      "font": {
+       "type": "string"
+      },
+      "size": {
+       "type": "number"
+      },
+      "subtitle": {
+       "type": "string"
+      },
+      "subtitle_font": {
+       "type": "string"
+      },
+      "subtitle_size": {
+       "type": "number"
+      }
+     }
+    },
+    "end_card": {
+     "type": "object",
+     "required": [
+      "text",
+      "start"
+     ],
+     "additionalProperties": false,
+     "properties": {
+      "text": {
+       "type": "string"
+      },
+      "start": {
+       "description": "Seconds, or a narration anchor '@clip:word[#n][:end][+/-off]' / '@clip.start|end'",
+       "oneOf": [
+        {
+         "type": "number",
+         "minimum": 0
+        },
+        {
+         "type": "string",
+         "pattern": "^@[A-Za-z0-9_]+((\\.(start|end))|(:[A-Za-z0-9'\\-]+(#\\d+)?(:(start|end))?))?([+-]\\d+(\\.\\d+)?)?$"
+        }
+       ]
+      },
+      "fade_in": {
+       "type": "number"
+      },
+      "background": {
+       "type": "array",
+       "items": {
+        "type": "string",
+        "pattern": "^#[0-9A-Fa-f]{6}$"
+       },
+       "minItems": 2,
+       "maxItems": 2
+      },
+      "font": {
+       "type": "string"
+      },
+      "emphasis_font": {
+       "type": "string"
+      },
+      "size": {
+       "type": "number"
+      },
+      "text_y": {
+       "type": "number"
+      },
+      "max_width": {
+       "type": "number"
+      },
+      "emphasis_last_sentence": {
+       "type": "boolean"
+      },
+      "in_srt": {
+       "type": "boolean"
+      },
+      "illustration": {
+       "type": "object",
+       "properties": {
+        "scale": {
+         "type": "number"
+        },
+        "props": {
+         "type": "array",
+         "items": {
+          "type": "object",
+          "required": [
+           "type",
+           "pos"
+          ],
+          "properties": {
+           "type": {
+            "enum": [
+             "mug",
+             "teapot",
+             "plant",
+             "apple",
+             "star",
+             "block",
+             "number_tile",
+             "beaker"
+            ]
+           },
+           "pos": {
+            "type": "array",
+            "items": {
+             "type": "number"
+            },
+            "minItems": 2,
+            "maxItems": 2
+           },
+           "angle": {
+            "type": "number"
+           },
+           "params": {
+            "type": "object"
+           }
+          },
+          "additionalProperties": false
+         }
+        }
+       }
+      }
+     }
+    },
+    "labels": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "required": [
+       "text",
+       "at",
+       "start"
+      ],
+      "additionalProperties": false,
+      "properties": {
+       "text": {
+        "type": "string"
+       },
+       "at": {
+        "type": "array",
+        "items": {
+         "type": "number"
+        },
+        "minItems": 2,
+        "maxItems": 2
+       },
+       "start": {
+        "description": "Seconds, or a narration anchor '@clip:word[#n][:end][+/-off]' / '@clip.start|end'",
+        "oneOf": [
+         {
+          "type": "number",
+          "minimum": 0
+         },
+         {
+          "type": "string",
+          "pattern": "^@[A-Za-z0-9_]+((\\.(start|end))|(:[A-Za-z0-9'\\-]+(#\\d+)?(:(start|end))?))?([+-]\\d+(\\.\\d+)?)?$"
+         }
+        ]
+       },
+       "end": {
+        "description": "Seconds, or a narration anchor '@clip:word[#n][:end][+/-off]' / '@clip.start|end'",
+        "oneOf": [
+         {
+          "type": "number",
+          "minimum": 0
+         },
+         {
+          "type": "string",
+          "pattern": "^@[A-Za-z0-9_]+((\\.(start|end))|(:[A-Za-z0-9'\\-]+(#\\d+)?(:(start|end))?))?([+-]\\d+(\\.\\d+)?)?$"
+         }
+        ]
+       },
+       "scene": {
+        "type": "string"
+       },
+       "font": {
+        "type": "string"
+       },
+       "size": {
+        "type": "number"
+       },
+       "color": {
+        "type": "string",
+        "pattern": "^#[0-9A-Fa-f]{6}$"
+       },
+       "shadow": {
+        "type": "boolean"
+       }
+      }
+     }
+    },
+    "tile_font": {
+     "type": "string"
+    }
+   }
+  },
+  "post": {
+   "type": "object",
+   "additionalProperties": false,
+   "properties": {
+    "grain": {
+     "type": "number"
+    },
+    "vignette": {
+     "type": "number"
+    },
+    "fade_in": {
+     "type": "number"
+    },
+    "fade_out": {
+     "type": "number"
+    }
+   }
+  },
+  "audio": {
+   "type": "object",
+   "additionalProperties": false,
+   "properties": {
+    "music": {
+     "type": "object",
+     "required": [
+      "progression"
+     ],
+     "additionalProperties": false,
+     "properties": {
+      "seed": {
+       "type": "integer"
+      },
+      "progression": {
+       "type": "array",
+       "items": {
+        "type": "array",
+        "minItems": 4,
+        "maxItems": 5,
+        "items": [
+         {
+          "description": "Seconds, or a narration anchor '@clip:word[#n][:end][+/-off]' / '@clip.start|end'",
+          "oneOf": [
+           {
+            "type": "number",
+            "minimum": 0
+           },
+           {
+            "type": "string",
+            "pattern": "^@[A-Za-z0-9_]+((\\.(start|end))|(:[A-Za-z0-9'\\-]+(#\\d+)?(:(start|end))?))?([+-]\\d+(\\.\\d+)?)?$"
+           }
+          ]
+         },
+         {
+          "type": "string",
+          "pattern": "^[A-G][#b]?(m|7|maj7|m7|add9|sus2|sus4|dim)?$"
+         },
+         {
+          "type": "number",
+          "minimum": 0
+         },
+         {
+          "type": "number",
+          "minimum": 0
+         },
+         {
+          "type": "object"
+         }
+        ]
+       }
+      },
+      "accents": {
+       "type": "array",
+       "items": {
+        "type": "array",
+        "minItems": 3,
+        "maxItems": 4,
+        "items": [
+         {
+          "description": "Seconds, or a narration anchor '@clip:word[#n][:end][+/-off]' / '@clip.start|end'",
+          "oneOf": [
+           {
+            "type": "number",
+            "minimum": 0
+           },
+           {
+            "type": "string",
+            "pattern": "^@[A-Za-z0-9_]+((\\.(start|end))|(:[A-Za-z0-9'\\-]+(#\\d+)?(:(start|end))?))?([+-]\\d+(\\.\\d+)?)?$"
+           }
+          ]
+         },
+         {
+          "type": "string",
+          "pattern": "^[A-G][#b]?-?\\d$"
+         },
+         {
+          "type": "number"
+         },
+         {
+          "type": "number"
+         }
+        ]
+       }
+      }
+     }
+    },
+    "foley": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "required": [
+       "type",
+       "t"
+      ],
+      "properties": {
+       "type": {
+        "enum": [
+         "clink",
+         "thud",
+         "pour",
+         "bell",
+         "creak",
+         "chirps",
+         "pop",
+         "ding",
+         "whoosh",
+         "sparkle",
+         "tick"
+        ]
+       },
+       "t": {
+        "description": "Seconds, or a narration anchor '@clip:word[#n][:end][+/-off]' / '@clip.start|end'",
+        "oneOf": [
+         {
+          "type": "number",
+          "minimum": 0
+         },
+         {
+          "type": "string",
+          "pattern": "^@[A-Za-z0-9_]+((\\.(start|end))|(:[A-Za-z0-9'\\-]+(#\\d+)?(:(start|end))?))?([+-]\\d+(\\.\\d+)?)?$"
+         }
+        ]
+       },
+       "gain": {
+        "type": "number"
+       },
+       "pan": {
+        "type": "number",
+        "minimum": -1,
+        "maximum": 1
+       },
+       "repeat": {
+        "type": "object",
+        "properties": {
+         "n": {
+          "type": "integer",
+          "minimum": 1
+         },
+         "every": {
+          "type": "number"
+         }
+        }
+       }
+      }
+     }
+    },
+    "ambience": {
+     "type": "object",
+     "additionalProperties": false,
+     "properties": {
+      "rain": {
+       "type": "object",
+       "required": [
+        "scene"
+       ],
+       "properties": {
+        "scene": {
+         "type": "string"
+        },
+        "channel": {
+         "type": "string"
+        },
+        "until": {
+         "description": "Seconds, or a narration anchor '@clip:word[#n][:end][+/-off]' / '@clip.start|end'",
+         "oneOf": [
+          {
+           "type": "number",
+           "minimum": 0
+          },
+          {
+           "type": "string",
+           "pattern": "^@[A-Za-z0-9_]+((\\.(start|end))|(:[A-Za-z0-9'\\-]+(#\\d+)?(:(start|end))?))?([+-]\\d+(\\.\\d+)?)?$"
+          }
+         ]
+        }
+       }
+      },
+      "birds": {
+       "type": "array",
+       "items": {
+        "type": "array",
+        "items": [
+         {
+          "description": "Seconds, or a narration anchor '@clip:word[#n][:end][+/-off]' / '@clip.start|end'",
+          "oneOf": [
+           {
+            "type": "number",
+            "minimum": 0
+           },
+           {
+            "type": "string",
+            "pattern": "^@[A-Za-z0-9_]+((\\.(start|end))|(:[A-Za-z0-9'\\-]+(#\\d+)?(:(start|end))?))?([+-]\\d+(\\.\\d+)?)?$"
+           }
+          ]
+         },
+         {
+          "description": "Seconds, or a narration anchor '@clip:word[#n][:end][+/-off]' / '@clip.start|end'",
+          "oneOf": [
+           {
+            "type": "number",
+            "minimum": 0
+           },
+           {
+            "type": "string",
+            "pattern": "^@[A-Za-z0-9_]+((\\.(start|end))|(:[A-Za-z0-9'\\-]+(#\\d+)?(:(start|end))?))?([+-]\\d+(\\.\\d+)?)?$"
+           }
+          ]
+         }
+        ],
+        "minItems": 2,
+        "maxItems": 2
+       }
+      },
+      "room": {
+       "type": "number"
+      }
+     }
+    },
+    "levels": {
+     "type": "object",
+     "additionalProperties": {
+      "type": "number",
+      "minimum": 0
+     }
+    },
+    "duck_db": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 40
+    },
+    "foley_seed": {
+     "type": "integer"
+    },
+    "master": {
+     "type": "object",
+     "properties": {
+      "lufs": {
+       "type": "number"
+      },
+      "tp_max": {
+       "type": "number"
+      }
+     },
+     "additionalProperties": false
+    }
+   }
+  },
+  "qa": {
+   "type": "object",
+   "description": "Thresholds for `spae qa` (see spae/qa/checks.py defaults)"
+  }
+ }
+}

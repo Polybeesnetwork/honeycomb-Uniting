@@ -1,0 +1,224 @@
+{
+ "$schema": "http://json-schema.org/draft-07/schema#",
+ "$id": "https://strata/spae/CHARACTER_SCHEMA.json",
+ "title": "SPAE character v0.1",
+ "description": "A rigged 2D profile character. Every field except id is optional; defaults reproduce the STRATA-MEDIA-002 protagonist.",
+ "type": "object",
+ "required": [
+  "id"
+ ],
+ "additionalProperties": false,
+ "properties": {
+  "id": {
+   "type": "string",
+   "pattern": "^[A-Za-z0-9_]+$"
+  },
+  "name": {
+   "type": "string"
+  },
+  "notes": {
+   "type": "string"
+  },
+  "hair": {
+   "type": "object",
+   "properties": {
+    "style": {
+     "enum": [
+      "bob",
+      "bun",
+      "short",
+      "hijab"
+     ]
+    }
+   },
+   "additionalProperties": false
+  },
+  "outfit": {
+   "type": "object",
+   "properties": {
+    "top": {
+     "enum": [
+      "cardigan",
+      "tshirt",
+      "blazer"
+     ]
+    },
+    "pocket": {
+     "type": "boolean"
+    }
+   },
+   "additionalProperties": false
+  },
+  "accessories": {
+   "type": "array",
+   "items": {
+    "enum": [
+     "glasses"
+    ]
+   },
+   "uniqueItems": true
+  },
+  "palette": {
+   "type": "object",
+   "additionalProperties": false,
+   "properties": {
+    "skin": {
+     "type": "string",
+     "pattern": "^#[0-9A-Fa-f]{6}$"
+    },
+    "skin_shadow": {
+     "type": "string",
+     "pattern": "^#[0-9A-Fa-f]{6}$"
+    },
+    "hair": {
+     "type": "string",
+     "pattern": "^#[0-9A-Fa-f]{6}$"
+    },
+    "hair_highlight": {
+     "type": "string",
+     "pattern": "^#[0-9A-Fa-f]{6}$"
+    },
+    "top": {
+     "type": "string",
+     "pattern": "^#[0-9A-Fa-f]{6}$"
+    },
+    "top_shadow": {
+     "type": "string",
+     "pattern": "^#[0-9A-Fa-f]{6}$"
+    },
+    "top_dark": {
+     "type": "string",
+     "pattern": "^#[0-9A-Fa-f]{6}$"
+    },
+    "inner": {
+     "type": "string",
+     "pattern": "^#[0-9A-Fa-f]{6}$"
+    },
+    "bottom": {
+     "type": "string",
+     "pattern": "^#[0-9A-Fa-f]{6}$"
+    },
+    "shoes": {
+     "type": "string",
+     "pattern": "^#[0-9A-Fa-f]{6}$"
+    },
+    "blush": {
+     "type": "string",
+     "pattern": "^#[0-9A-Fa-f]{6}$"
+    },
+    "mouth": {
+     "type": "string",
+     "pattern": "^#[0-9A-Fa-f]{6}$"
+    },
+    "eye": {
+     "type": "string",
+     "pattern": "^#[0-9A-Fa-f]{6}$"
+    },
+    "brow": {
+     "type": "string",
+     "pattern": "^#[0-9A-Fa-f]{6}$"
+    }
+   }
+  },
+  "proportions": {
+   "type": "object",
+   "additionalProperties": false,
+   "properties": {
+    "scale": {
+     "type": "number",
+     "exclusiveMinimum": 0,
+     "maximum": 3
+    },
+    "upper_arm": {
+     "type": "number",
+     "minimum": 20
+    },
+    "forearm": {
+     "type": "number",
+     "minimum": 20
+    },
+    "shoulder_height": {
+     "type": "number",
+     "minimum": 50
+    },
+    "leg_length": {
+     "type": "number",
+     "minimum": 20
+    }
+   }
+  },
+  "motion": {
+   "type": "object",
+   "additionalProperties": false,
+   "properties": {
+    "breath_period": {
+     "type": "number",
+     "exclusiveMinimum": 0
+    },
+    "breath_amp": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 0.1
+    },
+    "hair_sway": {
+     "type": "number"
+    },
+    "blink_period": {
+     "type": "number",
+     "exclusiveMinimum": 0.5
+    },
+    "blink_phase": {
+     "type": "number"
+    }
+   }
+  },
+  "facing": {
+   "enum": [
+    "right",
+    "left"
+   ]
+  },
+  "expressions": {
+   "description": "Character-specific named expressions (usable wherever a preset name is accepted)",
+   "type": "object",
+   "additionalProperties": {
+    "type": "object",
+    "properties": {
+     "preset": {
+      "type": "string"
+     },
+     "tilt": {
+      "type": "number"
+     },
+     "look": {
+      "type": "array",
+      "items": {
+       "type": "number"
+      },
+      "minItems": 2,
+      "maxItems": 2
+     },
+     "brow": {
+      "type": "number"
+     },
+     "smile": {
+      "type": "number"
+     },
+     "slump": {
+      "type": "number"
+     },
+     "happy": {
+      "type": "number"
+     },
+     "mouth_open": {
+      "type": "number"
+     },
+     "blink": {
+      "type": "number"
+     }
+    },
+    "additionalProperties": false
+   }
+  }
+ }
+}
