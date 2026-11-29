@@ -1,0 +1,6 @@
+# Reproducible intermediates (regenerate with tools/run_all.sh)
+06_qa/preview/
+03_audio/mix_final.wav
+03_audio/mix_pre.wav
+03_audio/mix_pre_lim.wav
+__pycache__/

@@ -233,13 +233,13 @@ def draw_arm(c, sx, sy, tx, ty, near, prop=None, ang=0.0, steam=0.0, t=0.0):
     col = PAL["card"] if near else PAL["card_d"]
     skin = PAL["skin"] if near else PAL["skin_d"]
     pa = skia.Path(); pa.moveTo(sx, sy); pa.lineTo(ex, ey); pa.lineTo(hx, hy)
-    if prop:
-        draw_prop(c, prop, hx, hy, ang, steam, t)
     c.drawPath(pa, paint(col, stroke=40 if near else 36))
     c.drawPath(pa, paint(mix(col, "#000000", 0.08), stroke=8, blur=2) if near else paint(col, stroke=1))
     # cuff + hand
     ux, uy = (hx - ex), (hy - ey); n = math.hypot(ux, uy) or 1; ux, uy = ux / n, uy / n
     c.drawLine(hx - ux * 22, hy - uy * 22, hx - ux * 12, hy - uy * 12, paint(mix(col, "#FFFFFF", 0.18), stroke=36 if near else 32))
+    if prop:                                   # held prop sits over the forearm, under the fingers
+        draw_prop(c, prop, hx, hy, ang, steam, t)
     c.drawCircle(hx, hy, 17, paint(skin))
     c.drawCircle(hx + ux * 8 - uy * 8, hy + uy * 8 + ux * 8, 7, paint(skin))
     return hx, hy
@@ -396,7 +396,7 @@ def glass(c, t, rain, tod):
 def kitchen_room(c, t, tod, lamp, rain):
     """Room layer (wall with window hole, furniture, props, character); lit via SrcATop overlays."""
     c.saveLayer(None, None)
-    wall = skia.Path(); wall.addRect(R(0, 0, W, H)); wall.addRect(R(WX0, WY0, WX1, WY1)); wall.setFillType(skia.PathFillType.kEvenOdd)
+    wall = skia.Path(); wall.addRect(R(-700, -400, W + 700, H + 400)); wall.addRect(R(WX0, WY0, WX1, WY1)); wall.setFillType(skia.PathFillType.kEvenOdd)
     c.drawPath(wall, paint("#000000", shader=lin((0, 0), (0, H), "#EFE0C9", "#E3CFB3")))
     # window frame & sill
     fr = paint(PAL["frame"])
@@ -424,8 +424,8 @@ def kitchen_room(c, t, tod, lamp, rain):
     c.drawPath(path((lx - 26, 150), (lx + 26, 150), (lx + 70, 215), (lx - 70, 215)), paint(PAL["lamp"]))
     oval(c, lx, 216, 26, 9, paint("#FFE7B0" if lamp > 0.3 else "#CFC6B0"))
     # counter + cabinets
-    c.drawRect(R(380, S.CT + 18, W, H), paint(PAL["cab"]))
-    for k in range(5):
+    c.drawRect(R(380, S.CT + 18, W + 700, H + 400), paint(PAL["cab"]))
+    for k in range(7):
         x0 = 400 + k * 305
         c.drawRect(R(x0, S.CT + 44, x0 + 285, H - 20), paint(PAL["cab_d"], stroke=4, cap=False))
         c.drawRRect(skia.RRect.MakeRectXY(R(x0 + 130, S.CT + 70, x0 + 155, S.CT + 78), 4, 4), paint("#D7C9A6"))
@@ -458,17 +458,17 @@ def kitchen_room(c, t, tod, lamp, rain):
             ph = (t * 2 + k / 4) % 1
             c.drawCircle(S.POT_X - 20 + 14 * k, S.CT - 96 - 18 * math.sin(math.pi * ph), 3, paint("#E8F4FF", 0.6 * (1 - ph)))
     # front edge of counter top
-    c.drawRect(R(380, S.CT, W, S.CT + 18), paint(PAL["counter"]))
-    c.drawRect(R(380, S.CT, W, S.CT + 4), paint("#D3A97F"))
+    c.drawRect(R(380, S.CT, W + 700, S.CT + 18), paint(PAL["counter"]))
+    c.drawRect(R(380, S.CT, W + 700, S.CT + 4), paint("#D3A97F"))
     # ---- lighting (affects only the room layer)
     night = S.clamp(1 - tod * 2.0)
     if night > 0:
-        c.drawRect(R(0, 0, W, H), paint("#16203F", 0.50 * night, blend=skia.BlendMode.kSrcATop))
+        c.drawRect(R(-700, -400, W + 700, H + 400), paint("#16203F", 0.50 * night, blend=skia.BlendMode.kSrcATop))
     if lamp > 0:
-        c.drawRect(R(0, 0, W, H), paint("#000000", blend=skia.BlendMode.kSrcATop, shader=radial(lx, 240, 760, "#FFC27A", 0.42 * lamp, 0.0)))
+        c.drawRect(R(-700, -400, W + 700, H + 400), paint("#000000", blend=skia.BlendMode.kSrcATop, shader=radial(lx, 240, 760, "#FFC27A", 0.42 * lamp, 0.0)))
     day = S.clamp((tod - 0.35) / 0.65)
     if day > 0:
-        c.drawRect(R(0, 0, W, H), paint("#FFE2B0", 0.12 * day, blend=skia.BlendMode.kSrcATop))
+        c.drawRect(R(-700, -400, W + 700, H + 400), paint("#FFE2B0", 0.12 * day, blend=skia.BlendMode.kSrcATop))
         # sun beams from window falling left/down
         for k in range(3):
             bx = WX0 + 80 + k * 210
@@ -505,12 +505,12 @@ def draw_hallway(c, t):
     z, cx, cy = S.h_cam(t)
     door = S.h_door(t)
     c.save(); c.translate(W / 2, H / 2); c.scale(z, z); c.translate(-cx, -cy)
-    c.drawRect(R(0, 0, W, 640), paint("#000000", shader=lin((0, 0), (0, 640), "#EBD3B0", "#E2C69E")))
-    c.drawRect(R(0, 640, W, 960), paint("#C49B74"))
-    c.drawRect(R(0, 630, W, 646), paint("#A8805C"))
-    for k in range(7):
+    c.drawRect(R(-700, -400, W + 700, 640), paint("#000000", shader=lin((0, 0), (0, 640), "#EBD3B0", "#E2C69E")))
+    c.drawRect(R(-700, 640, W + 700, 960), paint("#C49B74"))
+    c.drawRect(R(-700, 630, W + 700, 646), paint("#A8805C"))
+    for k in range(-3, 13):
         c.drawRect(R(40 + k * 180, 680, 190 + k * 180, 920), paint("#B48C66", stroke=4, cap=False))
-    c.drawRect(R(0, 960, W, H), paint("#8E6B4E"))
+    c.drawRect(R(-700, 960, W + 700, H + 400), paint("#8E6B4E"))
     for k in range(-6, 14):
         c.drawLine(960 + k * 150, 960, 960 + k * 260, H, paint("#7C5C42", stroke=3))
     # wall sconce + framed picture
@@ -540,13 +540,35 @@ def draw_hallway(c, t):
     f = S.h_face(t)
     (npos, nprop), (fpos, fprop), (nb, nb_has) = S.h_hands(t)
     draw_character(c, S.h_root(t), f, t, (npos, nprop, 0, 1.0), (fpos, fprop, 0, 1.0), legs=True, warm_side=door)
-    # neighbour's arm from the doorway (mustard sleeve, older hand)
+    # neighbour: older woman half-visible in the lit doorway (grey bun, mustard cardigan), facing left
+    if door > 0.05:
+        c.save(); c.clipRect(R(DX0, DY0, DX1 - pw, DY1))
+        sx = DX0 + 150 - 40 * door
+        a = S.clamp(door * 1.4)
+        c.drawRRect(skia.RRect.MakeRectXY(R(sx - 60, 470, sx + 70, DY1 + 40), 50, 50), paint("#C9A04A", a))
+        c.drawRect(R(sx - 30, 700, sx + 50, DY1), paint("#6B5A4A", a))
+        c.drawRRect(skia.RRect.MakeRectXY(R(sx - 12, 420, sx + 14, 480), 10, 10), paint("#D9A985", a))
+        oval(c, sx, 375, 52, 58, paint("#E2B48F", a))
+        oval(c, sx - 44, 378, 7, 5, paint("#C9967A", a))                       # nose (facing left)
+        hb = skia.Path(); hb.moveTo(sx - 46, 350); hb.cubicTo(sx - 40, 300, sx + 50, 296, sx + 56, 360)
+        hb.quadTo(sx + 58, 400, sx + 40, 420); hb.quadTo(sx + 20, 360, sx - 46, 350); hb.close()
+        c.drawPath(hb, paint("#BDB7B0", a)); c.drawCircle(sx + 44, 322, 22, paint("#BDB7B0", a))
+        sm = S.K(t, [(56.0, 0.0), (57.6, 1.0)])
+        if S.pulse(t, 0, 999) and (int(t * 10) % 41) != 0:
+            oval(c, sx - 26, 368, 5, 7, paint("#2A211C", a))
+        else:
+            c.drawLine(sx - 32, 368, sx - 20, 368, paint("#2A211C", a, stroke=3))
+        pa = skia.Path(); pa.moveTo(sx - 36, 405 - 2 * sm); pa.quadTo(sx - 28, 405 + 6 * sm, sx - 18, 404)
+        c.drawPath(pa, paint("#8A4A3A", a, stroke=3))
+        c.drawCircle(sx - 18, 392, 11, paint("#F09A8C", 0.3 * a, blur=3))
+        c.restore()
     if nb is not None:
         ex, ey = nb
         if nb_has:
             draw_mug(c, ex - 4, ey, 0, PAL["mug2"], 1.0, t)
-        c.drawLine(DX1 - pw + 10, ey + 6, ex + 18, ey, paint("#C9A04A", stroke=38))
-        c.drawLine(ex + 30, ey, ex + 20, ey, paint("#E4C878", stroke=36))
+        shx, shy = DX0 + 120 - 40 * door, 520
+        c.drawLine(shx, shy, (shx + ex) / 2 + 10, ey + 30, paint("#C9A04A", stroke=34))
+        c.drawLine((shx + ex) / 2 + 10, ey + 30, ex + 18, ey, paint("#C9A04A", stroke=32))
         c.drawCircle(ex + 6, ey, 17, paint("#E2B48F"))
         c.drawCircle(ex - 4, ey + 9, 7, paint("#E2B48F"))
     c.restore()
@@ -743,7 +765,7 @@ def main():
     cmd = [FFMPEG, "-hide_banner", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-",
            "-i", P_("03_audio", "mix_final.wav"), "-map", "0:v", "-map", "1:a",
            "-vf", "scale=out_color_matrix=bt709:out_range=tv,format=yuv420p",
-           "-c:v", "libx264", "-preset", "medium", "-crf", "18", "-tune", "animation", "-maxrate", "9M", "-bufsize", "18M",
+           "-c:v", "libx264", "-preset", "medium", "-crf", "18", "-tune", "animation", "-maxrate", "7M", "-bufsize", "14M",
            "-x264-params", "colorprim=bt709:transfer=bt709:colormatrix=bt709", "-profile:v", "high", "-level", "4.1", "-g", "60",
            "-c:a", "aac", "-b:a", "320k", "-ar", "48000", "-t", f"{nfr / FPS:.3f}", "-movflags", "+faststart",
            "-metadata", "title=The Second Cup", "-metadata", "comment=BEYOND GRIEF. Procedural 2D animation + synthetic narration. Watermark: faiz agentic",

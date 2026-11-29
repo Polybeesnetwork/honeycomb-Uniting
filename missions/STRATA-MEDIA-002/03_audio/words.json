@@ -1,0 +1,221 @@
+{
+ "n1": [
+  {
+   "text": "Some",
+   "w": "some",
+   "start": 17.17,
+   "end": 17.56,
+   "conf": 0.958,
+   "start_aligner": 17.15
+  },
+  {
+   "text": "habits",
+   "w": "habits",
+   "start": 17.56,
+   "end": 18.08,
+   "conf": 0.904
+  },
+  {
+   "text": "outlive",
+   "w": "outlive",
+   "start": 18.18,
+   "end": 18.72,
+   "conf": 0.91
+  },
+  {
+   "text": "the",
+   "w": "the",
+   "start": 18.72,
+   "end": 18.83,
+   "conf": 0.988
+  },
+  {
+   "text": "love",
+   "w": "love",
+   "start": 18.83,
+   "end": 19.12,
+   "conf": 0.972
+  },
+  {
+   "text": "that",
+   "w": "that",
+   "start": 19.12,
+   "end": 19.25,
+   "conf": 0.979
+  },
+  {
+   "text": "made",
+   "w": "made",
+   "start": 19.25,
+   "end": 19.57,
+   "conf": 0.974
+  },
+  {
+   "text": "them.",
+   "w": "them",
+   "start": 19.57,
+   "end": 19.82,
+   "conf": 0.971
+  }
+ ],
+ "n2": [
+  {
+   "text": "Maybe",
+   "w": "maybe",
+   "start": 35.49,
+   "end": 35.96,
+   "conf": 0.906,
+   "start_aligner": 35.4
+  },
+  {
+   "text": "what",
+   "w": "what",
+   "start": 35.96,
+   "end": 36.17,
+   "conf": 0.969
+  },
+  {
+   "text": "we",
+   "w": "we",
+   "start": 36.17,
+   "end": 36.28,
+   "conf": 0.988
+  },
+  {
+   "text": "kept",
+   "w": "kept",
+   "start": 36.28,
+   "end": 36.7,
+   "conf": 0.917
+  },
+  {
+   "text": "for",
+   "w": "for",
+   "start": 36.7,
+   "end": 36.94,
+   "conf": 0.967
+  },
+  {
+   "text": "them,",
+   "w": "them",
+   "start": 36.94,
+   "end": 37.17,
+   "conf": 0.969
+  },
+  {
+   "text": "can",
+   "w": "can",
+   "start": 37.64,
+   "end": 37.8,
+   "conf": 0.984
+  },
+  {
+   "text": "help",
+   "w": "help",
+   "start": 37.8,
+   "end": 38.14,
+   "conf": 0.968
+  },
+  {
+   "text": "something",
+   "w": "something",
+   "start": 38.14,
+   "end": 38.58,
+   "conf": 0.97
+  },
+  {
+   "text": "new",
+   "w": "new",
+   "start": 38.58,
+   "end": 38.91,
+   "conf": 0.969
+  },
+  {
+   "text": "to",
+   "w": "to",
+   "start": 38.91,
+   "end": 39.04,
+   "conf": 0.982
+  },
+  {
+   "text": "grow.",
+   "w": "grow",
+   "start": 39.04,
+   "end": 39.58,
+   "conf": 0.911
+  }
+ ],
+ "n3": [
+  {
+   "text": "Be",
+   "w": "be",
+   "start": 56.54,
+   "end": 56.64,
+   "conf": 0.962,
+   "start_aligner": 56.4
+  },
+  {
+   "text": "patient",
+   "w": "patient",
+   "start": 56.64,
+   "end": 57.22,
+   "conf": 0.953
+  },
+  {
+   "text": "with",
+   "w": "with",
+   "start": 57.22,
+   "end": 57.36,
+   "conf": 0.979
+  },
+  {
+   "text": "yourself.",
+   "w": "yourself",
+   "start": 57.36,
+   "end": 57.95,
+   "conf": 0.917
+  },
+  {
+   "text": "One",
+   "w": "one",
+   "start": 58.52,
+   "end": 58.81,
+   "conf": 0.953
+  },
+  {
+   "text": "small",
+   "w": "small",
+   "start": 58.81,
+   "end": 59.28,
+   "conf": 0.948
+  },
+  {
+   "text": "step",
+   "w": "step",
+   "start": 59.28,
+   "end": 59.61,
+   "conf": 0.97
+  },
+  {
+   "text": "at",
+   "w": "at",
+   "start": 59.61,
+   "end": 59.73,
+   "conf": 0.973
+  },
+  {
+   "text": "a",
+   "w": "a",
+   "start": 59.73,
+   "end": 59.79,
+   "conf": 0.993
+  },
+  {
+   "text": "time.",
+   "w": "time",
+   "start": 59.79,
+   "end": 60.26,
+   "conf": 0.968
+  }
+ ]
+}

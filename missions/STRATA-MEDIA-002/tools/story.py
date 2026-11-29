@@ -85,7 +85,7 @@ POT_X = 1420
 P1 = grip_for_tip((1060, 626), TEAPOT_TIP, 50)
 P2 = grip_for_tip((1150, 626), TEAPOT_TIP, 50)
 POUR_PLANT = grip_for_tip((POT_X - 6, 604), MUG_RIM_R, 80)
-SIP = (810, 528)
+SIP = (800, 566)        # cradles the mug under her chin (steam rises past the face)
 CHEST = (848, 600)
 
 
@@ -115,7 +115,7 @@ def k_near(t):
     if t < 23.5:
         pos = K(t, [(13.8, rn), (15.0, C1_REST), (16.2, SIP), (18.2, SIP), (19.0, CHEST), (21.3, CHEST),
                     (22.2, C1_REST), (23.0, rn)])
-        ang = K(t, [(16.2, 0), (16.6, -25), (17.6, -25), (18.0, 0)])
+        ang = K(t, [(16.2, 0), (16.6, -6), (17.6, -6), (18.0, 0)])
         prop = "mug1" if 15.0 <= t < 22.2 else None
         return pos, prop, ang
     if t < 34.0:

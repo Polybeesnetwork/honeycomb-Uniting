@@ -1,0 +1,48 @@
+{
+ "master": {
+  "limiter_ceiling_db": -3.0,
+  "pre_gain_db": 6.71,
+  "makeup_gain_db": -0.7,
+  "post_limiter": {
+   "I": -13.3,
+   "TP": -2.9
+  },
+  "output": {
+   "I": -14.0,
+   "TP": -3.6
+  },
+  "mode": "linear make-up after limiter"
+ },
+ "vo_lufs_in_speech": -16.69,
+ "bed_lufs_in_speech": -30.57,
+ "duck_depth_db": 13.98,
+ "cues": [
+  [
+   "Some habits outlive the love that made them.",
+   17.17,
+   20.27
+  ],
+  [
+   "Maybe what we kept for them,",
+   35.49,
+   37.56
+  ],
+  [
+   "can help something new to grow.",
+   37.64,
+   40.03
+  ],
+  [
+   "Be patient with yourself.",
+   56.54,
+   58.4
+  ],
+  [
+   "One small step at a time.",
+   58.52,
+   60.71
+  ]
+ ],
+ "limiter_max_gain_reduction_db": 5.09,
+ "voice_over_bed_db": 13.88
+}

@@ -1,0 +1,192 @@
+[
+ {
+  "clip": "n1",
+  "text": "Some habits outlive the love that made them.",
+  "start": 17.17,
+  "end": 20.27,
+  "words": [
+   {
+    "text": "Some",
+    "start": 17.17,
+    "end": 17.56
+   },
+   {
+    "text": "habits",
+    "start": 17.56,
+    "end": 18.08
+   },
+   {
+    "text": "outlive",
+    "start": 18.18,
+    "end": 18.72
+   },
+   {
+    "text": "the",
+    "start": 18.72,
+    "end": 18.83
+   },
+   {
+    "text": "love",
+    "start": 18.83,
+    "end": 19.12
+   },
+   {
+    "text": "that",
+    "start": 19.12,
+    "end": 19.25
+   },
+   {
+    "text": "made",
+    "start": 19.25,
+    "end": 19.57
+   },
+   {
+    "text": "them.",
+    "start": 19.57,
+    "end": 19.82
+   }
+  ]
+ },
+ {
+  "clip": "n2",
+  "text": "Maybe what we kept for them,",
+  "start": 35.49,
+  "end": 37.56,
+  "words": [
+   {
+    "text": "Maybe",
+    "start": 35.49,
+    "end": 35.96
+   },
+   {
+    "text": "what",
+    "start": 35.96,
+    "end": 36.17
+   },
+   {
+    "text": "we",
+    "start": 36.17,
+    "end": 36.28
+   },
+   {
+    "text": "kept",
+    "start": 36.28,
+    "end": 36.7
+   },
+   {
+    "text": "for",
+    "start": 36.7,
+    "end": 36.94
+   },
+   {
+    "text": "them,",
+    "start": 36.94,
+    "end": 37.17
+   }
+  ]
+ },
+ {
+  "clip": "n2",
+  "text": "can help something new to grow.",
+  "start": 37.64,
+  "end": 40.03,
+  "words": [
+   {
+    "text": "can",
+    "start": 37.64,
+    "end": 37.8
+   },
+   {
+    "text": "help",
+    "start": 37.8,
+    "end": 38.14
+   },
+   {
+    "text": "something",
+    "start": 38.14,
+    "end": 38.58
+   },
+   {
+    "text": "new",
+    "start": 38.58,
+    "end": 38.91
+   },
+   {
+    "text": "to",
+    "start": 38.91,
+    "end": 39.04
+   },
+   {
+    "text": "grow.",
+    "start": 39.04,
+    "end": 39.58
+   }
+  ]
+ },
+ {
+  "clip": "n3",
+  "text": "Be patient with yourself.",
+  "start": 56.54,
+  "end": 58.4,
+  "words": [
+   {
+    "text": "Be",
+    "start": 56.54,
+    "end": 56.64
+   },
+   {
+    "text": "patient",
+    "start": 56.64,
+    "end": 57.22
+   },
+   {
+    "text": "with",
+    "start": 57.22,
+    "end": 57.36
+   },
+   {
+    "text": "yourself.",
+    "start": 57.36,
+    "end": 57.95
+   }
+  ]
+ },
+ {
+  "clip": "n3",
+  "text": "One small step at a time.",
+  "start": 58.52,
+  "end": 60.71,
+  "words": [
+   {
+    "text": "One",
+    "start": 58.52,
+    "end": 58.81
+   },
+   {
+    "text": "small",
+    "start": 58.81,
+    "end": 59.28
+   },
+   {
+    "text": "step",
+    "start": 59.28,
+    "end": 59.61
+   },
+   {
+    "text": "at",
+    "start": 59.61,
+    "end": 59.73
+   },
+   {
+    "text": "a",
+    "start": 59.73,
+    "end": 59.79
+   },
+   {
+    "text": "time.",
+    "start": 59.79,
+    "end": 60.26
+   }
+  ]
+ }
+]

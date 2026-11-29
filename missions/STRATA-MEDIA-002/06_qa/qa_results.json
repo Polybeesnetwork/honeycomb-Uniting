@@ -1,0 +1,317 @@
+{
+ "file": "07_final/final.mp4",
+ "checks": [
+  {
+   "check": "Container MP4 / H.264",
+   "result": "PASS",
+   "measured": "mov,mp4,m4a,3gp,3g2,mj2 / h264 High",
+   "target": "mp4 / h264",
+   "note": ""
+  },
+  {
+   "check": "Resolution 16:9",
+   "result": "PASS",
+   "measured": "1920x1080",
+   "target": "1920x1080",
+   "note": ""
+  },
+  {
+   "check": "Frame rate",
+   "result": "PASS",
+   "measured": "30/1",
+   "target": "30/1",
+   "note": ""
+  },
+  {
+   "check": "Pixel format / colour",
+   "result": "PASS",
+   "measured": "yuv420p bt709/bt709/bt709",
+   "target": "yuv420p bt709 x3",
+   "note": ""
+  },
+  {
+   "check": "Audio codec",
+   "result": "PASS",
+   "measured": "aac 48000 Hz 2ch 311479 bps",
+   "target": "aac 48k stereo",
+   "note": ""
+  },
+  {
+   "check": "Runtime",
+   "result": "PASS",
+   "measured": "73.40 s",
+   "target": "73.4 s (story 62.4 s + end card)",
+   "note": ""
+  },
+  {
+   "check": "Full decode without errors",
+   "result": "PASS",
+   "measured": "clean",
+   "target": "no decoder errors",
+   "note": ""
+  },
+  {
+   "check": "Frame count",
+   "result": "PASS",
+   "measured": 2202,
+   "target": 2202,
+   "note": ""
+  },
+  {
+   "check": "Integrated loudness",
+   "result": "PASS",
+   "measured": "-14.0 LUFS (LRA 5.3 LU)",
+   "target": "-14 LUFS (\u00b11)",
+   "note": ""
+  },
+  {
+   "check": "True peak",
+   "result": "PASS",
+   "measured": "-3.6 dBTP",
+   "target": "< -1 dBTP",
+   "note": ""
+  },
+  {
+   "check": "No clipped samples",
+   "result": "PASS",
+   "measured": "0 samples \u2265 0.999 FS; sample peak -3.60 dBFS",
+   "target": "0",
+   "note": ""
+  },
+  {
+   "check": "Narration placement in final mix",
+   "result": "PASS",
+   "measured": "offsets vs plan (ms): {'n1': np.float64(3.0), 'n2': np.float64(3.0), 'n3': np.float64(3.0)}",
+   "target": "\u2264 20 ms",
+   "note": "cross-correlation of each source clip against decoded final audio"
+  },
+  {
+   "check": "SRT valid, monotonic, non-overlapping",
+   "result": "PASS",
+   "measured": "6 cues",
+   "target": "valid",
+   "note": ""
+  },
+  {
+   "check": "SRT line length (narration cues)",
+   "result": "PASS",
+   "measured": "max 31 chars/line",
+   "target": "\u2264 42",
+   "note": ""
+  },
+  {
+   "check": "SRT end-card cue verbatim",
+   "result": "PASS",
+   "measured": "verbatim",
+   "target": "brief text",
+   "note": ""
+  },
+  {
+   "check": "Caption sync vs independent energy onsets",
+   "result": "PASS",
+   "measured": "5/5 cues measurable, max |\u0394| = 30 ms, mean 20 ms",
+   "target": "\u2264 100 ms",
+   "note": "10 ms RMS, -38 dB re max, \u2265150 ms silence before; \u00b110 ms resolution"
+  },
+  {
+   "check": "On-screen word highlight = aligned word time",
+   "result": "PASS",
+   "measured": "max 0 ms",
+   "target": "\u2264 1 frame",
+   "note": ""
+  },
+  {
+   "check": "Watermark spec",
+   "result": "PASS",
+   "measured": "'faiz agentic', white @ 58%, 23px (2.1% H), margins R 3.0% / B 3.37%",
+   "target": "white, 55-60 %, ~2 % H, ~3 % margins",
+   "note": ""
+  },
+  {
+   "check": "Captions (incl. backing glow) never overlap watermark",
+   "result": "PASS",
+   "measured": "max caption x 1481, bottom 998; wm box (1717, 1024, 1862, 1053)",
+   "target": "no overlap",
+   "note": ""
+  },
+  {
+   "check": "Caption bottom safe margin",
+   "result": "PASS",
+   "measured": "baseline at 980px (9.2% from bottom)",
+   "target": "\u2265 8 %",
+   "note": ""
+  },
+  {
+   "check": "End-card text clear of watermark",
+   "result": "PASS",
+   "measured": "text right edge 1418, last baseline 842; wm box (1717, 1024, 1862, 1053)",
+   "target": "no overlap",
+   "note": ""
+  },
+  {
+   "check": "End card fully readable \u2265 8 s",
+   "result": "PASS",
+   "measured": "9.10 s at full opacity (63.40-72.50 s)",
+   "target": "\u2265 8 s",
+   "note": ""
+  },
+  {
+   "check": "Support message verbatim",
+   "result": "PASS",
+   "measured": "verbatim match",
+   "target": "brief text",
+   "note": ""
+  },
+  {
+   "check": "Watermark present on every sampled frame",
+   "result": "PASS",
+   "measured": "367 frames @5 fps, min contrast 118.8 levels (excl. 0.6 s fade in/out); first 226.5, last 220.2",
+   "target": "> 6 levels",
+   "note": "mask-based detection at the fixed bottom-right position"
+  },
+  {
+   "check": "Continuous animation (no dead air)",
+   "result": "PASS",
+   "measured": "min mean |\u0394| between 1 s-spaced story frames = 2.28 levels",
+   "target": "> 0.3",
+   "note": ""
+  },
+  {
+   "check": "No frozen story segments \u2265 2 s",
+   "result": "PASS",
+   "measured": "none",
+   "target": "none before end card",
+   "note": "end card is intentionally near-static"
+  },
+  {
+   "check": "No unintended black segments",
+   "result": "PASS",
+   "measured": "none",
+   "target": "only intro/outro fades",
+   "note": ""
+  },
+  {
+   "check": "Visual arc: rainy night \u2192 warm day \u2192 warm hallway",
+   "result": "PASS",
+   "measured": "Habit L105 W1.04; Weight L123 W1.08; Turn L174 W1.13; Small act L176 W1.15; Change L179 W1.12; Reaching out L169 W1.45",
+   "target": "later beats brighter & warmer than 'Habit'",
+   "note": ""
+  }
+ ],
+ "probe": {
+  "video": {
+   "codec_name": "h264",
+   "profile": "High",
+   "width": 1920,
+   "height": 1080,
+   "r_frame_rate": "30/1",
+   "pix_fmt": "yuv420p",
+   "color_space": "bt709",
+   "color_primaries": "bt709",
+   "color_transfer": "bt709",
+   "nb_frames": "2202",
+   "bit_rate": "7005257"
+  },
+  "audio": {
+   "codec_name": "aac",
+   "sample_rate": "48000",
+   "channels": 2,
+   "bit_rate": "311479"
+  },
+  "format": {
+   "format_name": "mov,mp4,m4a,3gp,3g2,mj2",
+   "duration": "73.400000",
+   "size": "67201046",
+   "bit_rate": "7324364"
+  }
+ },
+ "loudness": {
+  "I": -14.0,
+  "LRA": 5.3,
+  "TP": -3.6
+ },
+ "alignment_conf_min": 0.904,
+ "energy_onsets": [
+  17.18,
+  35.51,
+  37.67,
+  56.53,
+  58.49
+ ],
+ "caption_sync": [
+  {
+   "cue": "Some habits outlive the love that made t",
+   "srt_start": 17.17,
+   "energy_onset": 17.18,
+   "delta_ms": -10
+  },
+  {
+   "cue": "Maybe what we kept for them,",
+   "srt_start": 35.49,
+   "energy_onset": 35.51,
+   "delta_ms": -20
+  },
+  {
+   "cue": "can help something new to grow.",
+   "srt_start": 37.64,
+   "energy_onset": 37.67,
+   "delta_ms": -30
+  },
+  {
+   "cue": "Be patient with yourself.",
+   "srt_start": 56.54,
+   "energy_onset": 56.53,
+   "delta_ms": 10
+  },
+  {
+   "cue": "One small step at a time.",
+   "srt_start": 58.52,
+   "energy_onset": 58.49,
+   "delta_ms": 30
+  }
+ ],
+ "watermark": {
+  "box": [
+   1717,
+   1024,
+   1862,
+   1053
+  ],
+  "text": "faiz agentic",
+  "opacity": 0.58,
+  "font_px": 23.0,
+  "right_margin_pct": 3.0,
+  "bottom_margin_pct": 3.37
+ },
+ "watermark_contrast_min": 118.8,
+ "beat_progression": {
+  "Habit": {
+   "luma": 104.716,
+   "R/B": 1.038
+  },
+  "Weight": {
+   "luma": 122.621,
+   "R/B": 1.077
+  },
+  "Turn": {
+   "luma": 173.743,
+   "R/B": 1.129
+  },
+  "Small act": {
+   "luma": 176.13,
+   "R/B": 1.145
+  },
+  "Change": {
+   "luma": 178.97,
+   "R/B": 1.125
+  },
+  "Reaching out": {
+   "luma": 168.982,
+   "R/B": 1.45
+  }
+ },
+ "summary": {
+  "pass": 28,
+  "fail": 0
+ }
+}
