@@ -1,0 +1,196 @@
+"""
+Timeline orchestration: loads a TIMELINE spec (+ referenced CHARACTER / SCENE specs), validates them against
+schemas/*.json, resolves narration word anchors, and evaluates the complete animation state at any time t.
+
+Time values anywhere in a timeline may be:
+  12.5                 absolute seconds
+  "@n2:three"          start of the first word "three" in narration clip n2   (needs alignment -> words.json)
+  "@n2:three#2"        second occurrence;  "@n2:three:end" end of the word;  "@n2.start" / "@n2.end" clip bounds
+  "@n2:three+0.15"     any of the above plus/minus an offset in seconds
+Track targets:  <actor>.root | <actor>.face | <actor>.near | <actor>.far | <actor>.near.prop | <actor>.near.angle |
+                <actor>.visible | <actor>.facing | <actor>.warm | prop.<id>.pos | prop.<id>.angle | prop.<id>.visible |
+                prop.<id>.<param> | scene.<scene>.<channel> | camera.<scene>
+"""
+import json, math, os, re
+import numpy as np
+from ..anim.keyframes import Track, clamp, lerp
+from ..rig.character import Character
+from ..rig import gestures as G
+from ..rig.expressions import resolve as resolve_face
+
+SCHEMA_DIR = os.path.join(os.path.dirname(__file__), "..", "..", "schemas")
+ANCHOR = re.compile(r"^@(?P<clip>[A-Za-z0-9_]+)(?:\.(?P<bound>start|end)|:(?P<word>[A-Za-z0-9'\-]+)(?:#(?P<occ>\d+))?(?::(?P<edge>start|end))?)?(?P<off>[+-]\d+(?:\.\d+)?)?$")
+
+
+def load_json(path):
+    with open(path) as f:
+        return json.load(f)
+
+
+def validate(doc, schema_name):
+    import jsonschema
+    schema = load_json(os.path.join(SCHEMA_DIR, schema_name))
+    v = jsonschema.Draft7Validator(schema)
+    errs = sorted(v.iter_errors(doc), key=lambda e: list(e.path))
+    if errs:
+        raise ValueError(f"{schema_name}: " + "; ".join(f"{'/'.join(map(str, e.path)) or '<root>'}: {e.message}" for e in errs[:8]))
+
+
+class Production:
+    def __init__(self, timeline_path, words=None, strict_anchors=True):
+        self.path = os.path.abspath(timeline_path)
+        self.base = os.path.dirname(self.path)
+        self.tl = load_json(self.path)
+        validate(self.tl, "TIMELINE_SCHEMA.json")
+        out = self.tl["output"]
+        self.W, self.H, self.fps, self.duration = out.get("width", 1920), out.get("height", 1080), out.get("fps", 30), out["duration"]
+        self.words = words
+        self.strict = strict_anchors
+        self.narr = {n["id"]: n for n in self.tl.get("narration", [])}
+        # characters
+        self.char_specs, self.chars = {}, {}
+        for cid, ref in self.tl.get("characters", {}).items():
+            spec = load_json(self.p(ref)) if isinstance(ref, str) else ref
+            validate(spec, "CHARACTER_SCHEMA.json")
+            self.char_specs[cid] = spec
+            self.chars[cid] = Character(dict(spec, id=cid))
+        # scenes
+        self.scenes = []
+        for s in self.tl["scenes"]:
+            spec = load_json(self.p(s["spec"])) if isinstance(s.get("spec"), str) else s.get("spec")
+            if spec is not None:
+                validate(spec, "SCENE_SCHEMA.json")
+            self.scenes.append(dict(s, spec=spec, start=self.time(s["start"]), end=self.time(s["end"])))
+        self._build_tracks()
+        self.mouth_env = {}
+
+    def p(self, rel):
+        return rel if os.path.isabs(rel) else os.path.join(self.base, rel)
+
+    # ------------------------------------------------------------------ time anchors
+    def time(self, v):
+        if isinstance(v, (int, float)):
+            return float(v)
+        m = ANCHOR.match(v)
+        if not m:
+            raise ValueError(f"bad time value {v!r}")
+        clip, off = m["clip"], float(m["off"] or 0)
+        if clip not in self.narr:
+            raise ValueError(f"anchor {v!r}: unknown narration clip '{clip}'")
+        at = self.time(self.narr[clip]["at"]) if not isinstance(self.narr[clip]["at"], (int, float)) else float(self.narr[clip]["at"])
+        if self.words is None:
+            if self.strict and (m["word"] or m["bound"] == "end"):
+                raise ValueError(f"anchor {v!r} needs word alignment (run `spae audio` first)")
+            return at + off
+        ws = self.words[clip]
+        if m["bound"] == "end":
+            return ws[-1]["end"] + off
+        if not m["word"]:
+            return at + off
+        target = m["word"].lower()
+        hits = [w for w in ws if re.sub(r"[^a-z0-9'\-]", "", w["text"].lower()) == target]
+        occ = int(m["occ"] or 1)
+        if len(hits) < occ:
+            raise ValueError(f"anchor {v!r}: word '{target}' occurrence {occ} not in clip {clip}")
+        w = hits[occ - 1]
+        return (w["end"] if m["edge"] == "end" else w["start"]) + off
+
+    def _res(self, v):
+        """Resolve anchors recursively inside gesture params etc."""
+        if isinstance(v, str) and v.startswith("@"):
+            return self.time(v)
+        if isinstance(v, list):
+            return [self._res(x) for x in v]
+        if isinstance(v, dict):
+            return {k: self._res(x) for k, x in v.items()}
+        return v
+
+    # ------------------------------------------------------------------ tracks
+    def _build_tracks(self):
+        self.tracks = {}
+        for tr in self.tl.get("tracks", []):
+            tgt = tr["target"]
+            if tgt in self.tracks:
+                raise ValueError(f"duplicate track target {tgt}")
+            keys = tr["keys"]
+            if tgt.endswith(".face"):
+                expr = self.char_specs.get(tgt.split(".")[0], {}).get("expressions", {})
+                keys = [[k[0], resolve_face(expr.get(k[1], k[1]) if isinstance(k[1], str) else k[1])] + list(k[2:]) for k in keys]
+            self.tracks[tgt] = Track(keys, tr.get("ease", "inout_sine"), resolve=self.time)
+        self.gestures = [dict(g, start=self.time(g["start"]), end=self.time(g["end"]), params=self._res(g.get("params", {})))
+                         for g in self.tl.get("gestures", [])]
+        self.streams = [dict(s, start=self.time(s["start"]), end=self.time(s["end"])) for s in self.tl.get("streams", [])]
+        self.slow_blinks = {a: [(self.time(b[0]), b[1]) for b in v] for a, v in self.tl.get("slow_blinks", {}).items()}
+
+    def tv(self, target, t, default=None):
+        tr = self.tracks.get(target)
+        return tr(t) if tr else default
+
+    # ------------------------------------------------------------------ talking (narration -> mouth)
+    def load_mouth_envelopes(self, load_audio):
+        """For narration items with a `speaker`, derive a 0..1 mouth-open curve (100 Hz) from the clip's RMS."""
+        for nid, n in self.narr.items():
+            if not n.get("speaker"):
+                continue
+            x = load_audio(self.p(n["file"]), 16000)
+            rms = np.sqrt(np.convolve(x ** 2, np.ones(480) / 480, "same")[::160] + 1e-12)
+            db = 20 * np.log10(rms + 1e-9)
+            env = np.clip((db - (db.max() - 30)) / 24, 0, 1)
+            self.mouth_env[nid] = (self.time(n["at"]), env, n["speaker"])
+
+    def mouth(self, actor, t):
+        v = 0.0
+        for nid, (at, env, spk) in self.mouth_env.items():
+            if spk == actor and at <= t < at + len(env) / 100:
+                v = max(v, float(env[int((t - at) * 100)]) * 0.75)
+        return v
+
+    # ------------------------------------------------------------------ state
+    def active_scenes(self, t):
+        return [s for s in self.scenes if s["start"] <= t < s["end"]] or [self.scenes[-1]]
+
+    def actor_state(self, aid, t, scene):
+        ch = self.chars[aid]
+        acfg = next((a for a in scene["spec"].get("actors", []) if a["character"] == aid), {})
+        root = tuple(self.tv(f"{aid}.root", t, tuple(acfg.get("root", (900, 860)))))
+        face_v = self.tv(f"{aid}.face", t, acfg.get("face", "neutral"))
+        f = ch.face(face_v, t, blink_extra=self.slow_blinks.get(aid, ()))
+        f["mouth_open"] = max(f.get("mouth_open", 0.0), self.mouth(aid, t))
+        hands = {}
+        for hand in ("near", "far"):
+            explicit = self.tv(f"{aid}.{hand}", t)
+            base = tuple(explicit) if explicit is not None else G.rest(t, root, {}, near=(hand == "near"))
+            for g in self.gestures:
+                if g["actor"] == aid and g.get("hand", "near") == hand:
+                    w = G.weight(t, g["start"], g["end"], g.get("blend", 0.35))
+                    if w > 0:
+                        base = lerp(base, G.GESTURES[g["type"]](t, root, g["params"], near=(hand == "near")), w)
+            hands[hand] = dict(target=base, prop=self.tv(f"{aid}.{hand}.prop", t), angle=self.tv(f"{aid}.{hand}.angle", t, 0.0))
+        return dict(root=root, face=f, near=hands["near"], far=hands["far"], visible=self.tv(f"{aid}.visible", t, True),
+                    facing=self.tv(f"{aid}.facing", t, acfg.get("facing")), warm=self.tv(f"{aid}.warm", t, 0.0))
+
+    def state(self, t, scene):
+        spec = scene["spec"]
+        sid = scene["id"]
+        channels = dict(spec.get("channels", {}))
+        for k in list(channels) + [tg.split(".", 2)[2] for tg in self.tracks if tg.startswith(f"scene.{sid}.")]:
+            channels[k] = self.tv(f"scene.{sid}.{k}", t, channels.get(k))
+        cam = spec.get("camera", {})
+        camera = tuple(self.tv(f"camera.{sid}", t, (cam.get("zoom", 1.0), *cam.get("center", [960, 540]))))
+        actors = {a["character"]: self.actor_state(a["character"], t, scene) for a in spec.get("actors", [])}
+        held = {}
+        for aid, a in actors.items():
+            for hand in ("near", "far"):
+                if a[hand]["prop"]:
+                    held[a[hand]["prop"]] = (aid, hand)
+        props = {}
+        for p in spec.get("props", []):
+            pid = p["id"]
+            params = {}
+            for tg, tr in self.tracks.items():
+                if tg.startswith(f"prop.{pid}.") and tg.split(".", 2)[2] not in ("pos", "angle", "visible"):
+                    params[tg.split(".", 2)[2]] = tr(t)
+            props[pid] = dict(pos=tuple(self.tv(f"prop.{pid}.pos", t, tuple(p.get("pos", (0, 0))))), angle=self.tv(f"prop.{pid}.angle", t, 0.0),
+                              visible=self.tv(f"prop.{pid}.visible", t, p.get("visible", True)), params=params, held_by=held.get(pid))
+        streams = [s for s in self.streams if s["start"] <= t <= s["end"] and s.get("scene", sid) == sid]
+        return dict(channels=channels, camera=camera, actors=actors, props=props, streams=streams)
