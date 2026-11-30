@@ -1,0 +1,144 @@
+{
+ "id": "classroom",
+ "notes": "Demo 2: fraction circle (cake) cut into halves and quarters, then fraction bars showing 1/2 = 2/4.",
+ "elements": [
+  {
+   "type": "wall",
+   "colors": [
+    "#EAF2F8",
+    "#D5E5F0"
+   ]
+  },
+  {
+   "type": "board",
+   "rect": [
+    560,
+    90,
+    1860,
+    790
+   ],
+   "kind": "white",
+   "frame": "#1768AD"
+  },
+  {
+   "type": "floor",
+   "y": 940,
+   "color": "#C9A47A"
+  }
+ ],
+ "props": [
+  {
+   "id": "tiger",
+   "type": "svg",
+   "pos": [
+    -320,
+    700
+   ],
+   "params": {
+    "asset": "tiger_bijak",
+    "height": 480,
+    "motions": {
+     "tail_sway": 1.0,
+     "blink": 1.0,
+     "nod": 0.6
+    },
+    "talk_from": "tiger",
+    "gait": "hop",
+    "gait_stride": 160,
+    "gait_speed_full": 300,
+    "aim": {
+     "part": "arm_r",
+     "anchor": "pointer_tip",
+     "at": "cake",
+     "limit": [
+      -110,
+      60
+     ],
+     "suppress_motion": "wave"
+    },
+    "aim_amount": 0,
+    "motion_wave": 0
+   }
+  },
+  {
+   "id": "cake",
+   "type": "fraction_circle",
+   "pos": [
+    1120,
+    430
+   ],
+   "params": {
+    "denominator": 1,
+    "shaded": 1,
+    "radius": 230,
+    "cut": 1,
+    "color": "#D97119",
+    "empty": "#FFF3DC",
+    "label": "1",
+    "label_alpha": 0,
+    "label_size": 84,
+    "appear": 0
+   }
+  },
+  {
+   "id": "bar2",
+   "type": "fraction_bar",
+   "pos": [
+    720,
+    290
+   ],
+   "params": {
+    "denominator": 2,
+    "shaded": 1,
+    "width": 820,
+    "height": 110,
+    "color": "#D97119",
+    "label": "1/2",
+    "appear": 0
+   }
+  },
+  {
+   "id": "bar4",
+   "type": "fraction_bar",
+   "pos": [
+    720,
+    470
+   ],
+   "params": {
+    "denominator": 4,
+    "shaded": 0,
+    "width": 820,
+    "height": 110,
+    "color": "#1768AD",
+    "label": "2/4",
+    "appear": 0
+   }
+  },
+  {
+   "id": "eq",
+   "type": "equation",
+   "pos": [
+    1130,
+    680
+   ],
+   "params": {
+    "tokens": [
+     "1/2",
+     "=",
+     "2/4"
+    ],
+    "reveal": 0,
+    "size": 84,
+    "highlight": 1,
+    "highlight_color": "#087D63"
+   }
+  }
+ ],
+ "camera": {
+  "zoom": 1.0,
+  "center": [
+   960,
+   540
+  ]
+ }
+}

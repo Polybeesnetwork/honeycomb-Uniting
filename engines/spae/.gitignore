@@ -2,3 +2,4 @@ __pycache__/
 *.pyc
 examples/*/out/
 !examples/*/out/.keep
+examples/*/out_*/

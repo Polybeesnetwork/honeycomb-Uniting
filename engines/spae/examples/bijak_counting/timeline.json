@@ -1,0 +1,711 @@
+{
+ "id": "BIJAK-SPAE-V02-DEMO-1-COUNTING",
+ "title": "Let's Count to 5! / Jom Kira Hingga 5!",
+ "spae_version": "0.2",
+ "languages": [
+  "en",
+  "ms"
+ ],
+ "notes": "Early-childhood counting + number recognition. All timing uses language-neutral marks ($one1 ...), so each language's own word timings drive the same animation.",
+ "output": {
+  "width": 1920,
+  "height": 1080,
+  "fps": 30,
+  "duration": "@n1.end+7.0",
+  "dir": "out_{lang}",
+  "file": "bijak_counting_{lang}.mp4"
+ },
+ "assets": {
+  "lebah_bijak": {
+   "file": "../../assets/bijak/lebah_bijak.svg",
+   "sha256": "87e977c8515ab478a29a44a07dcae030ce1f391638e3ff5be53392bd5c3bcf13",
+   "licence": "unconfirmed (client artwork)",
+   "source": "Polybeesnetwork/honeycomb-Uniting@ad7fd0bb bijak_firststep",
+   "authorization": "client-provided BIJAK artwork (Polybeesnetwork, COL-11-BIJAK-FIRSTSTEP-001); no licence file found - ownership/licence confirmation required before public release (see assets/bijak/PROVENANCE.json)",
+   "rig": "../../assets/bijak/rigs/lebah_bijak.rig.json"
+  },
+  "epal": {
+   "file": "../../assets/bijak/epal.svg",
+   "sha256": "067a55fd22f66b241df6aa340af612ebc3edac9ad365b2020835a800c5c65421",
+   "licence": "unconfirmed (client artwork)",
+   "source": "Polybeesnetwork/honeycomb-Uniting@ad7fd0bb bijak_firststep",
+   "authorization": "client-provided BIJAK artwork (Polybeesnetwork, COL-11-BIJAK-FIRSTSTEP-001); no licence file found - ownership/licence confirmation required before public release (see assets/bijak/PROVENANCE.json)"
+  }
+ },
+ "narration": [
+  {
+   "id": "n1",
+   "at": 1.0,
+   "speaker": "bee",
+   "variants": {
+    "en": {
+     "file": "vo/en_n1.wav",
+     "text": "Hello, friends! Let's count apples with Bijak Bee. One, two, three, four, five. Five apples! This is the number five. Now, find five on the number line. One, two, three, four, five. Well done!",
+     "marks": {
+      "hello": "hello",
+      "count": "count",
+      "one1": "one#1",
+      "two1": "two#1",
+      "three1": "three#1",
+      "four1": "four#1",
+      "five1": "five#1",
+      "five_apples": "five#2",
+      "this": "this",
+      "number_five": "five#3",
+      "find": "find",
+      "five_line": "five#4",
+      "one2": "one#2",
+      "two2": "two#2",
+      "three2": "three#2",
+      "four2": "four#2",
+      "five2": "five#5",
+      "well_done": "well"
+     }
+    },
+    "ms": {
+     "file": "vo/ms_n1.wav",
+     "text": "Hai, kawan-kawan! Jom kira epal bersama Lebah Bijak. Satu, dua, tiga, empat, lima. Lima biji epal! Ini nombor lima. Sekarang, cari lima pada garis nombor. Satu, dua, tiga, empat, lima. Syabas!",
+     "marks": {
+      "hello": "hai",
+      "count": "kira",
+      "one1": "satu#1",
+      "two1": "dua#1",
+      "three1": "tiga#1",
+      "four1": "empat#1",
+      "five1": "lima#1",
+      "five_apples": "lima#2",
+      "this": "ini",
+      "number_five": "lima#3",
+      "find": "cari",
+      "five_line": "lima#4",
+      "one2": "satu#2",
+      "two2": "dua#2",
+      "three2": "tiga#2",
+      "four2": "empat#2",
+      "five2": "lima#5",
+      "well_done": "syabas"
+     }
+    }
+   }
+  }
+ ],
+ "characters": {},
+ "scenes": [
+  {
+   "id": "garden",
+   "spec": "scenes/garden.json",
+   "start": 0,
+   "end": "@n1:$this+0.1"
+  },
+  {
+   "id": "board",
+   "spec": "scenes/board.json",
+   "start": "@n1:$this-0.5",
+   "end": "@n1.end+1.6"
+  },
+  {
+   "id": "end",
+   "type": "end_card",
+   "spec": null,
+   "start": "@n1.end+1.2",
+   "end": "@n1.end+7.0"
+  }
+ ],
+ "tracks": [
+  {
+   "target": "prop.bee.pos",
+   "scene": "garden",
+   "keys": [
+    [
+     0.2,
+     [
+      -260,
+      300
+     ]
+    ],
+    [
+     1.8,
+     [
+      380,
+      420
+     ]
+    ],
+    [
+     "@n1:$one1-0.45",
+     [
+      380,
+      420
+     ]
+    ],
+    [
+     "@n1:$one1-0.05",
+     [
+      860,
+      400
+     ]
+    ],
+    [
+     "@n1:$two1-0.45",
+     [
+      860,
+      400
+     ]
+    ],
+    [
+     "@n1:$two1-0.05",
+     [
+      1060,
+      400
+     ]
+    ],
+    [
+     "@n1:$three1-0.45",
+     [
+      1060,
+      400
+     ]
+    ],
+    [
+     "@n1:$three1-0.05",
+     [
+      1260,
+      400
+     ]
+    ],
+    [
+     "@n1:$four1-0.45",
+     [
+      1260,
+      400
+     ]
+    ],
+    [
+     "@n1:$four1-0.05",
+     [
+      1460,
+      400
+     ]
+    ],
+    [
+     "@n1:$five1-0.45",
+     [
+      1460,
+      400
+     ]
+    ],
+    [
+     "@n1:$five1-0.05",
+     [
+      1660,
+      400
+     ]
+    ],
+    [
+     "@n1:$five_apples+0.6",
+     [
+      380,
+      400
+     ]
+    ]
+   ],
+   "ease": "inout_sine"
+  },
+  {
+   "target": "prop.apples.count",
+   "keys": [
+    [
+     "@n1:$one1-0.05",
+     0
+    ],
+    [
+     "@n1:$one1+0.3",
+     1
+    ],
+    [
+     "@n1:$two1-0.05",
+     1
+    ],
+    [
+     "@n1:$two1+0.3",
+     2
+    ],
+    [
+     "@n1:$three1-0.05",
+     2
+    ],
+    [
+     "@n1:$three1+0.3",
+     3
+    ],
+    [
+     "@n1:$four1-0.05",
+     3
+    ],
+    [
+     "@n1:$four1+0.3",
+     4
+    ],
+    [
+     "@n1:$five1-0.05",
+     4
+    ],
+    [
+     "@n1:$five1+0.3",
+     5
+    ]
+   ],
+   "ease": "linear"
+  },
+  {
+   "target": "prop.apples.numbered",
+   "keys": [
+    [
+     "@n1:$one1",
+     0
+    ],
+    [
+     "@n1:$one1+0.3",
+     1
+    ],
+    [
+     "@n1:$two1",
+     1
+    ],
+    [
+     "@n1:$two1+0.3",
+     2
+    ],
+    [
+     "@n1:$three1",
+     2
+    ],
+    [
+     "@n1:$three1+0.3",
+     3
+    ],
+    [
+     "@n1:$four1",
+     3
+    ],
+    [
+     "@n1:$four1+0.3",
+     4
+    ],
+    [
+     "@n1:$five1",
+     4
+    ],
+    [
+     "@n1:$five1+0.3",
+     5
+    ]
+   ],
+   "ease": "linear"
+  },
+  {
+   "target": "prop.dots.reveal",
+   "keys": [
+    [
+     "@n1:$number_five",
+     0
+    ],
+    [
+     "@n1:$number_five+0.8",
+     5
+    ],
+    [
+     "@n1:$find-0.4",
+     5
+    ],
+    [
+     "@n1:$find-0.1",
+     0
+    ]
+   ],
+   "ease": "linear"
+  },
+  {
+   "target": "prop.nl.reveal",
+   "keys": [
+    [
+     "@n1:$find",
+     0
+    ],
+    [
+     "@n1:$find+0.9",
+     1
+    ]
+   ]
+  },
+  {
+   "target": "prop.nl.jumps",
+   "keys": [
+    [
+     "@n1:$one2-0.1",
+     0
+    ],
+    [
+     "@n1:$one2+0.3",
+     1
+    ],
+    [
+     "@n1:$two2-0.1",
+     1
+    ],
+    [
+     "@n1:$two2+0.3",
+     2
+    ],
+    [
+     "@n1:$three2-0.1",
+     2
+    ],
+    [
+     "@n1:$three2+0.3",
+     3
+    ],
+    [
+     "@n1:$four2-0.1",
+     3
+    ],
+    [
+     "@n1:$four2+0.3",
+     4
+    ],
+    [
+     "@n1:$five2-0.1",
+     4
+    ],
+    [
+     "@n1:$five2+0.3",
+     5
+    ]
+   ],
+   "ease": "linear"
+  },
+  {
+   "target": "prop.ring5.amount",
+   "keys": [
+    [
+     "@n1:$five2+0.2",
+     0
+    ],
+    [
+     "@n1:$five2+0.6",
+     1
+    ]
+   ]
+  }
+ ],
+ "gestures": [],
+ "captions": {
+  "auto": true,
+  "max_chars": 56,
+  "key_words": {
+   "i18n": {
+    "en": [
+     "one",
+     "two",
+     "three",
+     "four",
+     "five",
+     "apples"
+    ],
+    "ms": [
+     "satu",
+     "dua",
+     "tiga",
+     "empat",
+     "lima",
+     "epal"
+    ]
+   }
+  }
+ },
+ "overlays": {
+  "captions": {
+   "font": "Andika-Bold",
+   "size": 50,
+   "accent": "#F2C94C",
+   "sequential": true
+  },
+  "watermark": {
+   "text": "BIJAK · SPAE v0.2 demo",
+   "opacity": 0.58,
+   "size": 23
+  },
+  "title": {
+   "text": {
+    "i18n": {
+     "en": "Let's Count!",
+     "ms": "Jom Kira!"
+    }
+   },
+   "start": 0.3,
+   "end": 3.0,
+   "at": [
+    820,
+    250
+   ],
+   "font": "Andika-Bold",
+   "size": 92,
+   "color": "#17324B",
+   "subtitle": {
+    "i18n": {
+     "en": "BIJAK Maths · Ages 4-6",
+     "ms": "Matematik BIJAK · Umur 4-6"
+    }
+   },
+   "subtitle_font": "Andika-Bold",
+   "subtitle_size": 42,
+   "subtitle_color": "#D97119",
+   "shadow": 0.15
+  },
+  "labels": [
+   {
+    "text": "= 5",
+    "at": [
+     1790,
+     640
+    ],
+    "start": "@n1:$five_apples",
+    "end": "@n1:$this+0.2",
+    "scene": "garden",
+    "size": 110,
+    "color": "#1768AD"
+   },
+   {
+    "text": "5",
+    "at": [
+     1220,
+     455
+    ],
+    "start": "@n1:$number_five",
+    "end": "@n1:$find-0.2",
+    "scene": "board",
+    "size": 320,
+    "color": "#1768AD"
+   },
+   {
+    "text": {
+     "i18n": {
+      "en": "five",
+      "ms": "lima"
+     }
+    },
+    "at": [
+     1220,
+     560
+    ],
+    "start": "@n1:$number_five+0.3",
+    "end": "@n1:$find-0.2",
+    "scene": "board",
+    "size": 72,
+    "color": "#D97119"
+   },
+   {
+    "text": {
+     "i18n": {
+      "en": "Well done!",
+      "ms": "Syabas!"
+     }
+    },
+    "at": [
+     1220,
+     290
+    ],
+    "start": "@n1:$well_done",
+    "scene": "board",
+    "size": 96,
+    "color": "#087D63"
+   }
+  ],
+  "end_card": {
+   "text": {
+    "i18n": {
+     "en": "Great counting! Can you find five things around you today?",
+     "ms": "Hebat mengira! Bolehkah kamu cari lima benda di sekeliling kamu hari ini?"
+    }
+   },
+   "start": "@n1.end+1.6",
+   "fade_in": 0.8,
+   "font": "Andika-Bold",
+   "emphasis_font": "Andika-Regular",
+   "size": 58,
+   "background": [
+    "#1768AD",
+    "#17324B"
+   ],
+   "text_y": 640,
+   "illustration": {
+    "scale": 1.0,
+    "props": [
+     {
+      "type": "svg",
+      "pos": [
+       960,
+       300
+      ],
+      "params": {
+       "asset": "lebah_bijak",
+       "height": 300,
+       "motions": {
+        "flap": 1.0,
+        "blink": 1.0,
+        "wiggle": 1.0
+       }
+      }
+     }
+    ]
+   }
+  }
+ },
+ "post": {
+  "grain": 1.5,
+  "vignette": 0.1,
+  "fade_in": 0.5,
+  "fade_out": 0.7
+ },
+ "audio": {
+  "music": {
+   "seed": 21,
+   "progression": [
+    [
+     0,
+     "C",
+     1.0,
+     0.36
+    ],
+    [
+     5.5,
+     "F",
+     1.0,
+     0.36
+    ],
+    [
+     11.0,
+     "G",
+     1.2,
+     0.38
+    ],
+    [
+     16.0,
+     "C",
+     1.0,
+     0.4,
+     {
+      "octave_doubling": true
+     }
+    ]
+   ],
+   "accents": [
+    [
+     "@n1:$five_apples",
+     "E5",
+     0.5
+    ],
+    [
+     "@n1:$well_done",
+     "G5",
+     0.5
+    ]
+   ]
+  },
+  "foley": [
+   {
+    "type": "pop",
+    "t": "@n1:$one1",
+    "gain": 0.45,
+    "pan": -0.3,
+    "f0": 520
+   },
+   {
+    "type": "pop",
+    "t": "@n1:$two1",
+    "gain": 0.45,
+    "pan": -0.15,
+    "f0": 580
+   },
+   {
+    "type": "pop",
+    "t": "@n1:$three1",
+    "gain": 0.45,
+    "pan": 0.0,
+    "f0": 640
+   },
+   {
+    "type": "pop",
+    "t": "@n1:$four1",
+    "gain": 0.45,
+    "pan": 0.14999999999999997,
+    "f0": 700
+   },
+   {
+    "type": "pop",
+    "t": "@n1:$five1",
+    "gain": 0.45,
+    "pan": 0.3,
+    "f0": 760
+   },
+   {
+    "type": "ding",
+    "t": "@n1:$five_apples",
+    "gain": 0.3
+   },
+   {
+    "type": "tick",
+    "t": "@n1:$one2",
+    "gain": 0.3
+   },
+   {
+    "type": "tick",
+    "t": "@n1:$two2",
+    "gain": 0.3
+   },
+   {
+    "type": "tick",
+    "t": "@n1:$three2",
+    "gain": 0.3
+   },
+   {
+    "type": "tick",
+    "t": "@n1:$four2",
+    "gain": 0.3
+   },
+   {
+    "type": "tick",
+    "t": "@n1:$five2",
+    "gain": 0.3
+   },
+   {
+    "type": "sparkle",
+    "t": "@n1:$well_done",
+    "gain": 0.18,
+    "pan": 0.2
+   },
+   {
+    "type": "whoosh",
+    "t": 0.4,
+    "gain": 0.2,
+    "pan": -0.4
+   }
+  ],
+  "foley_seed": 2026,
+  "levels": {
+   "voice": 0.95,
+   "music": 0.36,
+   "foley": 0.4
+  },
+  "duck_db": 10,
+  "master": {
+   "lufs": -14.0,
+   "tp_max": -1.5
+  }
+ },
+ "qa": {
+  "lufs": -14.0,
+  "tp_max": -1.0,
+  "caption_sync_ms": 100,
+  "endcard_min_s": 3.5
+ }
+}

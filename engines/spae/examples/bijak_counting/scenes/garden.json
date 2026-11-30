@@ -1,0 +1,89 @@
+{
+ "id": "garden",
+ "notes": "Demo 1 scene A: garden table with five BIJAK apples (epal.svg) counted by Bijak Bee.",
+ "elements": [
+  {
+   "type": "sky"
+  },
+  {
+   "type": "cloud",
+   "x": 300,
+   "y": 150,
+   "speed": 10
+  },
+  {
+   "type": "cloud",
+   "x": 1400,
+   "y": 110,
+   "scale": 0.8,
+   "speed": 7
+  },
+  {
+   "type": "hills",
+   "y": 720
+  },
+  {
+   "type": "ground",
+   "y": 880
+  },
+  {
+   "type": "table",
+   "x0": 740,
+   "x1": 1820,
+   "y": 770,
+   "color": "#F2C94C"
+  }
+ ],
+ "props": [
+  {
+   "id": "apples",
+   "type": "counting_group",
+   "pos": [
+    860,
+    700
+   ],
+   "params": {
+    "item": "svg",
+    "item_params": {
+     "asset": "epal",
+     "height": 190,
+     "anchor": "center"
+    },
+    "count": 0,
+    "spacing": 200,
+    "numbered": 0,
+    "number_size": 64,
+    "number_offset": 135,
+    "number_color": "#17324B"
+   }
+  },
+  {
+   "id": "bee",
+   "type": "svg",
+   "pos": [
+    -260,
+    300
+   ],
+   "params": {
+    "asset": "lebah_bijak",
+    "height": 340,
+    "motions": {
+     "flap": 1.0,
+     "blink": 1.0,
+     "wiggle": 1.0
+    },
+    "talk_from": "bee",
+    "gait": "fly",
+    "gait_stride": 140,
+    "gait_speed_full": 260
+   }
+  }
+ ],
+ "camera": {
+  "zoom": 1.0,
+  "center": [
+   960,
+   540
+  ]
+ }
+}

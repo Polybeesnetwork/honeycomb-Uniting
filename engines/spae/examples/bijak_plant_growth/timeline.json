@@ -1,0 +1,654 @@
+{
+ "id": "BIJAK-SPAE-V02-DEMO-3-PLANT-GROWTH",
+ "title": "How Does a Plant Grow? / Bagaimanakah Tumbuhan Membesar?",
+ "spae_version": "0.2",
+ "languages": [
+  "en",
+  "ms"
+ ],
+ "notes": "Primary science: seed -> roots -> shoot -> leaves -> flower; needs (water, sunlight, air); measurement in cm. Simplified for young learners (not to scale; days compressed).",
+ "output": {
+  "width": 1920,
+  "height": 1080,
+  "fps": 30,
+  "duration": "@n1.end+7.0",
+  "dir": "out_{lang}",
+  "file": "bijak_plant_growth_{lang}.mp4"
+ },
+ "assets": {
+  "lebah_bijak": {
+   "file": "../../assets/bijak/lebah_bijak.svg",
+   "sha256": "87e977c8515ab478a29a44a07dcae030ce1f391638e3ff5be53392bd5c3bcf13",
+   "licence": "unconfirmed (client artwork)",
+   "source": "Polybeesnetwork/honeycomb-Uniting@ad7fd0bb bijak_firststep",
+   "authorization": "client-provided BIJAK artwork (Polybeesnetwork, COL-11-BIJAK-FIRSTSTEP-001); no licence file found - ownership/licence confirmation required before public release (see assets/bijak/PROVENANCE.json)",
+   "rig": "../../assets/bijak/rigs/lebah_bijak.rig.json"
+  }
+ },
+ "narration": [
+  {
+   "id": "n1",
+   "at": 1.0,
+   "speaker": "bee",
+   "variants": {
+    "en": {
+     "file": "vo/en_n1.wav",
+     "text": "How does a plant grow? First, we plant a seed in the soil. With water, the seed grows roots. Then a small shoot grows up towards the light. The plant needs water, sunlight and air. Its leaves grow bigger every day. Let's measure it with a ruler. Ten centimetres! Finally, the plant grows a flower.",
+     "marks": {
+      "how": "how",
+      "seed": "seed#1",
+      "soil": "soil",
+      "water1": "water#1",
+      "roots": "roots",
+      "shoot": "shoot",
+      "light": "light",
+      "needs": "needs",
+      "water2": "water#2",
+      "sunlight": "sunlight",
+      "air": "air",
+      "leaves": "leaves",
+      "bigger": "bigger",
+      "measure": "measure",
+      "ruler": "ruler",
+      "ten": "ten",
+      "final": "finally",
+      "flower": "flower"
+     }
+    },
+    "ms": {
+     "file": "vo/ms_n1.wav",
+     "text": "Bagaimanakah tumbuhan membesar? Mula-mula, kita tanam biji benih di dalam tanah. Dengan air, biji benih mengeluarkan akar. Kemudian, pucuk kecil tumbuh ke arah cahaya. Tumbuhan memerlukan air, cahaya matahari dan udara. Daunnya semakin besar setiap hari. Jom ukur dengan pembaris. Sepuluh sentimeter! Akhirnya, tumbuhan itu mengeluarkan bunga.",
+     "marks": {
+      "how": "bagaimanakah",
+      "seed": "biji#1",
+      "soil": "tanah",
+      "water1": "air#1",
+      "roots": "akar",
+      "shoot": "pucuk",
+      "light": "cahaya#1",
+      "needs": "memerlukan",
+      "water2": "air#2",
+      "sunlight": "matahari",
+      "air": "udara",
+      "leaves": "daunnya",
+      "bigger": "besar",
+      "measure": "ukur",
+      "ruler": "pembaris",
+      "ten": "sepuluh",
+      "final": "akhirnya",
+      "flower": "bunga"
+     }
+    }
+   }
+  }
+ ],
+ "characters": {},
+ "scenes": [
+  {
+   "id": "garden",
+   "spec": "scenes/garden.json",
+   "start": 0,
+   "end": "@n1.end+1.6"
+  },
+  {
+   "id": "end",
+   "type": "end_card",
+   "spec": null,
+   "start": "@n1.end+1.2",
+   "end": "@n1.end+7.0"
+  }
+ ],
+ "tracks": [
+  {
+   "target": "prop.bee.pos",
+   "keys": [
+    [
+     0.2,
+     [
+      -260,
+      260
+     ]
+    ],
+    [
+     2.0,
+     [
+      330,
+      300
+     ]
+    ],
+    [
+     "@n1:$final-0.2",
+     [
+      330,
+      300
+     ]
+    ],
+    [
+     "@n1:$flower+0.2",
+     [
+      1050,
+      290
+     ]
+    ]
+   ],
+   "ease": "inout_sine"
+  },
+  {
+   "target": "prop.plant.appear",
+   "keys": [
+    [
+     "@n1:$seed-0.4",
+     0
+    ],
+    [
+     "@n1:$seed+0.1",
+     1
+    ]
+   ],
+   "ease": "linear"
+  },
+  {
+   "target": "prop.plant.growth",
+   "keys": [
+    [
+     "@n1:$water1",
+     0
+    ],
+    [
+     "@n1:$roots+0.6",
+     0.25
+    ],
+    [
+     "@n1:$shoot-0.2",
+     0.25
+    ],
+    [
+     "@n1:$light+0.3",
+     0.5
+    ],
+    [
+     "@n1:$needs",
+     0.5
+    ],
+    [
+     "@n1:$air+0.3",
+     0.62
+    ],
+    [
+     "@n1:$leaves-0.1",
+     0.62
+    ],
+    [
+     "@n1:$bigger+1.0",
+     1.0
+    ]
+   ],
+   "ease": "linear"
+  },
+  {
+   "target": "prop.plant.flower",
+   "keys": [
+    [
+     "@n1:$flower-0.2",
+     0
+    ],
+    [
+     "@n1:$flower+0.8",
+     1
+    ]
+   ]
+  },
+  {
+   "target": "prop.rain.amount",
+   "keys": [
+    [
+     "@n1:$water1-0.2",
+     0
+    ],
+    [
+     "@n1:$water1+0.3",
+     1
+    ],
+    [
+     "@n1:$roots+0.5",
+     1
+    ],
+    [
+     "@n1:$roots+1.0",
+     0
+    ],
+    [
+     "@n1:$water2-0.2",
+     0
+    ],
+    [
+     "@n1:$water2+0.3",
+     1
+    ],
+    [
+     "@n1:$sunlight+0.4",
+     1
+    ],
+    [
+     "@n1:$sunlight+0.8",
+     0
+    ]
+   ]
+  },
+  {
+   "target": "prop.sun.pop",
+   "keys": [
+    [
+     "@n1:$light-0.1",
+     0
+    ],
+    [
+     "@n1:$light+0.5",
+     1
+    ]
+   ],
+   "ease": "linear"
+  },
+  {
+   "target": "prop.sun.glow",
+   "keys": [
+    [
+     "@n1:$sunlight-0.1",
+     0.4
+    ],
+    [
+     "@n1:$sunlight+0.3",
+     1.0
+    ],
+    [
+     "@n1:$air",
+     0.6
+    ]
+   ]
+  },
+  {
+   "target": "prop.air.draw",
+   "keys": [
+    [
+     "@n1:$air-0.1",
+     0
+    ],
+    [
+     "@n1:$air+0.6",
+     1
+    ],
+    [
+     "@n1:$leaves",
+     1
+    ],
+    [
+     "@n1:$leaves+0.3",
+     0
+    ]
+   ]
+  },
+  {
+   "target": "prop.c_roots.reveal",
+   "keys": [
+    [
+     "@n1:$roots-0.1",
+     0
+    ],
+    [
+     "@n1:$roots+0.5",
+     1
+    ],
+    [
+     "@n1:$shoot-0.3",
+     1
+    ],
+    [
+     "@n1:$shoot",
+     0
+    ]
+   ]
+  },
+  {
+   "target": "prop.c_shoot.reveal",
+   "keys": [
+    [
+     "@n1:$shoot-0.1",
+     0
+    ],
+    [
+     "@n1:$shoot+0.5",
+     1
+    ],
+    [
+     "@n1:$needs-0.3",
+     1
+    ],
+    [
+     "@n1:$needs",
+     0
+    ]
+   ]
+  },
+  {
+   "target": "prop.c_leaves.reveal",
+   "keys": [
+    [
+     "@n1:$leaves-0.1",
+     0
+    ],
+    [
+     "@n1:$leaves+0.5",
+     1
+    ],
+    [
+     "@n1:$measure-0.3",
+     1
+    ],
+    [
+     "@n1:$measure",
+     0
+    ]
+   ]
+  },
+  {
+   "target": "prop.c_flower.reveal",
+   "keys": [
+    [
+     "@n1:$flower-0.1",
+     0
+    ],
+    [
+     "@n1:$flower+0.5",
+     1
+    ]
+   ]
+  },
+  {
+   "target": "prop.ruler.reveal",
+   "keys": [
+    [
+     "@n1:$measure-0.1",
+     0
+    ],
+    [
+     "@n1:$measure+0.5",
+     1
+    ],
+    [
+     "@n1:$final",
+     1
+    ],
+    [
+     "@n1:$final+0.4",
+     0
+    ]
+   ]
+  },
+  {
+   "target": "prop.ruler.measure",
+   "keys": [
+    [
+     "@n1:$ruler",
+     0
+    ],
+    [
+     "@n1:$ten",
+     10
+    ],
+    [
+     "@n1:$final",
+     10
+    ],
+    [
+     "@n1:$final+0.3",
+     0
+    ]
+   ]
+  },
+  {
+   "target": "prop.ruler.readout_alpha",
+   "keys": [
+    [
+     "@n1:$ten-0.05",
+     0
+    ],
+    [
+     "@n1:$ten+0.25",
+     1
+    ],
+    [
+     "@n1:$final",
+     1
+    ],
+    [
+     "@n1:$final+0.3",
+     0
+    ]
+   ]
+  }
+ ],
+ "gestures": [],
+ "captions": {
+  "auto": true,
+  "max_chars": 56,
+  "key_words": {
+   "i18n": {
+    "en": [
+     "seed",
+     "roots",
+     "shoot",
+     "water",
+     "sunlight",
+     "air",
+     "leaves",
+     "ruler",
+     "flower"
+    ],
+    "ms": [
+     "benih",
+     "akar",
+     "pucuk",
+     "air",
+     "cahaya",
+     "matahari",
+     "udara",
+     "daunnya",
+     "pembaris",
+     "bunga"
+    ]
+   }
+  }
+ },
+ "overlays": {
+  "captions": {
+   "font": "Andika-Bold",
+   "size": 50,
+   "accent": "#F2C94C",
+   "sequential": true
+  },
+  "watermark": {
+   "text": "BIJAK · SPAE v0.2 demo",
+   "opacity": 0.58,
+   "size": 23
+  },
+  "title": {
+   "text": {
+    "i18n": {
+     "en": "How Plants Grow",
+     "ms": "Tumbuhan Membesar"
+    }
+   },
+   "start": 0.3,
+   "end": 3.0,
+   "at": [
+    820,
+    250
+   ],
+   "font": "Andika-Bold",
+   "size": 92,
+   "color": "#17324B",
+   "subtitle": {
+    "i18n": {
+     "en": "BIJAK Science · Primary",
+     "ms": "Sains BIJAK · Sekolah Rendah"
+    }
+   },
+   "subtitle_font": "Andika-Bold",
+   "subtitle_size": 42,
+   "subtitle_color": "#D97119",
+   "shadow": 0.15
+  },
+  "labels": [],
+  "end_card": {
+   "text": {
+    "i18n": {
+     "en": "Plants need water, sunlight and air. Try growing a seed at home!",
+     "ms": "Tumbuhan memerlukan air, cahaya matahari dan udara. Cuba tanam biji benih di rumah!"
+    }
+   },
+   "start": "@n1.end+1.6",
+   "fade_in": 0.8,
+   "font": "Andika-Bold",
+   "emphasis_font": "Andika-Regular",
+   "size": 58,
+   "background": [
+    "#1768AD",
+    "#17324B"
+   ],
+   "text_y": 760,
+   "illustration": {
+    "scale": 1.0,
+    "props": [
+     {
+      "type": "plant_growth",
+      "pos": [
+       960,
+       470
+      ],
+      "params": {
+       "growth": 1.0,
+       "flower": 1.0,
+       "height": 300,
+       "section": false
+      }
+     }
+    ]
+   }
+  }
+ },
+ "post": {
+  "grain": 1.5,
+  "vignette": 0.1,
+  "fade_in": 0.5,
+  "fade_out": 0.7
+ },
+ "audio": {
+  "music": {
+   "seed": 45,
+   "progression": [
+    [
+     0,
+     "G",
+     1.0,
+     0.34
+    ],
+    [
+     7.0,
+     "C",
+     1.0,
+     0.34
+    ],
+    [
+     14.0,
+     "D",
+     1.2,
+     0.36
+    ],
+    [
+     21.0,
+     "G",
+     1.0,
+     0.38,
+     {
+      "octave_doubling": true
+     }
+    ]
+   ],
+   "accents": [
+    [
+     "@n1:$ten",
+     "E5",
+     0.45
+    ],
+    [
+     "@n1:$flower",
+     "G5",
+     0.5
+    ]
+   ]
+  },
+  "foley": [
+   {
+    "type": "whoosh",
+    "t": 0.4,
+    "gain": 0.2,
+    "pan": -0.5
+   },
+   {
+    "type": "pop",
+    "t": "@n1:$seed",
+    "gain": 0.4,
+    "f0": 480
+   },
+   {
+    "type": "tick",
+    "t": "@n1:$roots",
+    "gain": 0.25
+   },
+   {
+    "type": "sparkle",
+    "t": "@n1:$light",
+    "gain": 0.15,
+    "pan": 0.5
+   },
+   {
+    "type": "whoosh",
+    "t": "@n1:$air",
+    "gain": 0.2,
+    "pan": 0.4
+   },
+   {
+    "type": "tick",
+    "t": "@n1:$ten",
+    "gain": 0.3
+   },
+   {
+    "type": "ding",
+    "t": "@n1:$ten+0.2",
+    "gain": 0.28
+   },
+   {
+    "type": "sparkle",
+    "t": "@n1:$flower",
+    "gain": 0.2
+   }
+  ],
+  "foley_seed": 2026,
+  "levels": {
+   "voice": 0.95,
+   "music": 0.36,
+   "foley": 0.4
+  },
+  "duck_db": 10,
+  "master": {
+   "lufs": -14.0,
+   "tp_max": -1.5
+  }
+ },
+ "qa": {
+  "lufs": -14.0,
+  "tp_max": -1.0,
+  "caption_sync_ms": 100,
+  "endcard_min_s": 3.5
+ }
+}

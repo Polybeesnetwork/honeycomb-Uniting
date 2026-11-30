@@ -88,6 +88,8 @@ def number_line(c, x, y, ang, t, start=0, end=10, step=1, length=1400, reveal=1.
     """Anchor: left end of the line. `reveal` 0..1 draws the line; `label_reveal` (count) pops tick labels in order
     (defaults to all when the line is drawn). `marker` (float value) slides a pointer; `jumps` (float count)
     draws hop arcs of `jump_size` starting at `jump_from`."""
+    if reveal <= 0:
+        return
     n = int(round((end - start) / step))
     px = length / max(n, 1)
     vx = lambda v: x + (v - start) / step * px
@@ -171,7 +173,7 @@ def dot_array(c, x, y, ang, t, rows=2, cols=5, spacing=90, radius=30, reveal=Non
 @prop("counting_group")
 def counting_group(c, x, y, ang, t, item="apple", count=5.0, cols=5, spacing=170, row_spacing=170, scale=1.0,
                    numbered=0.0, number_color=INK, number_size=48, highlight=None, highlight_color=YELLOW,
-                   item_params=None, bounce=None, **_):
+                   item_params=None, bounce=None, number_offset=100, **_):
     """Anchor: centre of the first object. `count` (float) pops objects in; `numbered` (float) pops the counting
     numbers above them; `item` is any registered prop type (apple, star, block, svg …) with `item_params`
     (e.g. {"asset": "epal", "height": 120} for an SVG). `highlight` (index) rings one object; `bounce` (index,
@@ -196,7 +198,7 @@ def counting_group(c, x, y, ang, t, item="apple", count=5.0, cols=5, spacing=170
         kn = frac_part(numbered, i)
         if kn > 0:
             s = _pop_scale(kn)
-            c.save(); c.translate(ox, oy - 100 * scale); c.scale(s, s)
+            c.save(); c.translate(ox, oy - number_offset * scale); c.scale(s, s)
             text_c(c, str(i + 1), 0, 0, number_size, number_color)
             c.restore()
 

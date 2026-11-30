@@ -1,0 +1,105 @@
+{
+ "id": "board",
+ "notes": "Demo 1 scene B: number recognition (numeral 5) and the number line 0-10.",
+ "elements": [
+  {
+   "type": "wall",
+   "colors": [
+    "#F6EBD6",
+    "#EBDCC0"
+   ]
+  },
+  {
+   "type": "board",
+   "rect": [
+    600,
+    120,
+    1840,
+    720
+   ],
+   "kind": "white",
+   "frame": "#D97119"
+  },
+  {
+   "type": "floor",
+   "y": 940,
+   "color": "#C9A47A"
+  }
+ ],
+ "props": [
+  {
+   "id": "bee",
+   "type": "svg",
+   "pos": [
+    330,
+    470
+   ],
+   "params": {
+    "asset": "lebah_bijak",
+    "height": 380,
+    "motions": {
+     "flap": 1.0,
+     "blink": 1.0,
+     "wiggle": 1.0
+    },
+    "talk_from": "bee",
+    "gait": "fly",
+    "gait_stride": 140,
+    "gait_speed_full": 260
+   }
+  },
+  {
+   "id": "dots",
+   "type": "dot_array",
+   "pos": [
+    1040,
+    640
+   ],
+   "params": {
+    "rows": 1,
+    "cols": 5,
+    "spacing": 90,
+    "radius": 30,
+    "reveal": 0,
+    "color": "#D97119"
+   }
+  },
+  {
+   "id": "nl",
+   "type": "number_line",
+   "pos": [
+    720,
+    470
+   ],
+   "params": {
+    "start": 0,
+    "end": 10,
+    "length": 1000,
+    "reveal": 0,
+    "jumps": 0,
+    "jump_from": 0,
+    "label_size": 46
+   }
+  },
+  {
+   "id": "ring5",
+   "type": "highlight_ring",
+   "pos": [
+    1220,
+    470
+   ],
+   "params": {
+    "radius": 62,
+    "amount": 0,
+    "color": "#D97119"
+   }
+  }
+ ],
+ "camera": {
+  "zoom": 1.0,
+  "center": [
+   960,
+   540
+  ]
+ }
+}

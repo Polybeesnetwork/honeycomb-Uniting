@@ -75,11 +75,18 @@ def cmd_build(a):
 def cmd_build_all(a):
     """Bilingual workflow: one timeline, every declared language -> its own out dir, captions, MP4 and QA."""
     langs = json.load(open(a.timeline)).get("languages") or [None]
+    failed = []
     for lang in langs:
         if lang:
             os.environ["SPAE_LANG"] = lang
         print(f"===== language: {lang}", flush=True)
-        cmd_build(a)
+        try:
+            cmd_build(a)
+        except SystemExit as e:                # QA failure in one language must not skip the others
+            if e.code:
+                failed.append(lang)
+    print("build-all:", "all languages passed QA" if not failed else f"QA FAILED for {failed}")
+    sys.exit(1 if failed else 0)
 
 
 def cmd_selftest(a):

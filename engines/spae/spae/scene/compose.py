@@ -54,6 +54,17 @@ class Scene:
                 continue
             ptype, params = self._prop_params(pid, ps)
             x, y = ps.get("pos", cfg.get("pos"))
+            if "appear" in params:                 # v0.2 generic pop-in for ANY prop type (overshoot scale about pos)
+                ap = params.pop("appear")
+                ap = 1.0 if ap is None else ap
+                if ap <= 0:
+                    continue
+                if ap < 1:
+                    s = props._pop_scale(ap)
+                    c.save(); c.translate(x, y); c.scale(s, s); c.translate(-x, -y)
+                    props.draw(c, ptype, x, y, ps.get("angle", 0.0), t, **params)
+                    c.restore()
+                    continue
             props.draw(c, ptype, x, y, ps.get("angle", 0.0), t, **params)
 
     def _clip_for(self, c, acfg, ch):

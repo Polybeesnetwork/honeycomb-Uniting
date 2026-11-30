@@ -72,6 +72,7 @@ class Overlays:
         self.title = cfg.get("title")
         if self.title:
             self.title_font = font(self.title.get("font", "CormorantGaramond-MediumItalic"), self.title.get("size", 92))
+        self.cfg_captions = cfg.get("captions")
         self.end = cfg.get("end_card")
         if self.end:
             self.ec_font = font(self.end.get("font", "CormorantGaramond-SemiBold"), self.end.get("size", 60))
@@ -87,9 +88,21 @@ class Overlays:
         return (x - 30, y - 50, x + tw + 30, y + 18), x, y
 
     def captions(self, c, t):
-        for cue in self.cues:
-            if cue["start"] - 0.12 <= t <= cue["end"] + 0.12:
-                op = clamp(min((t - (cue["start"] - 0.12)) / 0.12, ((cue["end"] + 0.12) - t) / 0.12))
+        seq = (self.cfg_captions or {}).get("sequential", False)
+        for i, cue in enumerate(self.cues):
+            a, b = cue["start"] - 0.12, cue["end"] + 0.12
+            fade_in = fade_out = True
+            if seq:                                # v0.2 opt-in: close cues hand over at the midpoint, never overlap
+                if i > 0 and cue["start"] - self.cues[i - 1]["end"] < 0.3:
+                    a, fade_in = (self.cues[i - 1]["end"] + cue["start"]) / 2, False
+                if i + 1 < len(self.cues) and self.cues[i + 1]["start"] - cue["end"] < 0.3:
+                    b, fade_out = (cue["end"] + self.cues[i + 1]["start"]) / 2, False
+                if not (a <= t < b):
+                    continue
+            elif not (a <= t <= b):
+                continue
+            if True:
+                op = clamp(min((t - a) / 0.12 if fade_in else 1.0, (b - t) / 0.12 if fade_out else 1.0))
                 (l, tp, r, b), x, y = self.caption_box(cue)
                 rrect(c, l, tp, r, b, 30, paint("#000000", 0.28 * op, blur=22))
                 sp = self.cap_font.measureText(" ")
@@ -124,10 +137,10 @@ class Overlays:
         if a <= 0:
             return
         x, y = T.get("at", [140, 200])
-        text(c, T["text"], x, y, self.title_font, T.get("color", "#FAF1E2"), a, shadow=0.6)
+        text(c, T["text"], x, y, self.title_font, T.get("color", "#FAF1E2"), a, shadow=T.get("shadow", 0.6))
         c.drawLine(x + 6, y + 30, x + 160, y + 30, paint(self.cap_accent, 0.8 * a, stroke=2))
         if T.get("subtitle"):
-            text(c, T["subtitle"], x + 4, y + 80, font(T.get("subtitle_font", "Inter-Medium"), T.get("subtitle_size", 40)), self.cap_accent, a, shadow=0.6)
+            text(c, T["subtitle"], x + 4, y + 80, font(T.get("subtitle_font", "Inter-Medium"), T.get("subtitle_size", 40)), T.get("subtitle_color", self.cap_accent), a, shadow=T.get("shadow", 0.6))
 
     # ---------------------------------------------------------------- end card text
     def end_lines(self):

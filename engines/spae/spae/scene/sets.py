@@ -193,3 +193,49 @@ def floor(c, el, ch, t, scene=None):
     c.drawRect(R(BIG_L, y, BIG_R, BIG_B), paint(el.get("color", "#B98F67")))
     for k in range(-6, 14):
         c.drawLine(960 + k * 150, y, 960 + k * 260, 1080, paint(mix(el.get("color", "#B98F67"), "#000000", 0.1), stroke=3))
+
+
+# ----------------------------------------------------------------------------- outdoor education sets (v0.2)
+@element("sky")
+def sky_plain(c, el, ch, t, scene=None):
+    """Flat-design daytime sky gradient (no weather simulation)."""
+    top, bot = el.get("colors", ["#8CC9F0", "#DDF1FB"])
+    c.drawRect(R(BIG_L, BIG_T, BIG_R, el.get("bottom_y", 900)), paint("#000000", shader=lin((0, 0), (0, el.get("bottom_y", 900)), top, bot)))
+
+
+@element("cloud")
+def cloud(c, el, ch, t, scene=None):
+    """Soft cloud drifting horizontally at `speed` px/s, wrapping across the frame."""
+    x0, y, s = el.get("x", 400), el.get("y", 180), el.get("scale", 1.0)
+    span = BIG_R - BIG_L
+    x = BIG_L + ((x0 - BIG_L + el.get("speed", 12) * t) % span)
+    col = paint(el.get("color", "#FFFFFF"), el.get("alpha", 0.92))
+    for dx, dy, r in ((-70, 10, 52), (-10, -18, 70), (60, 6, 56), (110, 20, 40), (-120, 26, 36)):
+        c.drawCircle(x + dx * s, y + dy * s, r * s, col)
+    c.drawRect(R(x - 150 * s, y + 20 * s, x + 150 * s, y + 62 * s), col)
+
+
+@element("hills")
+def hills(c, el, ch, t, scene=None):
+    """Two rolling hill bands behind the ground."""
+    y = el.get("y", 760)
+    for k, (col, amp, ph, dy) in enumerate(((el.get("far", "#9ED39A"), 60, 0.3, -50), (el.get("near", "#7CC27A"), 40, 1.7, 0))):
+        p = skia.Path(); p.moveTo(BIG_L, BIG_B)
+        for xx in range(BIG_L, BIG_R + 1, 40):
+            p.lineTo(xx, y + dy - amp * math.sin(xx / 380 + ph) - 0.5 * amp * math.sin(xx / 170 + 2 * ph))
+        p.lineTo(BIG_R, BIG_B); p.close()
+        c.drawPath(p, paint(col))
+
+
+@element("ground")
+def ground(c, el, ch, t, scene=None):
+    """Grass strip with simple tufts."""
+    y = el.get("y", 860)
+    col = el.get("color", "#5DAE5B")
+    c.drawRect(R(BIG_L, y, BIG_R, BIG_B), paint(col))
+    c.drawRect(R(BIG_L, y, BIG_R, y + 8), paint(mix(col, "#FFFFFF", 0.2)))
+    dark = paint(mix(col, "#000000", 0.18), stroke=4)
+    for k in range(0, 40):
+        x = -40 + k * 53 + 17 * math.sin(k * 2.3)
+        yy = y + 40 + (k * 37) % 150
+        c.drawLine(x, yy, x - 6, yy - 16, dark); c.drawLine(x + 6, yy, x + 8, yy - 18, dark)

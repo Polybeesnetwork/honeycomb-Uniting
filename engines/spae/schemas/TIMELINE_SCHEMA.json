@@ -133,7 +133,7 @@
      },
      "language": {
       "type": "string",
-      "description": "BCP-47; non-English uses proportional (approximate) caption timing"
+      "description": "BCP-47. en: PocketSphinx + CMUdict (+rule G2P for OOV words); ms: PocketSphinx with rule-based Malay G2P mapped to en-US phones (cross-lingual); other languages / failures: proportional (approximate) timing, reported in align_report.json"
      },
      "gain": {
       "type": "number",
@@ -589,6 +589,10 @@
       },
       "bottom_margin": {
        "type": "number"
+      },
+      "sequential": {
+       "type": "boolean",
+       "description": "v0.2: cues with <0.3 s gaps hand over instantly instead of cross-fading on top of each other"
       }
      },
      "additionalProperties": false
@@ -686,6 +690,15 @@
       },
       "subtitle_size": {
        "type": "number"
+      },
+      "subtitle_color": {
+       "type": "string",
+       "pattern": "^#[0-9A-Fa-f]{6}$"
+      },
+      "shadow": {
+       "type": "number",
+       "minimum": 0,
+       "maximum": 1
       }
      }
     },
@@ -762,16 +775,9 @@
           ],
           "properties": {
            "type": {
-            "enum": [
-             "mug",
-             "teapot",
-             "plant",
-             "apple",
-             "star",
-             "block",
-             "number_tile",
-             "beaker"
-            ]
+            "type": "string",
+            "pattern": "^[a-z_]+$",
+            "description": "any registered prop type (incl. svg and edu components)"
            },
            "pos": {
             "type": "array",

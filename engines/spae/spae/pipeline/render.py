@@ -157,6 +157,9 @@ def render(timeline_path, audio_path=None, workers=2, out=None, crf=18, maxrate=
     """deterministic=True: x264 threads=1 + bitexact container/codec flags -> byte-identical MP4 across runs
     (measured; slower encode). Default: multi-threaded x264, frames deterministic, MP4 bytes not."""
     prod = Production(timeline_path, strict_anchors=False)
+    wpath = os.path.join(out_dir(prod), "words.json")
+    if os.path.exists(wpath):                  # anchors (incl. an anchored duration) must use the SAME alignment as
+        prod = Production(timeline_path, words=json.load(open(wpath)))   # the soundtrack, captions and QA
     nfr = int(round(prod.duration * prod.fps))
     od = out_dir(prod)
     out = out or os.path.join(od, prod.tl["output"].get("file", "final.mp4"))

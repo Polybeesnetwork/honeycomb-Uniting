@@ -39,7 +39,11 @@
        "door",
        "board",
        "table",
-       "floor"
+       "floor",
+       "sky",
+       "cloud",
+       "hills",
+       "ground"
       ]
      },
      "id": {

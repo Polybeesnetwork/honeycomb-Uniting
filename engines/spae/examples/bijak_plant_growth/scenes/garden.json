@@ -1,0 +1,224 @@
+{
+ "id": "garden",
+ "notes": "Demo 3: cut-away soil with a growing plant; sun, water and air; measuring with a ruler; flower; Bijak Bee narrates.",
+ "elements": [
+  {
+   "type": "sky",
+   "bottom_y": 800
+  },
+  {
+   "type": "cloud",
+   "x": 260,
+   "y": 140,
+   "speed": 9
+  },
+  {
+   "type": "cloud",
+   "x": 1250,
+   "y": 120,
+   "scale": 0.7,
+   "speed": 6
+  },
+  {
+   "type": "hills",
+   "y": 690
+  },
+  {
+   "type": "ground",
+   "y": 760
+  }
+ ],
+ "props": [
+  {
+   "id": "sun",
+   "type": "sun",
+   "pos": [
+    1640,
+    210
+   ],
+   "params": {
+    "radius": 80,
+    "pop": 0,
+    "glow": 0.4
+   }
+  },
+  {
+   "id": "rain",
+   "type": "droplets",
+   "pos": [
+    790,
+    300
+   ],
+   "params": {
+    "width": 220,
+    "height": 400,
+    "amount": 0,
+    "count": 12
+   }
+  },
+  {
+   "id": "plant",
+   "type": "plant_growth",
+   "pos": [
+    900,
+    760
+   ],
+   "params": {
+    "growth": 0,
+    "flower": 0,
+    "height": 350,
+    "soil_width": 560,
+    "soil_depth": 230,
+    "appear": 0
+   }
+  },
+  {
+   "id": "ruler",
+   "type": "ruler",
+   "pos": [
+    1090,
+    760
+   ],
+   "params": {
+    "length_cm": 12,
+    "px_per_cm": 35,
+    "orientation": "vertical",
+    "reveal": 0,
+    "measure": 0,
+    "readout": "10 cm",
+    "readout_alpha": 0
+   }
+  },
+  {
+   "id": "air",
+   "type": "arrow",
+   "pos": [
+    1560,
+    520
+   ],
+   "params": {
+    "dx": -500,
+    "dy": 0,
+    "bend": -60,
+    "draw": 0,
+    "color": "#7FB8E0",
+    "width": 10,
+    "label": {
+     "i18n": {
+      "en": "air",
+      "ms": "udara"
+     }
+    },
+    "label_size": 44
+   }
+  },
+  {
+   "id": "c_roots",
+   "type": "callout",
+   "pos": [
+    860,
+    880
+   ],
+   "params": {
+    "text": {
+     "i18n": {
+      "en": "roots",
+      "ms": "akar"
+     }
+    },
+    "dx": -300,
+    "dy": 60,
+    "reveal": 0,
+    "size": 44
+   }
+  },
+  {
+   "id": "c_shoot",
+   "type": "callout",
+   "pos": [
+    890,
+    710
+   ],
+   "params": {
+    "text": {
+     "i18n": {
+      "en": "shoot",
+      "ms": "pucuk"
+     }
+    },
+    "dx": -300,
+    "dy": -110,
+    "reveal": 0,
+    "size": 44
+   }
+  },
+  {
+   "id": "c_leaves",
+   "type": "callout",
+   "pos": [
+    850,
+    560
+   ],
+   "params": {
+    "text": {
+     "i18n": {
+      "en": "leaves",
+      "ms": "daun"
+     }
+    },
+    "dx": -280,
+    "dy": -60,
+    "reveal": 0,
+    "size": 44
+   }
+  },
+  {
+   "id": "c_flower",
+   "type": "callout",
+   "pos": [
+    870,
+    400
+   ],
+   "params": {
+    "text": {
+     "i18n": {
+      "en": "flower",
+      "ms": "bunga"
+     }
+    },
+    "dx": -300,
+    "dy": -60,
+    "reveal": 0,
+    "size": 44
+   }
+  },
+  {
+   "id": "bee",
+   "type": "svg",
+   "pos": [
+    -260,
+    260
+   ],
+   "params": {
+    "asset": "lebah_bijak",
+    "height": 300,
+    "motions": {
+     "flap": 1.0,
+     "blink": 1.0,
+     "wiggle": 1.0
+    },
+    "talk_from": "bee",
+    "gait": "fly",
+    "gait_stride": 140,
+    "gait_speed_full": 260
+   }
+  }
+ ],
+ "camera": {
+  "zoom": 1.0,
+  "center": [
+   960,
+   540
+  ]
+ }
+}
