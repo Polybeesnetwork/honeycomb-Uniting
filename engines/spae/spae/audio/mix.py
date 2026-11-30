@@ -16,14 +16,15 @@ def build_soundtrack(prod, outdir):
     vo = np.zeros((N, 2))
     for nid, n in prod.narr.items():
         x = load_audio(prod.p(n["file"]), SR)
-        place(vo, np.stack([x, x], 1), float(n["at"]), n.get("gain", 1.0))
+        place(vo, np.stack([x, x], 1), prod.time(n["at"]), n.get("gain", 1.0))
     m_cfg = A.get("music")
     music = np.zeros((N, 2))
     if m_cfg:
         prog = [[prod.time(r[0])] + list(r[1:]) for r in m_cfg["progression"]]
         acc = [[prod.time(a[0])] + list(a[1:]) for a in m_cfg.get("accents", [])]
         music = score(prog, T, acc, seed=m_cfg.get("seed", 7))
-    fx = Foley(A.get("foley_seed", 2002)).render(A.get("foley", []), T, prod.time)
+    fx = Foley(A.get("foley_seed", 2002)).render(A.get("foley", []), T, prod.time,
+                                                 per_event_seed=not prod.is_v01)
     amb_cfg = A.get("ambience", {})
     rain_fn = None
     if "rain" in amb_cfg:

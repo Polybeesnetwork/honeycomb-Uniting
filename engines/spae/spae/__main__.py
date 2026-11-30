@@ -55,7 +55,8 @@ def cmd_render(a):
     from .timeline.model import Production
     od = out_dir(Production(a.timeline, strict_anchors=False))
     wav = os.path.join(od, "mix_final.wav")
-    info = render(a.timeline, wav if os.path.exists(wav) else None, workers=a.workers, log=lambda s: print(s, flush=True))
+    info = render(a.timeline, wav if os.path.exists(wav) else None, workers=a.workers, log=lambda s: print(s, flush=True),
+                  deterministic=getattr(a, "deterministic", False))
     print(json.dumps(info))
 
 
@@ -101,19 +102,20 @@ def cmd_verify_baseline(a):
 
 
 def main():
-    ap = argparse.ArgumentParser(prog="spae", description="STRATA Procedural Animation Engine v0.1")
+    ap = argparse.ArgumentParser(prog="spae", description="STRATA Procedural Animation Engine v0.2")
     sub = ap.add_subparsers(dest="cmd", required=True)
     for name in ("validate", "audio", "render", "qa", "build"):
         s = sub.add_parser(name); s.add_argument("timeline")
         if name in ("render", "build"):
             s.add_argument("--workers", type=int, default=2)
+            s.add_argument("--deterministic", action="store_true", help="byte-reproducible MP4 (x264 threads=1, bitexact)")
     s = sub.add_parser("stills"); s.add_argument("timeline"); s.add_argument("--at", required=True); s.add_argument("--out")
     s = sub.add_parser("selftest"); s.add_argument("--stub-audit", action="store_true")
     s = sub.add_parser("verify-baseline"); s.add_argument("manifest")
     for name in ("validate", "audio", "render", "qa", "build", "stills"):
         sub.choices[name].add_argument("--lang", help="language of a bilingual timeline (sets SPAE_LANG for all workers)")
     s = sub.add_parser("build-all", help="bilingual: run build for every declared language")
-    s.add_argument("timeline"); s.add_argument("--workers", type=int, default=2)
+    s.add_argument("timeline"); s.add_argument("--workers", type=int, default=2); s.add_argument("--deterministic", action="store_true")
     a = ap.parse_args()
     if getattr(a, "lang", None):
         os.environ["SPAE_LANG"] = a.lang

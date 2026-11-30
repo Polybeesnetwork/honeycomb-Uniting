@@ -107,7 +107,8 @@ class Production:
         self.mouth_env = {}
         self.visemes = {}
         # v0.1 timelines keep the v0.1 RMS-envelope mouth (frame-identical regression); v0.2+ default to visemes
-        self.lipsync_default = "envelope" if str(self.tl.get("spae_version", "0.1")).startswith("0.1") else "visemes"
+        self.is_v01 = str(self.tl.get("spae_version", "0.1")).startswith("0.1")
+        self.lipsync_default = "envelope" if self.is_v01 else "visemes"
         self.duration = self.time(out["duration"])
         self.load_visemes()
 
@@ -238,8 +239,20 @@ class Production:
         ch = self.chars[aid]
         acfg = next((a for a in scene["spec"].get("actors", []) if a["character"] == aid), {})
         root = tuple(self.tv(f"{aid}.root", t, tuple(acfg.get("root", (900, 860)))))
+        walk = None
+        if acfg.get("walk") and acfg.get("legs"):         # v0.2: automatic walk cycle from root motion
+            from ..rig.locomotion import gait_state, body_bob
+            wc = acfg["walk"] if isinstance(acfg["walk"], dict) else {}
+            d0 = tuple(acfg.get("root", (900, 860)))
+            ph, amt, _ = gait_state(lambda tt: tuple(self.tv(f"{aid}.root", tt, d0)), t, stride=wc.get("stride", 150),
+                                    dt=1 / self.fps, speed_full=wc.get("speed_full", 120), start=scene["start"])
+            bob = body_bob(ph, amt, wc.get("bob", 7.0))
+            root = (root[0], root[1] + bob)
+            walk = (ph, amt, bob)
         face_v = self.tv(f"{aid}.face", t, acfg.get("face", "neutral"))
         f = ch.face(face_v, t, blink_extra=self.slow_blinks.get(aid, ()))
+        if walk:
+            f["walk"] = walk
         for k in list(f):                      # per-component face tracks override the preset/blend value
             v = self.tv(f"{aid}.face.{k}", t)
             if v is not None:
@@ -257,10 +270,25 @@ class Production:
                 if g["actor"] == aid and g.get("hand", "near") == hand:
                     w = G.weight(t, g["start"], g["end"], g.get("blend", 0.35))
                     if w > 0:
-                        base = lerp(base, G.GESTURES[g["type"]](t, root, g["params"], near=(hand == "near")), w)
+                        gp = g["params"]
+                        if isinstance(gp.get("at"), str):     # v0.2: point at / interact with a prop by id
+                            gp = dict(gp, at=self.prop_point(gp["at"], t, scene))
+                        base = lerp(base, G.GESTURES[g["type"]](t, root, gp, near=(hand == "near")), w)
             hands[hand] = dict(target=base, prop=self.tv(f"{aid}.{hand}.prop", t), angle=self.tv(f"{aid}.{hand}.angle", t, 0.0))
         return dict(root=root, face=f, near=hands["near"], far=hands["far"], visible=self.tv(f"{aid}.visible", t, True),
                     facing=self.tv(f"{aid}.facing", t, acfg.get("facing")), warm=self.tv(f"{aid}.warm", t, 0.0))
+
+    def prop_point(self, ref, t, scene):
+        """'prop_id' or 'prop_id+dx,dy' -> current world position of that prop (+ offset)."""
+        pid, _, off = ref.partition("+")
+        spec = next((p for p in scene["spec"].get("props", []) if p["id"] == pid), None)
+        if spec is None:
+            raise ValueError(f"gesture target '{ref}': no prop '{pid}' in scene {scene['id']}")
+        x, y = self.tv(f"prop.{pid}.pos", t, tuple(spec.get("pos", (0, 0))))
+        if off:
+            dx, dy = (float(v) for v in off.split(","))
+            x, y = x + dx, y + dy
+        return (x, y)
 
     def state(self, t, scene):
         spec = scene["spec"]
@@ -286,6 +314,17 @@ class Production:
                 name = tg.split("@")[0]
                 if name.startswith(f"prop.{pid}.") and name.split(".", 2)[2] not in ("pos", "angle", "visible"):
                     params[name.split(".", 2)[2]] = self.tv(name, t)
+            pp = p.get("params", {})
+            if pp.get("gait"):                     # v0.2: distance-locked gait from the prop's pos track
+                from ..rig.locomotion import gait_state
+                d0 = tuple(p.get("pos", (0, 0)))
+                ph, amt, _ = gait_state(lambda tt: tuple(self.tv(f"prop.{pid}.pos", tt, d0)), t,
+                                        stride=pp.get("gait_stride", 120), dt=1 / self.fps,
+                                        speed_full=pp.get("gait_speed_full", 150), start=scene["start"])
+                params["gait_phase"], params["gait_amount"] = ph, amt
+            if isinstance(pp.get("aim"), dict) and "at" in pp["aim"]:
+                at = pp["aim"]["at"]
+                params["aim_target"] = self.prop_point(at, t, scene) if isinstance(at, str) else tuple(at)
             tf = p.get("params", {}).get("talk_from")
             if tf:
                 if self.visemes.get(tf) and p.get("params", {}).get("lipsync", self.lipsync_default) == "visemes":

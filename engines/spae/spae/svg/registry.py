@@ -31,7 +31,8 @@ def register(name, path, sha256=None, rig=None, meta=None):
     RECORDS[name] = dict(meta or {}, file=path, sha256=digest, shapes=len(a.shapes), view=list(a.view),
                          removed=a.report["removed"], dropped_attrs=a.report["dropped_attrs"],
                          unsupported=a.report["unsupported"], warnings=a.report["warnings"],
-                         rig_sha256=hashlib.sha256(json.dumps(rig_doc, sort_keys=True).encode()).hexdigest() if rig_doc else None)
+                         rig_sha256=hashlib.sha256(json.dumps(rig_doc, sort_keys=True).encode()).hexdigest() if rig_doc else None,
+                         rig_file=rig if isinstance(rig, str) else None)
     return a
 
 

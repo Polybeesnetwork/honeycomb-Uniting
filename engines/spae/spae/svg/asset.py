@@ -8,7 +8,7 @@ Supported:
 - Paths: full path grammar (M L H V C S Q T A Z, absolute and relative, compact numbers and arc flags).
 - Basic shapes: rect (rx/ry), circle, ellipse, line, polyline, polygon.
 - `use` (local #id, cycle-safe); `defs`.
-- Paint: fill / stroke colours (hex 3/4/6/8, rgb(), rgba(), hsl(), 147 CSS names via the named table subset,
+- Paint: fill / stroke colours (hex 3/4/6/8, rgb(), rgba(), hsl(), a subset of CSS colour names (see NAMED; others warn and draw black),
   currentColor), fill-rule, stroke width / linecap / linejoin / miterlimit / dasharray / dashoffset.
 - Opacity: opacity (group layers), fill-opacity, stroke-opacity; display / visibility.
 - Gradients: linear and radial (objectBoundingBox / userSpaceOnUse, gradientTransform, spreadMethod, focal point,

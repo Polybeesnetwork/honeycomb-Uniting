@@ -11,7 +11,7 @@ from .dsp import SR, place, pan, bp, lp
 
 class Foley:
     def __init__(self, seed=2002, sr=SR):
-        self.rng = np.random.default_rng(seed); self.sr = sr
+        self.rng = np.random.default_rng(seed); self.sr = sr; self.seed = seed
 
     def _t(self, d):
         return np.arange(int(d * self.sr)) / self.sr
@@ -89,14 +89,22 @@ class Foley:
 
     TYPES = ("clink", "thud", "pour", "bell", "creak", "chirps", "pop", "ding", "whoosh", "sparkle", "tick")
 
-    def render(self, events, T, resolve_time=float):
+    def render(self, events, T, resolve_time=float, per_event_seed=False):
+        """per_event_seed (v0.2): each event (and repeat) gets its own RNG seeded from (base seed, event content,
+        repeat index), so adding or removing one event never changes the sound of the others. An explicit
+        `"seed"` on an event overrides the content hash. v0.1 timelines keep the single shared stream."""
+        import json as _json, zlib
+        base = self.seed
         buf = np.zeros((int(T * self.sr), 2))
         for e in events:
             if e["type"] not in self.TYPES:
                 raise KeyError(f"unknown foley type {e['type']} (have {self.TYPES})")
-            params = {k: v for k, v in e.items() if k not in ("type", "t", "gain", "pan", "repeat")}
+            params = {k: v for k, v in e.items() if k not in ("type", "t", "gain", "pan", "repeat", "seed")}
             reps = e.get("repeat", {"n": 1, "every": 0})
+            ekey = e.get("seed", zlib.crc32(_json.dumps(e, sort_keys=True).encode()))
             for i in range(reps["n"]):
+                if per_event_seed:
+                    self.rng = np.random.default_rng([base, int(ekey), i])
                 x = getattr(self, e["type"])(**params)
                 place(buf, pan(x, e.get("pan", 0.0)), resolve_time(e["t"]) + i * reps.get("every", 0), e.get("gain", 0.4), sr=self.sr)
         return buf

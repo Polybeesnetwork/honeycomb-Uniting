@@ -11,7 +11,7 @@ Drawing code is a faithful port of STRATA-MEDIA-002 cartoon.py (bit-identical pi
 import math
 from ..gfx.backend import skia
 from ..gfx.paint import paint, mix, path, oval, R, rrect
-from ..anim.keyframes import blink_track
+from ..anim.keyframes import blink_track, clamp
 from ..rig.expressions import resolve
 
 DEFAULT_PALETTE = dict(skin="#F2C7A5", skin_shadow="#E0AE8C", hair="#2A2220", hair_highlight="#433533",
@@ -115,7 +115,22 @@ class Character:
         if only == "near_arm":
             self._arm(c, sc[0] + 4, sc[1] + 18, near["target"][0], near["target"][1], True, near.get("prop"), near.get("angle", 0), t, draw_prop)
             return sc
-        if legs:
+        walk = f.get("walk")
+        if legs and walk and walk[1] > 0.001:        # v0.2 walk cycle: 2-bone IK legs, distance-locked gait
+            from .locomotion import leg_targets, leg_ik
+            L = self.prop["leg_length"]
+            stride = self.prop.get("stride", 150)
+            (an, af) = leg_targets((rx + 2, ry - walk[2]), walk[0], walk[1], L, stride=stride, spread=40)
+            for (dx, col), (tx, ty) in (((-18, mix(P["bottom"], "#000000", 0.15)), af), ((22, P["bottom"]), an)):
+                hx, hy = rx + dx, ry
+                (kx, ky), (ax, ay) = leg_ik(hx, hy, tx, ty, L * 0.52, L * 0.52)
+                pa = skia.Path(); pa.moveTo(hx, hy); pa.lineTo(kx, ky); pa.lineTo(ax, ay)
+                pn = paint(col, stroke=44); pn.setStrokeJoin(skia.Paint.kRound_Join)
+                c.drawPath(pa, pn)
+                lifted = clamp((ry + L - ay) / 30, 0, 1)
+                c.save(); c.translate(ax + 22, ay + 15); c.rotate(-12 * lifted)
+                oval(c, 0, 0, 34, 15, paint(P["shoes"])); c.restore()
+        elif legs:
             L = self.prop["leg_length"]
             for dx, col in ((-18, mix(P["bottom"], "#000000", 0.15)), (22, P["bottom"])):
                 c.drawLine(rx + dx, ry, rx + dx + 6, ry + L, paint(col, stroke=44))

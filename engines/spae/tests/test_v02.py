@@ -3,7 +3,7 @@ SPAE v0.2 tests: regression against v0.1 frames, alignment/G2P, visemes, bilingu
 attacks, edu components. Run:  cd engines/spae && python -m pytest -q tests/test_v02.py
 Needs ffmpeg on PATH for the audio-dependent tests (tools/setup_env.sh).
 """
-import hashlib, json, os, shutil, subprocess, sys
+import hashlib, json, math, os, shutil, subprocess, sys
 import numpy as np
 import pytest
 
@@ -207,3 +207,60 @@ def test_edu_component_draws(kind, params):
     L.draw(c, kind, 400, 300, 0.0, 2.0, **params)
     a = s.makeImageSnapshot().toarray(colorType=skia.kRGBA_8888_ColorType)
     assert (a[..., :3] != 255).any(), f"{kind} drew nothing"
+
+
+# ---------------------------------------------------------------- character animation (P4)
+def test_walk_planted_foot_does_not_slide():
+    """During stance the ankle target stays fixed in world x while the hip moves (distance-locked phase)."""
+    from spae.rig.locomotion import leg_targets
+    stride = 150.0
+    xs = []
+    for k in range(10):                                   # hip advances 0..45 px inside one stance phase
+        hip_x = 100 + k * 5.0
+        phase = (hip_x - 100) / (2 * stride) + 0.02
+        xs.append(leg_targets((hip_x, 500), phase, 1.0, 200, stride=stride)[0][0])
+    assert max(xs) - min(xs) < 1e-6
+
+
+def test_leg_ik_reaches_and_knee_forward():
+    from spae.rig.locomotion import leg_ik
+    (kx, ky), (ax, ay) = leg_ik(0, 0, 40, 190, 104, 104)
+    assert abs(ax - 40) < 1e-6 and abs(ay - 190) < 1e-6
+    assert abs(math.hypot(kx, ky) - 104) < 1e-6 and abs(math.hypot(ax - kx, ay - ky) - 104) < 1e-6
+    assert kx > 20                                        # knee bends forward
+
+
+def test_gait_amount_zero_when_still():
+    from spae.rig.locomotion import gait_state
+    ph, amt, _ = gait_state(lambda t: (500.0, 800.0), 2.0)
+    assert amt == 0 and ph == 0
+    ph, amt, d = gait_state(lambda t: (500.0 + 200 * t, 800.0), 2.0, stride=100)
+    assert abs(ph - 2.0) < 1e-6 and amt == 1.0 and d == 1
+
+
+@pytest.mark.parametrize("target", [(560, 1270), (600, 1440), (300, 1490), (100, 1200)])
+def test_aim_points_part_anchor_at_target(target):
+    from spae.svg import registry
+    from spae.rig.locomotion import aim_rotation
+    a = registry.register("tiger_aim", os.path.join(ENGINE, "assets", "bijak", "tiger_bijak.svg"),
+                          rig=os.path.join(ENGINE, "assets", "bijak", "rigs", "tiger_bijak.rig.json"))
+    place = dict(x=250, y=1370, height=230)
+    root = a.placement(**place); inv = skia.Matrix(); root.invert(inv)
+    pv = a.rig["parts"]["arm_r"]["pivot"]
+    r = aim_rotation(pv, a.anchors["pointer_tip"], tuple(inv.mapXY(*target)))
+    tip = a.anchor_world("pointer_tip", None, {"arm_r": {"rotate": r}}, 0.0, **place)
+    pw = tuple(root.mapXY(*pv))
+    err = math.degrees(math.atan2(target[1] - pw[1], target[0] - pw[0]) - math.atan2(tip[1] - pw[1], tip[0] - pw[0]))
+    assert abs((err + 180) % 360 - 180) < 0.01
+
+
+def test_part_bound_anchor_follows_motion():
+    """pointer_tip is bound to arm_r: it must move when the 'wave' motion rotates the arm."""
+    from spae.svg import registry
+    a = registry.register("tiger_pb", os.path.join(ENGINE, "assets", "bijak", "tiger_bijak.svg"),
+                          rig=os.path.join(ENGINE, "assets", "bijak", "rigs", "tiger_bijak.rig.json"))
+    p0 = a.anchor_world("pointer_tip", None, None, 0.0, x=0, y=0)
+    ts = [0.1, 0.3, 0.5]
+    moved = [a.anchor_world("pointer_tip", {"wave": 1.0}, None, t, x=0, y=0) for t in ts]
+    assert any(math.hypot(m[0] - p0[0], m[1] - p0[1]) > 5 for m in moved)
+    assert a.anchor_world("head_top", {"wave": 1.0}, None, 0.3, x=0, y=0) == a.anchor_world("head_top", None, None, 0, x=0, y=0)

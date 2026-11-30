@@ -218,7 +218,8 @@ def beaker(c, x, y, ang, t, scale=1.0, level=0.5, liquid="#5BB4E5", bubbles=0.0,
 # ---------------------------------------------------------------- SVG assets (v0.2)
 @prop("svg")
 def svg_asset(c, x, y, ang, t, asset=None, scale=1.0, height=None, width=None, anchor="center", flip_x=False,
-              opacity=1.0, pop=1.0, motions=None, parts=None, hide=(), colors=None, talk=0.0, mouth_shape=None, **params):
+              opacity=1.0, pop=1.0, motions=None, parts=None, hide=(), colors=None, talk=0.0, mouth_shape=None,
+              gait=None, gait_phase=0.0, gait_amount=0.0, aim=None, aim_target=None, aim_amount=None, **params):
     """Registered SVG asset (see spae/svg). Motion intensities can be keyframed as flat params `motion_<name>`;
     `talk` (0..1) drives the rig's "talk" motion and is filled from narration when the prop has `talk_from`."""
     from ..svg import registry
@@ -234,6 +235,30 @@ def svg_asset(c, x, y, ang, t, asset=None, scale=1.0, height=None, width=None, a
     s = _pop_scale(pop)
     if s <= 0:
         return
+    parts = {k: dict(v) for k, v in (parts or {}).items()}
+    if gait and gait_amount:                    # v0.2 locomotion: whole-body gait (auto-driven from the pos track)
+        from ..rig.locomotion import mascot_gait
+        sz = (height or (a.view[3] * scale)) / 300.0
+        g = mascot_gait(gait, gait_phase, gait_amount, sz)
+        y += g["dy"]
+        ang = ang + g["rotate"] * (-1 if flip_x else 1)
+        s = s * g["sy"]
+    if aim and aim_target is not None:          # v0.2 single-bone IK: rotate a part so its anchor points at the target
+        from ..rig.locomotion import aim_rotation
+        amt = aim.get("amount", 1.0) if aim_amount is None else aim_amount
+        if amt:
+            place = dict(x=x, y=y, scale=scale * s if not height else 1.0, height=height * s if height else None,
+                         width=width * s if width and not height else None, rotation=ang, anchor=anchor, flip_x=flip_x)
+            root = a.placement(**place)
+            inv = skia.Matrix(); root.invert(inv)
+            tx, ty = inv.mapXY(*aim_target)
+            pv = a.rig["parts"][aim["part"]].get("pivot", a.anchors["center"])
+            tip = a.anchors[aim["anchor"]]
+            rot = aim_rotation(pv, tip, (tx, ty), tuple(aim.get("limit", (-150, 150))))
+            pp = parts.setdefault(aim["part"], {})
+            pp["rotate"] = pp.get("rotate", 0.0) + rot * amt
+            if aim.get("suppress_motion"):
+                m.pop(aim["suppress_motion"], None)
     a.draw(c, x, y, scale=scale * s if not height else 1.0, height=height * s if height else None,
            width=width * s if width and not height else None, rotation=ang, anchor=anchor, flip_x=flip_x,
            opacity=opacity, parts=parts, hide=hide, t=t, motions=m, colors=colors, mouth_shape=mouth_shape)

@@ -6,7 +6,7 @@ overlap) -> vignette + paper grain + fades (numpy) -> crisp screen overlays (tit
 -> raw RGB24 piped to ffmpeg: libx264 High, yuv420p, BT.709 tagged, AAC 48 kHz, faststart.
 Parallelism: multiprocessing Pool, batched pool.map (B=24) — imap caused OOM on 4 GB hosts (STRATA-MEDIA-001).
 """
-import json, math, os, subprocess, sys, time
+import hashlib, json, math, os, subprocess, sys, time
 import numpy as np
 from multiprocessing import Pool
 from ..gfx.backend import skia, BACKEND_INFO, stub_hits
@@ -150,7 +150,12 @@ def stills(timeline_path, times, outdir):
     return paths, stub_hits()
 
 
-def render(timeline_path, audio_path=None, workers=2, out=None, crf=18, maxrate="7M", log=print):
+FRAME_HASH_EVERY = 15      # source-frame sha256 sample interval recorded in the manifest
+
+
+def render(timeline_path, audio_path=None, workers=2, out=None, crf=18, maxrate="7M", log=print, deterministic=False):
+    """deterministic=True: x264 threads=1 + bitexact container/codec flags -> byte-identical MP4 across runs
+    (measured; slower encode). Default: multi-threaded x264, frames deterministic, MP4 bytes not."""
     prod = Production(timeline_path, strict_anchors=False)
     nfr = int(round(prod.duration * prod.fps))
     od = out_dir(prod)
@@ -165,12 +170,17 @@ def render(timeline_path, audio_path=None, workers=2, out=None, crf=18, maxrate=
             "-x264-params", "colorprim=bt709:transfer=bt709:colormatrix=bt709", "-profile:v", "high", "-level", "4.1", "-g", str(2 * prod.fps),
             "-t", f"{nfr / prod.fps:.3f}", "-movflags", "+faststart",
             "-metadata", f"title={meta.get('title', prod.tl.get('title', ''))}",
-            "-metadata", f"comment={meta.get('comment', 'Rendered with STRATA Procedural Animation Engine (SPAE) v0.1')}", out]
+            "-metadata", f"comment={meta.get('comment', 'Rendered with STRATA Procedural Animation Engine (SPAE)')}"]
+    if deterministic:
+        cmd += ["-threads", "1", "-fflags", "+bitexact", "-flags:v", "+bitexact", "-flags:a", "+bitexact"]
+    cmd += [out]
     ff = subprocess.Popen(cmd, stdin=subprocess.PIPE)
-    t0 = time.time(); B = 24
+    t0 = time.time(); B = 24; fhash = {}
     with Pool(workers, initializer=_init, initargs=(timeline_path,)) as pool:
         for s0 in range(0, nfr, B):
-            for buf in pool.map(_frame, range(s0, min(nfr, s0 + B)), chunksize=4):
+            for k, buf in enumerate(pool.map(_frame, range(s0, min(nfr, s0 + B)), chunksize=4)):
+                if (s0 + k) % FRAME_HASH_EVERY == 0:
+                    fhash[str(s0 + k)] = hashlib.sha256(buf).hexdigest()
                 ff.stdin.write(buf)
             if (s0 // B) % 10 == 0:
                 log(f"frame {s0}/{nfr} {time.time() - t0:.0f}s")
@@ -181,4 +191,11 @@ def render(timeline_path, audio_path=None, workers=2, out=None, crf=18, maxrate=
     json.dump(info, open(os.path.join(od, "render_report.json"), "w"), indent=1)
     if rc != 0:
         raise RuntimeError(f"ffmpeg failed rc={rc}")
+    from .manifest import write_manifest
+    from ..svg import registry
+    registry.register_from_timeline(prod.tl, prod.base)          # parent process: populate RECORDS for the manifest
+    settings = dict(encoder="libx264", preset="medium", crf=crf, maxrate=maxrate, tune="animation", profile="high",
+                    level="4.1", gop=2 * prod.fps, pix_fmt="yuv420p", color="bt709", audio="aac 320k 48kHz" if audio_path else None,
+                    workers=workers, deterministic=deterministic, frame_hash_every=FRAME_HASH_EVERY, ffmpeg_cmd=cmd)
+    info["manifest"] = write_manifest(prod, od, settings, fhash, out, FFMPEG, BACKEND_INFO["gl_mode"])
     return info
