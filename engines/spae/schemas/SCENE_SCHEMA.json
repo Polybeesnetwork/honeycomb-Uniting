@@ -208,16 +208,9 @@
       "pattern": "^[A-Za-z0-9_]+$"
      },
      "type": {
-      "enum": [
-       "mug",
-       "teapot",
-       "plant",
-       "apple",
-       "star",
-       "block",
-       "number_tile",
-       "beaker"
-      ]
+      "type": "string",
+      "pattern": "^[a-z_]+$",
+      "description": "Registered prop type (checked against spae.props.library.REGISTRY at load). Baseline: mug, teapot, plant. v0.1: apple, star, block, number_tile, beaker. v0.2: svg (registered SVG asset) and the educational library: number_line, dot_array, counting_group, multiplication_array, fraction_circle, fraction_bar, bar_model, shape, ruler, equation, plant_growth, sun, droplets, arrow, callout, highlight_ring. See docs/v0.2/EDU_COMPONENTS.md."
      },
      "pos": {
       "type": "array",

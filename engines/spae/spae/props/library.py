@@ -213,3 +213,29 @@ def beaker(c, x, y, ang, t, scale=1.0, level=0.5, liquid="#5BB4E5", bubbles=0.0,
     for k in range(1, 4):
         c.drawLine(w / 2 - 22, -h * k / 4, w / 2 - 6, -h * k / 4, paint("#9FB4C2", stroke=3))
     c.restore()
+
+
+# ---------------------------------------------------------------- SVG assets (v0.2)
+@prop("svg")
+def svg_asset(c, x, y, ang, t, asset=None, scale=1.0, height=None, width=None, anchor="center", flip_x=False,
+              opacity=1.0, pop=1.0, motions=None, parts=None, hide=(), colors=None, talk=0.0, **params):
+    """Registered SVG asset (see spae/svg). Motion intensities can be keyframed as flat params `motion_<name>`;
+    `talk` (0..1) drives the rig's "talk" motion and is filled from narration when the prop has `talk_from`."""
+    from ..svg import registry
+    a = registry.get(asset)
+    m = dict(motions or {})
+    for k, v in params.items():
+        if k.startswith("motion_") and v is not None:
+            m[k[7:]] = v
+    if talk and "talk" in a.rig.get("motions", {}):
+        m["talk"] = talk
+    s = _pop_scale(pop)
+    if s <= 0:
+        return
+    a.draw(c, x, y, scale=scale * s if not height else 1.0, height=height * s if height else None,
+           width=width * s if width and not height else None, rotation=ang, anchor=anchor, flip_x=flip_x,
+           opacity=opacity, parts=parts, hide=hide, t=t, motions=m, colors=colors)
+
+
+# v0.2: register the educational visual library (number lines, fractions, rulers, …) as prop types
+from ..edu import components as _edu  # noqa: E402,F401

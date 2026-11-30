@@ -63,6 +63,8 @@ class Production:
             if spec is not None:
                 validate(spec, "SCENE_SCHEMA.json")
             self.scenes.append(dict(s, spec=spec, start=self.time(s["start"]), end=self.time(s["end"])))
+        from ..svg import registry as svg_registry
+        svg_registry.register_from_timeline(self.tl, self.base)
         self._build_tracks()
         self.mouth_env = {}
 
@@ -203,6 +205,9 @@ class Production:
                 name = tg.split("@")[0]
                 if name.startswith(f"prop.{pid}.") and name.split(".", 2)[2] not in ("pos", "angle", "visible"):
                     params[name.split(".", 2)[2]] = self.tv(name, t)
+            tf = p.get("params", {}).get("talk_from")
+            if tf:
+                params["talk"] = self.mouth(tf, t) / 0.75
             props[pid] = dict(pos=tuple(self.tv(f"prop.{pid}.pos", t, tuple(p.get("pos", (0, 0))))), angle=self.tv(f"prop.{pid}.angle", t, 0.0),
                               visible=self.tv(f"prop.{pid}.visible", t, p.get("visible", True)), params=params, held_by=held.get(pid))
         streams = [s for s in self.streams if s["start"] <= t <= s["end"] and s.get("scene", sid) == sid]

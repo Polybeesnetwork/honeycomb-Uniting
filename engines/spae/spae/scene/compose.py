@@ -29,6 +29,9 @@ class Scene:
                 raise KeyError(f"scene {self.id}: unknown element type '{e['type']}' (have {sorted(sets.ELEMENTS)})")
         self.actor_cfg = {a["character"]: a for a in spec.get("actors", [])}
         self.prop_cfg = {p["id"]: p for p in spec.get("props", [])}
+        for p_ in self.prop_cfg.values():
+            if p_["type"] not in props.REGISTRY:
+                raise KeyError(f"scene {self.id}: unknown prop type '{p_['type']}' (have {sorted(props.REGISTRY)})")
         self.lighting_cfg = spec.get("lighting", {})
         self.label_drawer = label_drawer
         self.prop_fonts = prop_fonts or {}

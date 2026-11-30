@@ -1,0 +1,46 @@
+{
+ "source_repository": "Polybeesnetwork/honeycomb-Uniting",
+ "source_branch": "arena/70663e3b-honeycomb-uniting",
+ "source_commit": "ad7fd0bb6a8d9d7e4dc21c9a1778a7b815635e57",
+ "source_production": "COL-11-BIJAK-FIRSTSTEP-001 (BIJAK MATEMATIK Edisi Khas Transisi ke Tahun 1)",
+ "authorization": "Artwork taken from the client organisation's own repository (Polybeesnetwork). No licence file or explicit usage grant was found in that branch. Treated as client-provided artwork for internal demonstration; OWNERSHIP / LICENCE CONFIRMATION REQUIRED from Central Command before public release.",
+ "modification": "none - files are byte-identical copies (git blob and sha256 recorded); animation uses external rig files",
+ "files": {
+  "lebah_bijak.svg": {
+   "source_path": "bijak_firststep/assets/lebah_bijak.svg",
+   "git_blob": "6bc81127663fd798d4e49e849a8ec2d8f97c916f",
+   "sha256": "87e977c8515ab478a29a44a07dcae030ce1f391638e3ff5be53392bd5c3bcf13",
+   "bytes": 1421
+  },
+  "tiger_bijak.svg": {
+   "source_path": "bijak_firststep/engine/assets/tiger_bijak.svg",
+   "git_blob": "885f930ea6a6b3f10e0702d05287f038aa513c73",
+   "sha256": "975b09456c65b9c7eda567cbaaaa6d4c383be1b57ab0989f19fc3000518e487a",
+   "bytes": 1866
+  },
+  "epal.svg": {
+   "source_path": "bijak_firststep/assets/epal.svg",
+   "git_blob": "8812007c5566a7f155e033a2115310f05dd32226",
+   "sha256": "067a55fd22f66b241df6aa340af612ebc3edac9ad365b2020835a800c5c65421",
+   "bytes": 517
+  },
+  "bola.svg": {
+   "source_path": "bijak_firststep/assets/bola.svg",
+   "git_blob": "ff093edc0fcb0c6f4e8caa474b9890777bebcff8",
+   "sha256": "15862b3c58b1f04351b2ce1070a5adbeb47bda45e367f1deb441ed45e38827f4",
+   "bytes": 426
+  },
+  "buku.svg": {
+   "source_path": "bijak_firststep/assets/buku.svg",
+   "git_blob": "82418353d8c9edee3f1bae37abae195570c2993e",
+   "sha256": "af09fdecac1e3314614ed9d5709453c41f753ed7c1992d9fd9b539de37c13738",
+   "bytes": 616
+  },
+  "pensel.svg": {
+   "source_path": "bijak_firststep/assets/pensel.svg",
+   "git_blob": "66ea2a998c113c29335e3a627b32b8646419705c",
+   "sha256": "1adcf04ba818e55c0ecd4136d46919b0464509a62111bbeecaa676e7607e2e75",
+   "bytes": 419
+  }
+ }
+}
