@@ -1,0 +1,26 @@
+[
+ {
+  "w": "kita",
+  "start": 0.35,
+  "end": 0.7819375,
+  "gap_before": null
+ },
+ {
+  "w": "kira",
+  "start": 0.8319375,
+  "end": 1.2831875,
+  "gap_before": 0.05
+ },
+ {
+  "w": "nombor",
+  "start": 1.2681875,
+  "end": 1.851625,
+  "gap_before": 0.0
+ },
+ {
+  "w": "garis",
+  "start": 1.901625,
+  "end": 2.506375,
+  "gap_before": 0.05
+ }
+]

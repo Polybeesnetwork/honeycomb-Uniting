@@ -1,0 +1,38 @@
+[
+ {
+  "w": "lebah",
+  "start": 0.35,
+  "end": 0.8240625,
+  "gap_before": null
+ },
+ {
+  "w": "kira",
+  "start": 0.8090625,
+  "end": 1.2603125,
+  "gap_before": 0.0
+ },
+ {
+  "w": "bunga",
+  "start": 1.2453125,
+  "end": 1.8628125,
+  "gap_before": 0.0
+ },
+ {
+  "w": "empat",
+  "start": 1.8828125,
+  "end": 2.301,
+  "gap_before": 0.02
+ },
+ {
+  "w": "lima",
+  "start": 2.401,
+  "end": 2.9195,
+  "gap_before": 0.1
+ },
+ {
+  "w": "enam",
+  "start": 2.9395,
+  "end": 3.411375,
+  "gap_before": 0.02
+ }
+]

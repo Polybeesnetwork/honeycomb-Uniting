@@ -1,0 +1,26 @@
+[
+ {
+  "w": "tujuh",
+  "start": 0.35,
+  "end": 0.7795625,
+  "gap_before": null
+ },
+ {
+  "w": "lapan",
+  "start": 0.7645625,
+  "end": 1.3584375,
+  "gap_before": 0.0
+ },
+ {
+  "w": "sembilan",
+  "start": 1.4084375,
+  "end": 2.10225,
+  "gap_before": 0.05
+ },
+ {
+  "w": "sepuluh",
+  "start": 2.08725,
+  "end": 2.7019375,
+  "gap_before": 0.0
+ }
+]

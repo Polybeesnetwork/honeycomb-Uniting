@@ -1,0 +1,38 @@
+[
+ {
+  "w": "bee",
+  "start": 0.35,
+  "end": 0.716625,
+  "gap_before": null
+ },
+ {
+  "w": "count",
+  "start": 0.701625,
+  "end": 1.195125,
+  "gap_before": 0.0
+ },
+ {
+  "w": "flower",
+  "start": 1.395125,
+  "end": 1.996125,
+  "gap_before": 0.2
+ },
+ {
+  "w": "four",
+  "start": 1.981125,
+  "end": 2.4635,
+  "gap_before": 0.0
+ },
+ {
+  "w": "five",
+  "start": 2.4835,
+  "end": 2.928375,
+  "gap_before": 0.02
+ },
+ {
+  "w": "six",
+  "start": 2.913375,
+  "end": 3.4733125,
+  "gap_before": 0.0
+ }
+]

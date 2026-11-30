@@ -1,0 +1,32 @@
+[
+ {
+  "w": "seed",
+  "start": 0.35,
+  "end": 0.965,
+  "gap_before": null
+ },
+ {
+  "w": "grows",
+  "start": 0.95,
+  "end": 1.5440625,
+  "gap_before": 0.0
+ },
+ {
+  "w": "root",
+  "start": 1.5940625,
+  "end": 2.054,
+  "gap_before": 0.05
+ },
+ {
+  "w": "leaf",
+  "start": 2.104,
+  "end": 2.67,
+  "gap_before": 0.05
+ },
+ {
+  "w": "flower",
+  "start": 2.72,
+  "end": 3.321,
+  "gap_before": 0.05
+ }
+]

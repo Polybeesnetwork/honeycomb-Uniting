@@ -1,0 +1,26 @@
+[
+ {
+  "w": "count",
+  "start": 0.35,
+  "end": 0.8435,
+  "gap_before": null
+ },
+ {
+  "w": "number",
+  "start": 0.8635,
+  "end": 1.384875,
+  "gap_before": 0.02
+ },
+ {
+  "w": "line",
+  "start": 1.369875,
+  "end": 1.9294375,
+  "gap_before": 0.0
+ },
+ {
+  "w": "ten",
+  "start": 1.9144375,
+  "end": 2.3428125,
+  "gap_before": 0.0
+ }
+]

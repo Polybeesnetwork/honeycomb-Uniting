@@ -1,0 +1,26 @@
+[
+ {
+  "w": "ruler",
+  "start": 0.35,
+  "end": 0.94725,
+  "gap_before": null
+ },
+ {
+  "w": "line",
+  "start": 1.04725,
+  "end": 1.6068125,
+  "gap_before": 0.1
+ },
+ {
+  "w": "number",
+  "start": 1.6268125,
+  "end": 2.1481875,
+  "gap_before": 0.02
+ },
+ {
+  "w": "one",
+  "start": 2.1981875,
+  "end": 2.62125,
+  "gap_before": 0.05
+ }
+]

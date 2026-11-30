@@ -28,9 +28,10 @@ def cmd_audio(a):
     from .pipeline.render import out_dir
     p = Production(a.timeline, strict_anchors=False)
     od = out_dir(p); os.makedirs(od, exist_ok=True)
-    words, methods = align_production(p)
+    words, methods, infos = align_production(p)
     json.dump(words, open(os.path.join(od, "words.json"), "w"), indent=1)
     json.dump(methods, open(os.path.join(od, "align_methods.json"), "w"), indent=1)
+    json.dump(infos, open(os.path.join(od, "align_report.json"), "w"), indent=1)
     p = Production(a.timeline, words=words)
     cues = build_cues(p, words)
     json.dump(cues, open(os.path.join(od, "cues.json"), "w"), indent=1)

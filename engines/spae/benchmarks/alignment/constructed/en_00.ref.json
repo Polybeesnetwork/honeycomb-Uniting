@@ -1,0 +1,32 @@
+[
+ {
+  "w": "count",
+  "start": 0.35,
+  "end": 0.8435,
+  "gap_before": null
+ },
+ {
+  "w": "apple",
+  "start": 0.8285,
+  "end": 1.2415,
+  "gap_before": 0.0
+ },
+ {
+  "w": "one",
+  "start": 1.2615,
+  "end": 1.6845625,
+  "gap_before": 0.02
+ },
+ {
+  "w": "two",
+  "start": 1.7845625,
+  "end": 2.224125,
+  "gap_before": 0.1
+ },
+ {
+  "w": "three",
+  "start": 2.209125,
+  "end": 2.6486875,
+  "gap_before": 0.0
+ }
+]

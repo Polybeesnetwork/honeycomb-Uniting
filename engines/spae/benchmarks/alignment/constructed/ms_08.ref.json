@@ -1,0 +1,26 @@
+[
+ {
+  "w": "pembaris",
+  "start": 0.35,
+  "end": 1.0989375,
+  "gap_before": null
+ },
+ {
+  "w": "garis",
+  "start": 1.0839375,
+  "end": 1.6886875,
+  "gap_before": 0.0
+ },
+ {
+  "w": "nombor",
+  "start": 1.7886875,
+  "end": 2.372125,
+  "gap_before": 0.1
+ },
+ {
+  "w": "satu",
+  "start": 2.357125,
+  "end": 2.902,
+  "gap_before": 0.0
+ }
+]

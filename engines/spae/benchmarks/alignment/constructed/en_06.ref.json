@@ -1,0 +1,26 @@
+[
+ {
+  "w": "seven",
+  "start": 0.35,
+  "end": 0.9125,
+  "gap_before": null
+ },
+ {
+  "w": "eight",
+  "start": 0.8975,
+  "end": 1.2721875,
+  "gap_before": 0.0
+ },
+ {
+  "w": "nine",
+  "start": 1.2921875,
+  "end": 1.8168125,
+  "gap_before": 0.02
+ },
+ {
+  "w": "ten",
+  "start": 1.8668125,
+  "end": 2.2951875,
+  "gap_before": 0.05
+ }
+]

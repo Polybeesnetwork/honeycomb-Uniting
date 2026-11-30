@@ -1,0 +1,26 @@
+[
+ {
+  "w": "fraction",
+  "start": 0.35,
+  "end": 0.9494375,
+  "gap_before": null
+ },
+ {
+  "w": "quarter",
+  "start": 0.9994375,
+  "end": 1.537,
+  "gap_before": 0.05
+ },
+ {
+  "w": "part",
+  "start": 1.522,
+  "end": 1.9750625,
+  "gap_before": 0.0
+ },
+ {
+  "w": "equal",
+  "start": 2.1750625,
+  "end": 2.619,
+  "gap_before": 0.2
+ }
+]

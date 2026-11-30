@@ -1,0 +1,26 @@
+[
+ {
+  "w": "pecahan",
+  "start": 0.35,
+  "end": 0.9984375,
+  "gap_before": null
+ },
+ {
+  "w": "perempat",
+  "start": 1.1984375,
+  "end": 1.76775,
+  "gap_before": 0.2
+ },
+ {
+  "w": "bahagian",
+  "start": 1.96775,
+  "end": 2.7105,
+  "gap_before": 0.2
+ },
+ {
+  "w": "sama",
+  "start": 2.7605,
+  "end": 3.2909375,
+  "gap_before": 0.05
+ }
+]

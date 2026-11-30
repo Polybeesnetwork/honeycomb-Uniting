@@ -1,0 +1,26 @@
+[
+ {
+  "w": "air",
+  "start": 0.35,
+  "end": 0.78425,
+  "gap_before": null
+ },
+ {
+  "w": "cahaya",
+  "start": 0.76925,
+  "end": 1.60925,
+  "gap_before": 0.0
+ },
+ {
+  "w": "matahari",
+  "start": 1.62925,
+  "end": 2.415375,
+  "gap_before": 0.02
+ },
+ {
+  "w": "udara",
+  "start": 2.515375,
+  "end": 3.083625,
+  "gap_before": 0.1
+ }
+]

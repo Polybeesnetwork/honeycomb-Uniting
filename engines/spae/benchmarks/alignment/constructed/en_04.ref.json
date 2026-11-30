@@ -1,0 +1,20 @@
+[
+ {
+  "w": "water",
+  "start": 0.35,
+  "end": 0.9698125,
+  "gap_before": null
+ },
+ {
+  "w": "sunlight",
+  "start": 0.9548125,
+  "end": 1.784375,
+  "gap_before": 0.0
+ },
+ {
+  "w": "air",
+  "start": 1.769375,
+  "end": 2.1783125,
+  "gap_before": 0.0
+ }
+]

@@ -1,0 +1,597 @@
+{
+ "reference": "constructed (spliced isolated TTS words, exact boundaries); NOT human-annotated",
+ "seed": 20261129,
+ "gaps_s": [
+  0.0,
+  0.0,
+  0.0,
+  0.02,
+  0.05,
+  0.1,
+  0.2
+ ],
+ "languages": {
+  "en": {
+   "aligners": {
+    "pocketsphinx": {
+     "onset": {
+      "n": 43,
+      "mean_ms": 16.9,
+      "median_ms": 10.0,
+      "p90_ms": 41.3,
+      "max_ms": 72.8,
+      "within_50ms_pct": 93.0,
+      "within_100ms_pct": 100.0
+     },
+     "offset": {
+      "n": 43,
+      "mean_ms": 41.4,
+      "median_ms": 25.2,
+      "p90_ms": 82.3,
+      "max_ms": 318.3,
+      "within_50ms_pct": 76.7,
+      "within_100ms_pct": 97.7
+     },
+     "onset_after_0ms_join": {
+      "n": 14,
+      "mean_ms": 26.3,
+      "median_ms": 26.0,
+      "p90_ms": 42.8,
+      "max_ms": 70.1,
+      "within_50ms_pct": 92.9,
+      "within_100ms_pct": 100.0
+     },
+     "onset_after_pause": {
+      "n": 19,
+      "mean_ms": 14.7,
+      "median_ms": 8.1,
+      "p90_ms": 37.1,
+      "max_ms": 72.8,
+      "within_50ms_pct": 89.5,
+      "within_100ms_pct": 100.0
+     }
+    },
+    "proportional_v01": {
+     "onset": {
+      "n": 43,
+      "mean_ms": 102.4,
+      "median_ms": 44.2,
+      "p90_ms": 267.9,
+      "max_ms": 719.9,
+      "within_50ms_pct": 53.5,
+      "within_100ms_pct": 72.1
+     },
+     "offset": {
+      "n": 43,
+      "mean_ms": 102.5,
+      "median_ms": 45.2,
+      "p90_ms": 224.9,
+      "max_ms": 754.9,
+      "within_50ms_pct": 55.8,
+      "within_100ms_pct": 74.4
+     },
+     "onset_after_0ms_join": {
+      "n": 14,
+      "mean_ms": 164.4,
+      "median_ms": 77.1,
+      "p90_ms": 492.5,
+      "max_ms": 698.4,
+      "within_50ms_pct": 28.6,
+      "within_100ms_pct": 57.1
+     },
+     "onset_after_pause": {
+      "n": 19,
+      "mean_ms": 110.1,
+      "median_ms": 50.0,
+      "p90_ms": 205.5,
+      "max_ms": 719.9,
+      "within_50ms_pct": 47.4,
+      "within_100ms_pct": 68.4
+     }
+    }
+   },
+   "sentences": [
+    {
+     "sentence": "count apple one two three",
+     "g2p_words": 0,
+     "pocketsphinx": {
+      "onset_ms": [
+       10,
+       1,
+       52,
+       5,
+       39
+      ]
+     },
+     "proportional_v01": {
+      "onset_ms": [
+       0,
+       46,
+       137,
+       23,
+       84
+      ]
+     }
+    },
+    {
+     "sentence": "bee count flower four five six",
+     "g2p_words": 0,
+     "pocketsphinx": {
+      "onset_ms": [
+       20,
+       42,
+       5,
+       9,
+       33,
+       23
+      ]
+     },
+     "proportional_v01": {
+      "onset_ms": [
+       0,
+       698,
+       720,
+       577,
+       401,
+       296
+      ]
+     }
+    },
+    {
+     "sentence": "each part equal half",
+     "g2p_words": 0,
+     "pocketsphinx": {
+      "onset_ms": [
+       10,
+       5,
+       12,
+       8
+      ]
+     },
+     "proportional_v01": {
+      "onset_ms": [
+       0,
+       32,
+       2,
+       8
+      ]
+     }
+    },
+    {
+     "sentence": "plant root leaf flower",
+     "g2p_words": 0,
+     "pocketsphinx": {
+      "onset_ms": [
+       0,
+       43,
+       2,
+       2
+      ]
+     },
+     "proportional_v01": {
+      "onset_ms": [
+       0,
+       100,
+       134,
+       52
+      ]
+     }
+    },
+    {
+     "sentence": "water sunlight air",
+     "g2p_words": 0,
+     "pocketsphinx": {
+      "onset_ms": [
+       0,
+       5,
+       9
+      ]
+     },
+     "proportional_v01": {
+      "onset_ms": [
+       0,
+       25,
+       9
+      ]
+     }
+    },
+    {
+     "sentence": "count number line ten",
+     "g2p_words": 0,
+     "pocketsphinx": {
+      "onset_ms": [
+       10,
+       14,
+       70,
+       24
+      ]
+     },
+     "proportional_v01": {
+      "onset_ms": [
+       0,
+       25,
+       141,
+       53
+      ]
+     }
+    },
+    {
+     "sentence": "seven eight nine ten",
+     "g2p_words": 0,
+     "pocketsphinx": {
+      "onset_ms": [
+       10,
+       27,
+       12,
+       3
+      ]
+     },
+     "proportional_v01": {
+      "onset_ms": [
+       5,
+       5,
+       157,
+       44
+      ]
+     }
+    },
+    {
+     "sentence": "fraction quarter part equal",
+     "g2p_words": 0,
+     "pocketsphinx": {
+      "onset_ms": [
+       0,
+       11,
+       32,
+       5
+      ]
+     },
+     "proportional_v01": {
+      "onset_ms": [
+       5,
+       9,
+       70,
+       0
+      ]
+     }
+    },
+    {
+     "sentence": "ruler line number one",
+     "g2p_words": 0,
+     "pocketsphinx": {
+      "onset_ms": [
+       10,
+       73,
+       7,
+       12
+      ]
+     },
+     "proportional_v01": {
+      "onset_ms": [
+       0,
+       82,
+       142,
+       4
+      ]
+     }
+    },
+    {
+     "sentence": "seed grows root leaf flower",
+     "g2p_words": 0,
+     "pocketsphinx": {
+      "onset_ms": [
+       10,
+       40,
+       6,
+       6,
+       10
+      ]
+     },
+     "proportional_v01": {
+      "onset_ms": [
+       0,
+       64,
+       75,
+       50,
+       130
+      ]
+     }
+    }
+   ]
+  },
+  "ms": {
+   "aligners": {
+    "pocketsphinx": {
+     "onset": {
+      "n": 46,
+      "mean_ms": 23.9,
+      "median_ms": 17.7,
+      "p90_ms": 54.8,
+      "max_ms": 121.6,
+      "within_50ms_pct": 84.8,
+      "within_100ms_pct": 97.8
+     },
+     "offset": {
+      "n": 46,
+      "mean_ms": 31.4,
+      "median_ms": 23.2,
+      "p90_ms": 60.6,
+      "max_ms": 85.1,
+      "within_50ms_pct": 84.8,
+      "within_100ms_pct": 100.0
+     },
+     "onset_after_0ms_join": {
+      "n": 13,
+      "mean_ms": 14.1,
+      "median_ms": 9.2,
+      "p90_ms": 27.1,
+      "max_ms": 54.7,
+      "within_50ms_pct": 92.3,
+      "within_100ms_pct": 100.0
+     },
+     "onset_after_pause": {
+      "n": 23,
+      "mean_ms": 32.5,
+      "median_ms": 21.9,
+      "p90_ms": 59.0,
+      "max_ms": 121.6,
+      "within_50ms_pct": 73.9,
+      "within_100ms_pct": 95.7
+     }
+    },
+    "proportional_v01": {
+     "onset": {
+      "n": 46,
+      "mean_ms": 121.3,
+      "median_ms": 51.1,
+      "p90_ms": 324.8,
+      "max_ms": 845.0,
+      "within_50ms_pct": 50.0,
+      "within_100ms_pct": 71.7
+     },
+     "offset": {
+      "n": 46,
+      "mean_ms": 107.2,
+      "median_ms": 43.2,
+      "p90_ms": 191.7,
+      "max_ms": 731.6,
+      "within_50ms_pct": 58.7,
+      "within_100ms_pct": 73.9
+     },
+     "onset_after_0ms_join": {
+      "n": 13,
+      "mean_ms": 85.8,
+      "median_ms": 93.9,
+      "p90_ms": 156.7,
+      "max_ms": 166.4,
+      "within_50ms_pct": 30.8,
+      "within_100ms_pct": 61.5
+     },
+     "onset_after_pause": {
+      "n": 23,
+      "mean_ms": 157.2,
+      "median_ms": 69.4,
+      "p90_ms": 493.4,
+      "max_ms": 775.1,
+      "within_50ms_pct": 43.5,
+      "within_100ms_pct": 69.6
+     }
+    }
+   },
+   "sentences": [
+    {
+     "sentence": "jom kira epal satu dua tiga",
+     "g2p_words": 6,
+     "pocketsphinx": {
+      "onset_ms": [
+       20,
+       18,
+       14,
+       9,
+       46,
+       46
+      ]
+     },
+     "proportional_v01": {
+      "onset_ms": [
+       0,
+       3,
+       95,
+       125,
+       64,
+       30
+      ]
+     }
+    },
+    {
+     "sentence": "lebah kira bunga empat lima enam",
+     "g2p_words": 6,
+     "pocketsphinx": {
+      "onset_ms": [
+       10,
+       29,
+       55,
+       57,
+       9,
+       61
+      ]
+     },
+     "proportional_v01": {
+      "onset_ms": [
+       0,
+       94,
+       125,
+       39,
+       74,
+       3
+      ]
+     }
+    },
+    {
+     "sentence": "setiap bahagian sama perdua",
+     "g2p_words": 4,
+     "pocketsphinx": {
+      "onset_ms": [
+       10,
+       7,
+       0,
+       21
+      ]
+     },
+     "proportional_v01": {
+      "onset_ms": [
+       5,
+       166,
+       165,
+       5
+      ]
+     }
+    },
+    {
+     "sentence": "tumbuhan akar daun bunga",
+     "g2p_words": 4,
+     "pocketsphinx": {
+      "onset_ms": [
+       20,
+       5,
+       12,
+       55
+      ]
+     },
+     "proportional_v01": {
+      "onset_ms": [
+       0,
+       775,
+       414,
+       128
+      ]
+     }
+    },
+    {
+     "sentence": "air cahaya matahari udara",
+     "g2p_words": 4,
+     "pocketsphinx": {
+      "onset_ms": [
+       10,
+       19,
+       9,
+       35
+      ]
+     },
+     "proportional_v01": {
+      "onset_ms": [
+       0,
+       20,
+       109,
+       69
+      ]
+     }
+    },
+    {
+     "sentence": "kita kira nombor garis",
+     "g2p_words": 4,
+     "pocketsphinx": {
+      "onset_ms": [
+       20,
+       22,
+       2,
+       8
+      ]
+     },
+     "proportional_v01": {
+      "onset_ms": [
+       0,
+       8,
+       30,
+       43
+      ]
+     }
+    },
+    {
+     "sentence": "tujuh lapan sembilan sepuluh",
+     "g2p_words": 4,
+     "pocketsphinx": {
+      "onset_ms": [
+       20,
+       5,
+       12,
+       7
+      ]
+     },
+     "proportional_v01": {
+      "onset_ms": [
+       0,
+       79,
+       70,
+       28
+      ]
+     }
+    },
+    {
+     "sentence": "pecahan perempat bahagian sama",
+     "g2p_words": 4,
+     "pocketsphinx": {
+      "onset_ms": [
+       20,
+       122,
+       2,
+       10
+      ]
+     },
+     "proportional_v01": {
+      "onset_ms": [
+       845,
+       767,
+       513,
+       236
+      ]
+     }
+    },
+    {
+     "sentence": "pembaris garis nombor satu",
+     "g2p_words": 4,
+     "pocketsphinx": {
+      "onset_ms": [
+       0,
+       4,
+       11,
+       17
+      ]
+     },
+     "proportional_v01": {
+      "onset_ms": [
+       0,
+       101,
+       32,
+       59
+      ]
+     }
+    },
+    {
+     "sentence": "jom kita kira lebah epal bunga",
+     "g2p_words": 6,
+     "pocketsphinx": {
+      "onset_ms": [
+       40,
+       38,
+       50,
+       14,
+       59,
+       40
+      ]
+     },
+     "proportional_v01": {
+      "onset_ms": [
+       0,
+       80,
+       33,
+       30,
+       95,
+       25
+      ]
+     }
+    }
+   ]
+  }
+ }
+}

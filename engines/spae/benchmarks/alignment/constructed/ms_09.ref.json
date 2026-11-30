@@ -1,0 +1,38 @@
+[
+ {
+  "w": "jom",
+  "start": 0.35,
+  "end": 0.81825,
+  "gap_before": null
+ },
+ {
+  "w": "kita",
+  "start": 0.83825,
+  "end": 1.2701875,
+  "gap_before": 0.02
+ },
+ {
+  "w": "kira",
+  "start": 1.2901875,
+  "end": 1.7414375,
+  "gap_before": 0.02
+ },
+ {
+  "w": "lebah",
+  "start": 1.7264375,
+  "end": 2.2005,
+  "gap_before": 0.0
+ },
+ {
+  "w": "epal",
+  "start": 2.2505,
+  "end": 2.77025,
+  "gap_before": 0.05
+ },
+ {
+  "w": "bunga",
+  "start": 2.82025,
+  "end": 3.43775,
+  "gap_before": 0.05
+ }
+]

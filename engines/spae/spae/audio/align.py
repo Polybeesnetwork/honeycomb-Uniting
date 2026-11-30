@@ -24,19 +24,51 @@ def speech_span(x16, thr_db=45):
     return (idx[0] * 0.005, (idx[-1] + 1) * 0.005) if len(idx) else (0.0, len(x16) / 16000)
 
 
-def _pocketsphinx(x16, text):
+def _pocketsphinx(x16, text, language="en"):
+    """Forced alignment with the bundled en-US acoustic model. Words missing from CMUdict (English) or ALL words
+    (Malay, `ms*`) get rule-based pronunciations from spae.audio.lang. Two passes: words, then phones.
+    Returns word dicts with `phones` [[phone, start, end], ...] and the list of G2P-pronounced words."""
     from pocketsphinx import Decoder
+    from .lang import g2p_ms, g2p_oov
     pcm16 = (np.clip(x16, -1, 1) * 32767).astype("<i2").tobytes()
-    words = [norm_token(t) for t in text.split()]
-    d = Decoder(samprate=16000, bestpath=False)
-    d.set_align_text(" ".join(words))
+    raw = text.split()
+    toks = [norm_token(t) for t in raw]
+    ms = language.lower().startswith("ms") or language.lower().startswith("id")
+    d = Decoder(samprate=16000, bestpath=False, loglevel="FATAL")
+    ids, g2p_words = [], []
+    for r, w in zip(raw, toks):
+        if not ms and d.lookup_word(w) is not None:
+            ids.append(w)
+            continue
+        key = f"{w}_{'ms' if ms else 'oov'}"
+        if d.lookup_word(key) is None:
+            d.add_word(key, " ".join(g2p_ms(r) if ms else g2p_oov(r)), True)
+        ids.append(key); g2p_words.append(w)
+    d.set_align_text(" ".join(ids))
     d.start_utt(); d.process_raw(pcm16, full_utt=True); d.end_utt()
-    segs = [s for s in d.seg() if not s.word.startswith("<") and s.word != "[NOISE]"]
-    out = [{"w": re.sub(r"\(\d+\)$", "", s.word), "start": s.start_frame / 100.0, "end": (s.end_frame + 1) / 100.0,
-            "conf": round(float(s.prob if s.prob else 1.0), 3)} for s in segs]
-    if len(out) != len(words) or any(o["w"] != w for o, w in zip(out, words)):
+    # word times from the first pass (unchanged from v0.1: keeps STRATA-002 caption parity at 0 ms)
+    segs = [sg for sg in d.seg() if not sg.word.startswith("<") and sg.word != "[NOISE]"]
+    if [re.sub(r"\(\d+\)$", "", sg.word) for sg in segs] != ids:
         raise RuntimeError("alignment token mismatch")
-    return out
+    d.set_alignment()
+    d.start_utt(); d.process_raw(pcm16, full_utt=True); d.end_utt()
+    # NB: copy everything out during ONE pass - pocketsphinx alignment entries are only valid while the
+    # iterator is positioned on them (holding them and iterating later segfaults).
+    al = []
+    for w in d.get_alignment():
+        if w.name.startswith("<") or w.name.startswith("["):
+            continue
+        al.append({"name": re.sub(r"\(\d+\)$", "", w.name), "phones": [(p.name, p.start, p.duration) for p in w]})
+    if [w["name"] for w in al] != ids:
+        raise RuntimeError("phone alignment token mismatch")
+    out = []
+    for w, sg, tok in zip(al, segs, toks):
+        out.append({"w": tok, "start": sg.start_frame / 100.0, "end": (sg.end_frame + 1) / 100.0,
+                    "conf": round(float(sg.prob if sg.prob else 1.0), 3),
+                    "phones": [[pn, ps / 100.0, (ps + pd) / 100.0] for pn, ps, pd in w["phones"]]})
+    if any(o["end"] - o["start"] < 0.03 for o in out):
+        raise RuntimeError("degenerate alignment (word shorter than 30 ms)")
+    return out, g2p_words
 
 
 def speech_islands(x16, thr_db=35, min_gap=0.12):
@@ -128,32 +160,56 @@ def _proportional(x16, text):
     return [{"w": norm_token(t), "start": round(a, 3), "end": round(b, 3), "conf": None} for t, (a, b) in zip(toks, times)]
 
 
+def approx_phones(al, raw_tokens, language):
+    """Spread G2P phones evenly over each word span (used when only approximate word timing exists)."""
+    from .lang import g2p_ms
+    from pocketsphinx import Decoder
+    d = Decoder(loglevel="FATAL")
+    for a, r in zip(al, raw_tokens):
+        pron = None
+        if language.startswith("en"):
+            pron = d.lookup_word(norm_token(r))
+        ph = pron.split() if pron else g2p_ms(r)
+        span = max(0.04, a["end"] - a["start"])
+        a["phones"] = [[p, round(a["start"] + span * i / len(ph), 3), round(a["start"] + span * (i + 1) / len(ph), 3)] for i, p in enumerate(ph)]
+    return al
+
+
 def align(path, text, language="en"):
+    """-> (word dicts, method string, info). method: 'pocketsphinx' (English, CMUdict),
+    'pocketsphinx+g2p' (some or all words pronounced by rule; Malay = cross-lingual phone mapping) or
+    'proportional (<reason>)' = APPROXIMATE pause-aware timing."""
     x = load_audio(path, 16000)
-    method = "pocketsphinx"
+    info = {"language": language, "g2p_words": [], "forced": True, "approximate": False}
     try:
-        if not language.startswith("en"):
-            raise RuntimeError("no acoustic model for " + language)
-        al = _pocketsphinx(x, text)
+        al, g2p_words = _pocketsphinx(x, text, language)
+        info["g2p_words"] = g2p_words
+        method = "pocketsphinx+g2p" if g2p_words else "pocketsphinx"
+        if language.lower().startswith("ms"):
+            info["note"] = "cross-lingual: Malay pronunciations mapped to en-US phones (see benchmarks/alignment)"
     except Exception as e:                     # noqa: BLE001 — fallback is the documented behaviour
         al, method = _proportional(x, text), f"proportional ({e})"
+        approx_phones(al, text.split(), language)
+        info.update(forced=False, approximate=True, reason=str(e))
     lead = speech_span(x)[0]
     if lead > al[0]["start"]:
         al[0]["start_aligner"] = al[0]["start"]; al[0]["start"] = round(lead, 3)
-    return al, method
+    return al, method, info
 
 
 def align_production(prod):
-    """Align every narration clip; returns {clip: [word dicts with ABSOLUTE times]}, {clip: method}."""
-    words, methods = {}, {}
+    """Align every narration clip; returns {clip: [word dicts with ABSOLUTE times]}, {clip: method}, {clip: info}."""
+    words, methods, infos = {}, {}, {}
     for nid, n in prod.narr.items():
-        al, method = align(prod.p(n["file"]), n["text"], n.get("language", "en"))
-        at = float(n["at"])
+        al, method, info = align(prod.p(n["file"]), n["text"], n.get("language", "en"))
+        at = float(prod.time(n["at"])) if not isinstance(n["at"], (int, float)) else float(n["at"])
         words[nid] = [dict(text=tok, w=a["w"], start=round(at + a["start"], 3), end=round(at + a["end"], 3), conf=a["conf"],
-                           **({"start_aligner": round(at + a["start_aligner"], 3)} if "start_aligner" in a else {}))
+                           **({"start_aligner": round(at + a["start_aligner"], 3)} if "start_aligner" in a else {}),
+                           phones=[[p, round(at + s0, 3), round(at + s1, 3)] for p, s0, s1 in a.get("phones", [])])
                       for tok, a in zip(n["text"].split(), al)]
         methods[nid] = method
-    return words, methods
+        infos[nid] = info
+    return words, methods, infos
 
 
 def build_cues(prod, words, hold=0.45, gap=0.08):

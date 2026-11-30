@@ -1,0 +1,26 @@
+[
+ {
+  "w": "each",
+  "start": 0.35,
+  "end": 0.7549375,
+  "gap_before": null
+ },
+ {
+  "w": "part",
+  "start": 0.8549375,
+  "end": 1.308,
+  "gap_before": 0.1
+ },
+ {
+  "w": "equal",
+  "start": 1.508,
+  "end": 1.9519375,
+  "gap_before": 0.2
+ },
+ {
+  "w": "half",
+  "start": 2.1519375,
+  "end": 2.5811875,
+  "gap_before": 0.2
+ }
+]

@@ -1,0 +1,38 @@
+[
+ {
+  "w": "jom",
+  "start": 0.35,
+  "end": 0.81825,
+  "gap_before": null
+ },
+ {
+  "w": "kira",
+  "start": 1.01825,
+  "end": 1.4695,
+  "gap_before": 0.2
+ },
+ {
+  "w": "epal",
+  "start": 1.4545,
+  "end": 1.97425,
+  "gap_before": 0.0
+ },
+ {
+  "w": "satu",
+  "start": 1.95925,
+  "end": 2.504125,
+  "gap_before": 0.0
+ },
+ {
+  "w": "dua",
+  "start": 2.554125,
+  "end": 3.0659375,
+  "gap_before": 0.05
+ },
+ {
+  "w": "tiga",
+  "start": 3.0859375,
+  "end": 3.5950625,
+  "gap_before": 0.02
+ }
+]

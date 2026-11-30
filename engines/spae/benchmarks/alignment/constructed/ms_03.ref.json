@@ -1,0 +1,26 @@
+[
+ {
+  "w": "tumbuhan",
+  "start": 0.35,
+  "end": 1.0549375,
+  "gap_before": null
+ },
+ {
+  "w": "akar",
+  "start": 1.0749375,
+  "end": 1.647875,
+  "gap_before": 0.02
+ },
+ {
+  "w": "daun",
+  "start": 1.847875,
+  "end": 2.495125,
+  "gap_before": 0.2
+ },
+ {
+  "w": "bunga",
+  "start": 2.545125,
+  "end": 3.162625,
+  "gap_before": 0.05
+ }
+]

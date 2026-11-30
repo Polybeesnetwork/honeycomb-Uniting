@@ -1,0 +1,26 @@
+[
+ {
+  "w": "setiap",
+  "start": 0.35,
+  "end": 0.777625,
+  "gap_before": null
+ },
+ {
+  "w": "bahagian",
+  "start": 0.762625,
+  "end": 1.505375,
+  "gap_before": 0.0
+ },
+ {
+  "w": "sama",
+  "start": 1.490375,
+  "end": 2.0208125,
+  "gap_before": 0.0
+ },
+ {
+  "w": "perdua",
+  "start": 2.0708125,
+  "end": 2.6500625,
+  "gap_before": 0.05
+ }
+]
