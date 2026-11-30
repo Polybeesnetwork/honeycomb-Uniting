@@ -21,7 +21,7 @@ from ..rig import gestures as G
 from ..rig.expressions import resolve as resolve_face
 
 SCHEMA_DIR = os.path.join(os.path.dirname(__file__), "..", "..", "schemas")
-ANCHOR = re.compile(r"^@(?P<clip>[A-Za-z0-9_]+)(?:\.(?P<bound>start|end)|:(?P<word>[A-Za-z0-9'\-]+)(?:#(?P<occ>\d+))?(?::(?P<edge>start|end))?)?(?P<off>[+-]\d+(?:\.\d+)?)?$")
+ANCHOR = re.compile(r"^@(?P<clip>[A-Za-z0-9_]+)(?:\.(?P<bound>start|end)|:(?P<word>\$?[A-Za-z0-9'\-_]+)(?:#(?P<occ>\d+))?(?::(?P<edge>start|end))?)?(?P<off>[+-]\d+(?:\.\d+)?)?$")
 
 
 def load_json(path):
@@ -38,21 +38,57 @@ def validate(doc, schema_name):
         raise ValueError(f"{schema_name}: " + "; ".join(f"{'/'.join(map(str, e.path)) or '<root>'}: {e.message}" for e in errs[:8]))
 
 
+def localize(doc, lang, languages, where="timeline"):
+    """Resolve bilingual content for one language (v0.2):
+    - {"i18n": {"en": ..., "ms": ...}} anywhere -> the value for `lang` (every declared language must be present)
+    - narration items with "variants": {"en": {...}, "ms": {...}} -> merged with the variant, language set
+    - "{lang}" inside output.dir / output.file -> the language code."""
+    if isinstance(doc, dict):
+        if set(doc) == {"i18n"}:
+            missing = [l for l in languages if l not in doc["i18n"]]
+            if missing:
+                raise ValueError(f"{where}: i18n value missing languages {missing}: {doc}")
+            return localize(doc["i18n"][lang], lang, languages, where)
+        out = {k: localize(v, lang, languages, where) for k, v in doc.items() if k != "variants"}
+        if "variants" in doc:
+            if lang not in doc["variants"]:
+                raise ValueError(f"{where}: narration '{doc.get('id')}' has no '{lang}' variant")
+            out.update(localize(doc["variants"][lang], lang, languages, where))
+            out["language"] = out.get("language", lang)
+        return out
+    if isinstance(doc, list):
+        return [localize(v, lang, languages, where) for v in doc]
+    return doc
+
+
 class Production:
-    def __init__(self, timeline_path, words=None, strict_anchors=True):
+    def __init__(self, timeline_path, words=None, strict_anchors=True, lang=None):
         self.path = os.path.abspath(timeline_path)
         self.base = os.path.dirname(self.path)
-        self.tl = load_json(self.path)
+        raw = load_json(self.path)
+        self.languages = raw.get("languages") or []
+        self.lang = lang or os.environ.get("SPAE_LANG") or (self.languages[0] if self.languages else None)
+        if self.languages:
+            if self.lang not in self.languages:
+                raise ValueError(f"language '{self.lang}' not declared in timeline languages {self.languages}")
+            raw = localize(raw, self.lang, self.languages)
+            for k in ("dir", "file"):
+                if k in raw["output"]:
+                    raw["output"][k] = raw["output"][k].replace("{lang}", self.lang)
+        self.tl = raw
         validate(self.tl, "TIMELINE_SCHEMA.json")
         out = self.tl["output"]
-        self.W, self.H, self.fps, self.duration = out.get("width", 1920), out.get("height", 1080), out.get("fps", 30), out["duration"]
+        self.W, self.H, self.fps = out.get("width", 1920), out.get("height", 1080), out.get("fps", 30)
         self.words = words
         self.strict = strict_anchors
         self.narr = {n["id"]: n for n in self.tl.get("narration", [])}
+        self.duration = None
         # characters
         self.char_specs, self.chars = {}, {}
         for cid, ref in self.tl.get("characters", {}).items():
             spec = load_json(self.p(ref)) if isinstance(ref, str) else ref
+            if self.languages:
+                spec = localize(spec, self.lang, self.languages, ref if isinstance(ref, str) else cid)
             validate(spec, "CHARACTER_SCHEMA.json")
             self.char_specs[cid] = spec
             self.chars[cid] = Character(dict(spec, id=cid))
@@ -60,6 +96,8 @@ class Production:
         self.scenes = []
         for s in self.tl["scenes"]:
             spec = load_json(self.p(s["spec"])) if isinstance(s.get("spec"), str) else s.get("spec")
+            if spec is not None and self.languages:
+                spec = localize(spec, self.lang, self.languages, s.get("spec") if isinstance(s.get("spec"), str) else s["id"])
             if spec is not None:
                 validate(spec, "SCENE_SCHEMA.json")
             self.scenes.append(dict(s, spec=spec, start=self.time(s["start"]), end=self.time(s["end"])))
@@ -67,6 +105,11 @@ class Production:
         svg_registry.register_from_timeline(self.tl, self.base)
         self._build_tracks()
         self.mouth_env = {}
+        self.visemes = {}
+        # v0.1 timelines keep the v0.1 RMS-envelope mouth (frame-identical regression); v0.2+ default to visemes
+        self.lipsync_default = "envelope" if str(self.tl.get("spae_version", "0.1")).startswith("0.1") else "visemes"
+        self.duration = self.time(out["duration"])
+        self.load_visemes()
 
     def p(self, rel):
         return rel if os.path.isabs(rel) else os.path.join(self.base, rel)
@@ -81,10 +124,21 @@ class Production:
         clip, off = m["clip"], float(m["off"] or 0)
         if clip not in self.narr:
             raise ValueError(f"anchor {v!r}: unknown narration clip '{clip}'")
+        if m["word"] and m["word"].startswith("$"):        # language-neutral mark -> this language's word
+            marks = self.narr[clip].get("marks", {})
+            name = m["word"][1:]
+            if name not in marks:
+                raise ValueError(f"anchor {v!r}: mark '{name}' not defined for clip {clip} ({self.lang})")
+            mv = marks[name]
+            edge = f":{m['edge']}" if m["edge"] and ":" not in mv else ""
+            occ = f"#{m['occ']}" if m["occ"] and "#" not in mv else ""
+            return self.time(f"@{clip}:{mv}{occ}{edge}") + off
         at = self.time(self.narr[clip]["at"]) if not isinstance(self.narr[clip]["at"], (int, float)) else float(self.narr[clip]["at"])
         if self.words is None:
             if self.strict and (m["word"] or m["bound"] == "end"):
                 raise ValueError(f"anchor {v!r} needs word alignment (run `spae audio` first)")
+            if m["bound"] == "end":                         # before alignment: clip end ~ end of the audio file
+                return at + self._clip_seconds(clip) + off
             return at + off
         ws = self.words[clip]
         if m["bound"] == "end":
@@ -98,6 +152,15 @@ class Production:
             raise ValueError(f"anchor {v!r}: word '{target}' occurrence {occ} not in clip {clip}")
         w = hits[occ - 1]
         return (w["end"] if m["edge"] == "end" else w["start"]) + off
+
+    def _clip_seconds(self, clip):
+        import wave
+        try:
+            with wave.open(self.p(self.narr[clip]["file"])) as w:
+                return w.getnframes() / w.getframerate()
+        except Exception:                                  # noqa: BLE001 — non-WAV: decode
+            from ..audio.dsp import load_audio
+            return len(load_audio(self.p(self.narr[clip]["file"]), 16000)) / 16000
 
     def _res(self, v):
         """Resolve anchors recursively inside gesture params etc."""
@@ -146,6 +209,20 @@ class Production:
             env = np.clip((db - (db.max() - 30)) / 24, 0, 1)
             self.mouth_env[nid] = (self.time(n["at"]), env, n["speaker"])
 
+    def load_visemes(self):
+        """Phone-level timings in self.words (from `spae audio`) -> viseme tracks per speaker. Clips whose
+        alignment was approximate still get phones (evenly spread G2P phones) - reported in align_report.json."""
+        from ..rig.mouth import viseme_track
+        if not self.words:
+            return
+        by = {}
+        for nid, n in self.narr.items():
+            if n.get("speaker") and nid in self.words:
+                by.setdefault(n["speaker"], []).extend(self.words[nid])
+        for spk, ws in by.items():
+            if any(w.get("phones") for w in ws):
+                self.visemes[spk] = viseme_track(sorted(ws, key=lambda w: w["start"]))
+
     def mouth(self, actor, t):
         v = 0.0
         for nid, (at, env, spk) in self.mouth_env.items():
@@ -167,7 +244,11 @@ class Production:
             v = self.tv(f"{aid}.face.{k}", t)
             if v is not None:
                 f[k] = v
-        f["mouth_open"] = max(f.get("mouth_open", 0.0), self.mouth(aid, t))
+        if self.visemes.get(aid) and acfg.get("lipsync", self.lipsync_default) == "visemes":
+            from ..rig.mouth import shape_at
+            f["mouth_shape"] = shape_at(self.visemes[aid], t)
+        else:
+            f["mouth_open"] = max(f.get("mouth_open", 0.0), self.mouth(aid, t))
         hands = {}
         for hand in ("near", "far"):
             explicit = self.tv(f"{aid}.{hand}", t)
@@ -207,7 +288,11 @@ class Production:
                     params[name.split(".", 2)[2]] = self.tv(name, t)
             tf = p.get("params", {}).get("talk_from")
             if tf:
-                params["talk"] = self.mouth(tf, t) / 0.75
+                if self.visemes.get(tf) and p.get("params", {}).get("lipsync", self.lipsync_default) == "visemes":
+                    from ..rig.mouth import shape_at
+                    params["mouth_shape"] = shape_at(self.visemes[tf], t)
+                else:
+                    params["talk"] = self.mouth(tf, t) / 0.75
             props[pid] = dict(pos=tuple(self.tv(f"prop.{pid}.pos", t, tuple(p.get("pos", (0, 0))))), angle=self.tv(f"prop.{pid}.angle", t, 0.0),
                               visible=self.tv(f"prop.{pid}.visible", t, p.get("visible", True)), params=params, held_by=held.get(pid))
         streams = [s for s in self.streams if s["start"] <= t <= s["end"] and s.get("scene", sid) == sid]

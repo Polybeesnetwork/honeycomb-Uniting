@@ -212,9 +212,37 @@ def align_production(prod):
     return words, methods, infos
 
 
+def auto_cue_texts(prod, max_chars=70):
+    """[clip, text] cues from narration: sentences; long ones split at commas, then into balanced halves."""
+    out = []
+
+    def split(tokens):
+        txt = " ".join(tokens)
+        if len(txt) <= max_chars or len(tokens) < 2:
+            return [txt]
+        commas = [i for i, tk in enumerate(tokens[:-1]) if tk.endswith(",")]
+        if commas:
+            mid = min(commas, key=lambda i: abs(len(" ".join(tokens[:i + 1])) - len(txt) / 2))
+        else:
+            mid = min(range(len(tokens) - 1), key=lambda i: abs(len(" ".join(tokens[:i + 1])) - len(txt) / 2))
+        return split(tokens[:mid + 1]) + split(tokens[mid + 1:])
+
+    for nid, n in prod.narr.items():
+        cur = []
+        for tk in n["text"].split():
+            cur.append(tk)
+            if re.search(r"[.!?]$", tk):
+                out += [[nid, c] for c in split(cur)]; cur = []
+        if cur:
+            out += [[nid, c] for c in split(cur)]
+    return out
+
+
 def build_cues(prod, words, hold=0.45, gap=0.08):
     cues, used = [], {k: 0 for k in words}
-    for clip, text in prod.tl.get("captions", {}).get("cues", []):
+    cap = prod.tl.get("captions", {})
+    items = auto_cue_texts(prod, cap.get("max_chars", 70)) if cap.get("auto") else cap.get("cues", [])
+    for clip, text in items:
         n = len(text.split())
         ws = words[clip][used[clip]: used[clip] + n]; used[clip] += n
         if " ".join(w["text"] for w in ws) != text:

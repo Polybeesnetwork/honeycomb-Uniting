@@ -62,11 +62,23 @@ def cmd_render(a):
 def cmd_qa(a):
     from .qa.checks import run_qa
     r = run_qa(a.timeline)
-    sys.exit(0 if r["summary"]["fail"] == 0 else 1)
+    if r["summary"]["fail"]:
+        sys.exit(1)
+    return r
 
 
 def cmd_build(a):
     cmd_validate(a); cmd_audio(a); cmd_render(a); cmd_qa(a)
+
+
+def cmd_build_all(a):
+    """Bilingual workflow: one timeline, every declared language -> its own out dir, captions, MP4 and QA."""
+    langs = json.load(open(a.timeline)).get("languages") or [None]
+    for lang in langs:
+        if lang:
+            os.environ["SPAE_LANG"] = lang
+        print(f"===== language: {lang}", flush=True)
+        cmd_build(a)
 
 
 def cmd_selftest(a):
@@ -98,7 +110,13 @@ def main():
     s = sub.add_parser("stills"); s.add_argument("timeline"); s.add_argument("--at", required=True); s.add_argument("--out")
     s = sub.add_parser("selftest"); s.add_argument("--stub-audit", action="store_true")
     s = sub.add_parser("verify-baseline"); s.add_argument("manifest")
+    for name in ("validate", "audio", "render", "qa", "build", "stills"):
+        sub.choices[name].add_argument("--lang", help="language of a bilingual timeline (sets SPAE_LANG for all workers)")
+    s = sub.add_parser("build-all", help="bilingual: run build for every declared language")
+    s.add_argument("timeline"); s.add_argument("--workers", type=int, default=2)
     a = ap.parse_args()
+    if getattr(a, "lang", None):
+        os.environ["SPAE_LANG"] = a.lang
     globals()["cmd_" + a.cmd.replace("-", "_")](a)
 
 

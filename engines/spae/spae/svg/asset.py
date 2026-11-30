@@ -596,8 +596,12 @@ class SvgAsset:
 
     # ---------------------------------------------------------------- draw
     def draw(self, c, x=0.0, y=0.0, scale=1.0, rotation=0.0, anchor="center", flip_x=False, flip_y=False,
-             opacity=1.0, height=None, width=None, parts=None, hide=(), t=0.0, motions=None, colors=None):
+             opacity=1.0, height=None, width=None, parts=None, hide=(), t=0.0, motions=None, colors=None,
+             mouth_shape=None):
         """Draw the asset with `anchor` at world (x, y).
+        mouth_shape: viseme params (spae.rig.mouth.shape_at). If the rig has a "mouth" block and the shape is
+                 speaking, the artwork's mouth element is replaced IN PLACE (same z-order) by a viseme mouth;
+                 at rest the original artwork is drawn untouched.
         parts:   {part_name: {"rotate": deg, "translate": [dx, dy], "scale": s | [sx, sy], "opacity": a}} (asset units,
                  about the part's pivot from the rig)
         motions: {motion_name: intensity} -> procedural part transforms defined in the rig (see puppet.py)
@@ -612,6 +616,14 @@ class SvgAsset:
         for h in hide:
             self._hidden.update(self.select(self.rig["parts"][h]) if h in self.rig.get("parts", {}) else [])
         self._recolor = {k.lower(): v for k, v in (colors or {}).items()}
+        self._viseme = None
+        mb = self.rig.get("mouth")
+        if mb and mouth_shape is not None:
+            from ..rig.mouth import is_speaking
+            if is_speaking(mouth_shape):
+                idx = self.select(self.rig["parts"][mb["part"]])
+                self._hidden.update(idx[1:])
+                self._viseme = (idx[0], mb, mouth_shape)
         root = self.placement(x, y, scale, rotation, anchor, flip_x, flip_y, height, width)
         c.save()
         if opacity < 1.0:
@@ -648,6 +660,9 @@ class SvgAsset:
         group_alpha = n["opacity"]
         if "path" in n:
             parts = self._part_of.get(n["index"], [])
+            if self._viseme and n["index"] == self._viseme[0]:
+                self._draw_viseme(c, parts)
+                c.restore(); return
             if n["index"] in self._hidden:
                 c.restore(); return
             for pn in parts:
@@ -675,6 +690,18 @@ class SvgAsset:
             if group_alpha < 1.0:
                 c.restore()
         c.restore()
+
+    def _draw_viseme(self, c, parts):
+        from ..rig.mouth import draw_mouth
+        _, mb, sh = self._viseme
+        pm = skia.Matrix()
+        for pn in parts:                            # follow the head/nod etc. but NOT the mouth's own talk scale
+            if pn in self._pm and pn != mb["part"]:
+                pm = mul(pm, self._pm[pn])
+        c.setMatrix(mul(self._root, pm))
+        cx, cy = mb["center"]
+        draw_mouth(c, cx, cy, mb["width"], sh, line=mb.get("line", "#17324B"), inner=mb.get("inner", "#7A2E2E"),
+                   tongue=mb.get("tongue", "#E07A7A"), stroke=mb.get("stroke"), smile=mb.get("smile", 0.3))
 
     def _node_bounds(self, n):
         if "path" in n:

@@ -1,20 +1,156 @@
 {
-  "asset": "tiger_bijak.svg",
-  "notes": "Puppet rig for TIGER BIJAK. Shape indices 0..24 in document order; the SVG file is untouched. 'head' lists ears, head, stripes, eyes, muzzle, nose, mouth and whiskers; 'eyes' and 'mouth' compose inside it.",
-  "parts": {
-    "tail": {"indices": [0], "pivot": [218, 248]},
-    "arm_l": {"indices": [5], "pivot": [100, 208]},
-    "arm_r": {"indices": [6, 7], "pivot": [205, 216]},
-    "head": {"indices": [8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22], "pivot": [151, 200]},
-    "eyes": {"indices": [14, 15, 16, 17], "pivot": [151, 120]},
-    "mouth": {"indices": [21], "pivot": [151, 165]}
+ "asset": "tiger_bijak.svg",
+ "notes": "Puppet rig for TIGER BIJAK. Shape indices 0..24 in document order; the SVG file is untouched. 'head' lists ears, head, stripes, eyes, muzzle, nose, mouth and whiskers; 'eyes' and 'mouth' compose inside it.",
+ "parts": {
+  "tail": {
+   "indices": [
+    0
+   ],
+   "pivot": [
+    218,
+    248
+   ]
   },
-  "motions": {
-    "tail_sway": [{"part": "tail", "channel": "rotate", "wave": "sin", "freq": 0.8, "amp": 9}],
-    "wave": [{"part": "arm_r", "channel": "rotate", "wave": "sin", "freq": 1.6, "amp": 16}],
-    "nod": [{"part": "head", "channel": "rotate", "wave": "sin", "freq": 0.45, "amp": 3}],
-    "blink": [{"part": "eyes", "channel": "scale_y", "wave": "blink", "period": 3.7, "dur": 0.18, "min": 0.1}],
-    "talk": [{"part": "mouth", "channel": "scale_y", "wave": "level", "amp": 0.9}]
+  "arm_l": {
+   "indices": [
+    5
+   ],
+   "pivot": [
+    100,
+    208
+   ]
   },
-  "anchors": {"pointer_tip": {"at": [257, 157], "part": "arm_r"}, "head_top": [151, 34], "feet": [151, 302]}
+  "arm_r": {
+   "indices": [
+    6,
+    7
+   ],
+   "pivot": [
+    205,
+    216
+   ]
+  },
+  "head": {
+   "indices": [
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22
+   ],
+   "pivot": [
+    151,
+    200
+   ]
+  },
+  "eyes": {
+   "indices": [
+    14,
+    15,
+    16,
+    17
+   ],
+   "pivot": [
+    151,
+    120
+   ]
+  },
+  "mouth": {
+   "indices": [
+    21
+   ],
+   "pivot": [
+    151,
+    165
+   ]
+  }
+ },
+ "motions": {
+  "tail_sway": [
+   {
+    "part": "tail",
+    "channel": "rotate",
+    "wave": "sin",
+    "freq": 0.8,
+    "amp": 9
+   }
+  ],
+  "wave": [
+   {
+    "part": "arm_r",
+    "channel": "rotate",
+    "wave": "sin",
+    "freq": 1.6,
+    "amp": 16
+   }
+  ],
+  "nod": [
+   {
+    "part": "head",
+    "channel": "rotate",
+    "wave": "sin",
+    "freq": 0.45,
+    "amp": 3
+   }
+  ],
+  "blink": [
+   {
+    "part": "eyes",
+    "channel": "scale_y",
+    "wave": "blink",
+    "period": 3.7,
+    "dur": 0.18,
+    "min": 0.1
+   }
+  ],
+  "talk": [
+   {
+    "part": "mouth",
+    "channel": "scale_y",
+    "wave": "level",
+    "amp": 0.9
+   }
+  ]
+ },
+ "anchors": {
+  "pointer_tip": {
+   "at": [
+    257,
+    157
+   ],
+   "part": "arm_r"
+  },
+  "head_top": [
+   151,
+   34
+  ],
+  "feet": [
+   151,
+   302
+  ]
+ },
+ "mouth": {
+  "part": "mouth",
+  "center": [
+   152.5,
+   164
+  ],
+  "width": 34,
+  "stroke": 4.2,
+  "smile": 0.35,
+  "line": "#17324B",
+  "inner": "#7A2E2E",
+  "tongue": "#E07A7A",
+  "note": "viseme mouth (spae.rig.mouth) drawn in place of the artwork mouth only while speaking"
+ }
 }

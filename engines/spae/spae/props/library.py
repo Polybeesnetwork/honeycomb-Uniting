@@ -218,7 +218,7 @@ def beaker(c, x, y, ang, t, scale=1.0, level=0.5, liquid="#5BB4E5", bubbles=0.0,
 # ---------------------------------------------------------------- SVG assets (v0.2)
 @prop("svg")
 def svg_asset(c, x, y, ang, t, asset=None, scale=1.0, height=None, width=None, anchor="center", flip_x=False,
-              opacity=1.0, pop=1.0, motions=None, parts=None, hide=(), colors=None, talk=0.0, **params):
+              opacity=1.0, pop=1.0, motions=None, parts=None, hide=(), colors=None, talk=0.0, mouth_shape=None, **params):
     """Registered SVG asset (see spae/svg). Motion intensities can be keyframed as flat params `motion_<name>`;
     `talk` (0..1) drives the rig's "talk" motion and is filled from narration when the prop has `talk_from`."""
     from ..svg import registry
@@ -227,14 +227,16 @@ def svg_asset(c, x, y, ang, t, asset=None, scale=1.0, height=None, width=None, a
     for k, v in params.items():
         if k.startswith("motion_") and v is not None:
             m[k[7:]] = v
-    if talk and "talk" in a.rig.get("motions", {}):
+    if mouth_shape is not None and "mouth" in a.rig:
+        m.pop("talk", None)                     # visemes replace the scale-based talk motion
+    elif talk and "talk" in a.rig.get("motions", {}):
         m["talk"] = talk
     s = _pop_scale(pop)
     if s <= 0:
         return
     a.draw(c, x, y, scale=scale * s if not height else 1.0, height=height * s if height else None,
            width=width * s if width and not height else None, rotation=ang, anchor=anchor, flip_x=flip_x,
-           opacity=opacity, parts=parts, hide=hide, t=t, motions=m, colors=colors)
+           opacity=opacity, parts=parts, hide=hide, t=t, motions=m, colors=colors, mouth_shape=mouth_shape)
 
 
 # v0.2: register the educational visual library (number lines, fractions, rulers, …) as prop types

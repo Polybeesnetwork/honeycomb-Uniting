@@ -189,6 +189,13 @@
         }
        }
       }
+     },
+     "lipsync": {
+      "enum": [
+       "visemes",
+       "envelope"
+      ],
+      "description": "v0.2 mouth driver: phone-level visemes (default for spae_version>=0.2) or v0.1 RMS envelope"
      }
     }
    }

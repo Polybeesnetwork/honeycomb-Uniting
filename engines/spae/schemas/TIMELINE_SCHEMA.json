@@ -60,8 +60,17 @@
      "maximum": 120
     },
     "duration": {
-     "type": "number",
-     "exclusiveMinimum": 0
+     "anyOf": [
+      {
+       "type": "number",
+       "exclusiveMinimum": 0
+      },
+      {
+       "type": "string",
+       "pattern": "^@"
+      }
+     ],
+     "description": "seconds, or a narration anchor such as '@n1.end+3.0' (per-language durations)"
     },
     "dir": {
      "type": "string"
@@ -103,8 +112,16 @@
       "type": "string"
      },
      "at": {
-      "type": "number",
-      "minimum": 0
+      "anyOf": [
+       {
+        "type": "number",
+        "minimum": 0
+       },
+       {
+        "type": "string",
+        "pattern": "^@"
+       }
+      ]
      },
      "text": {
       "type": "string",
@@ -121,6 +138,13 @@
      "gain": {
       "type": "number",
       "minimum": 0
+     },
+     "marks": {
+      "type": "object",
+      "additionalProperties": {
+       "type": "string"
+      },
+      "description": "language-neutral anchor names -> 'word#occ' in this language; used as @clip:$name"
      }
     }
    }
@@ -534,6 +558,15 @@
      "items": {
       "type": "string"
      }
+    },
+    "auto": {
+     "type": "boolean",
+     "description": "v0.2: build cues automatically from narration text (sentences, split at commas / halves when longer than max_chars)"
+    },
+    "max_chars": {
+     "type": "integer",
+     "minimum": 20,
+     "maximum": 120
     }
    }
   },
@@ -1103,6 +1136,52 @@
   "qa": {
    "type": "object",
    "description": "Thresholds for `spae qa` (see spae/qa/checks.py defaults)"
+  },
+  "languages": {
+   "type": "array",
+   "items": {
+    "type": "string",
+    "pattern": "^[a-z]{2,3}(-[A-Za-z0-9]+)?$"
+   },
+   "minItems": 1,
+   "uniqueItems": true,
+   "description": "v0.2 bilingual workflow: declared languages. Content may use {\"i18n\": {lang: value}} and narration 'variants'; the document is localised (SPAE_LANG / --lang) BEFORE this schema is applied."
+  },
+  "assets": {
+   "type": "object",
+   "description": "v0.2 SVG assets: name -> {file, sha256?, rig?, licence?, source?, authorization?}",
+   "additionalProperties": {
+    "type": "object",
+    "required": [
+     "file"
+    ],
+    "additionalProperties": false,
+    "properties": {
+     "file": {
+      "type": "string",
+      "pattern": "\\.svg$"
+     },
+     "sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+     },
+     "rig": {
+      "type": [
+       "string",
+       "object"
+      ]
+     },
+     "licence": {
+      "type": "string"
+     },
+     "source": {
+      "type": "string"
+     },
+     "authorization": {
+      "type": "string"
+     }
+    }
+   }
   }
  }
 }

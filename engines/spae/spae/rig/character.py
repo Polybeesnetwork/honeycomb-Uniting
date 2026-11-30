@@ -193,7 +193,11 @@ class Character:
         c.drawPath(pa, paint(P.get("brow", P["hair"]) if self.hair != "hijab" else P.get("brow", "#2A2220"), stroke=4))
         sm = f["smile"]
         mo = f.get("mouth_open", 0.0)
-        if mo > 0.02:
+        msh = f.get("mouth_shape")
+        if msh is not None and msh["open"] + msh["closed"] + msh["round"] > 0.04:
+            from .mouth import draw_mouth
+            draw_mouth(c, 50, 38, 17, msh, line=P["mouth"], inner="#6B2E26", stroke=3.2, smile=0.25 + 0.4 * sm)
+        elif mo > 0.02:
             oval(c, 50, 38 + 2 * mo, 7 + 2 * mo, 2 + 8 * mo, paint("#6B2E26"))
         else:
             pa = skia.Path(); pa.moveTo(42, 37 - 1.5 * sm); pa.quadTo(50, 37 + 7 * sm, 58, 36 - 2 * sm)
